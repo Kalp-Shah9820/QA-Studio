@@ -1,0 +1,7 @@
+{
+  "name": "@qa-studio/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "QA Studio API server (Express + SQLite + SSE). Built in Milestone 7."
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@qa-studio/engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "QA Studio engine: parsers, MCP discovery, contract builder, codegen, suites, reporter. Built in Milestones 2-6."
+}

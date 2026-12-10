@@ -1,0 +1,21 @@
+{
+  "name": "qa-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BRD + test-case sheet to tested web app, driven from a UI (Playwright MCP + local LLM).",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:site": "npm run dev -w @qa-studio/demo-site",
+    "start:site": "npm run start -w @qa-studio/demo-site",
+    "start:site:live": "npm run start:live -w @qa-studio/demo-site",
+    "media": "npm run media -w @qa-studio/demo-site",
+    "smoke:site": "npm run smoke -w @qa-studio/demo-site",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

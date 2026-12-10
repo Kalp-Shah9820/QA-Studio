@@ -1,0 +1,7 @@
+{
+  "name": "@qa-studio/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "QA Studio React UI (Vite + Tailwind). Built in Milestone 8."
+}
