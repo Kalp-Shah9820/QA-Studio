@@ -22,6 +22,42 @@ describe('text helpers', () => {
     assert.equal(leadingId('FR-12345 is not an id'), null);
   });
 
+  test('one spelling per id: leading zeros are dropped before padding', () => {
+    assert.deepEqual(extractRefs('FR-001, FR-1, FR 01, AC-007, FR-001.02'), ['FR-01', 'AC-07', 'FR-01.2']);
+    assert.deepEqual(leadingId('REQ-0012 Text'), { id: 'REQ-12', rest: 'Text' });
+  });
+
+  test('splitLines keeps numbers that are part of the step', () => {
+    assert.deepEqual(splitLines('Enter 3-digit code\n10:00 slot is available\n1.5 kg bag\n2024-12-01 is selected'), [
+      'Enter 3-digit code',
+      '10:00 slot is available',
+      '1.5 kg bag',
+      '2024-12-01 is selected',
+    ]);
+    assert.deepEqual(splitLines('1 - Open\n2 – Click\nStep 3 - Check\n3-digit code\nStep 2 is shown'), [
+      'Open',
+      'Click',
+      'Check',
+      '3-digit code',
+      'Step 2 is shown',
+    ]);
+  });
+
+  test('splitLines strips tight and colon numbering styles', () => {
+    assert.deepEqual(splitLines('1: Open the contact page\n2: Click Send'), ['Open the contact page', 'Click Send']);
+    assert.deepEqual(splitLines('1- Open\n2)Click\n3.Check\nStep 4:Done\n5 :Close'), ['Open', 'Click', 'Check', 'Done', 'Close']);
+    assert.deepEqual(splitLines('3-digit code\n10:00 slot\n1.5 kg\n12.30 pm'), ['3-digit code', '10:00 slot', '1.5 kg', '12.30 pm']);
+  });
+
+  test('splitLines keeps number ranges and drops a bare number line', () => {
+    assert.deepEqual(splitLines('2 – 3 business days message is shown\n8 - 20 characters are accepted\n1 - Open'), [
+      '2 – 3 business days message is shown',
+      '8 - 20 characters are accepted',
+      'Open',
+    ]);
+    assert.deepEqual(splitLines('1.\nOpen page\n2:\nClick Send'), ['Open page', 'Click Send']);
+  });
+
   test('splitLines strips numbering and bullets', () => {
     assert.deepEqual(splitLines('1. Open page\n2) Click Send\nStep 3: Check'), ['Open page', 'Click Send', 'Check']);
     assert.deepEqual(splitLines('1. Open page 2. Click Send'), ['Open page', 'Click Send']);

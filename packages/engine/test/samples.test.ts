@@ -75,7 +75,9 @@ for (const spec of SAMPLES) {
         await mkdir(GOLDEN_DIR, { recursive: true });
         await writeFile(golden, first, 'utf8');
       }
-      assert.equal(first, await readFile(golden, 'utf8'), 'ingest output changed: review, then UPDATE_GOLDEN=1');
+      // Tolerate a CRLF checkout (core.autocrlf) even if .gitattributes is missing.
+      const expected = (await readFile(golden, 'utf8')).replace(/\r\n/g, '\n');
+      assert.equal(first, expected, 'ingest output changed: review, then UPDATE_GOLDEN=1');
     });
   });
 }

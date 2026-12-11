@@ -10,7 +10,7 @@ import { Ajv } from 'ajv';
 import { readFileSync } from 'node:fs';
 import { pageUrlFrom, parseBrd, pathFromUrl } from './brd.js';
 import { parseTestCaseSheet } from './testcases.js';
-import type { BrdDoc, IngestResult, ItemKind } from './types.js';
+import type { BrdDoc, IngestResult, ItemKind, TestCase } from './types.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const schema = JSON.parse(readFileSync(path.join(here, 'ingest.schema.json'), 'utf8')) as object;
@@ -41,14 +41,43 @@ function ticketOf(itemId: string, brd: BrdDoc): string | null {
   return null;
 }
 
-function kindOf(brd: BrdDoc): ItemKind {
+/**
+ * A page-details key that names the page's type: "Type", "Page type", "PageType", "Page_Type",
+ * "Form type", "Type of page", "Page types", "PAGETYPE"; never "Prototype" (or "Archetype", …).
+ */
+export function isTypeKey(k: string): boolean {
+  const words = k.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z]+/);
+  if (words.some((w) => w === 'type' || w === 'types')) return true;
+  const joined = words.join('');
+  return /types?$/.test(joined) && !/(proto|arche|stereo|geno|pheno)types?$/.test(joined);
+}
+
+export function kindOf(brd: Pick<BrdDoc, 'pageDetails' | 'fields'>): ItemKind {
   for (const [k, v] of Object.entries(brd.pageDetails)) {
-    if (/type/i.test(k)) {
+    if (isTypeKey(k) && !/:\/\//.test(v)) {
       if (/form/i.test(v)) return 'form';
       if (/page|component|landing|content/i.test(v)) return 'page';
     }
   }
   return brd.fields.length ? 'form' : 'page';
+}
+
+/** Traceability cross-checks (informational; the coverage gate in a later step enforces the hard rules). */
+export function traceWarnings(
+  brd: Pick<BrdDoc, 'requirements' | 'nonFunctional' | 'acceptanceCriteria' | 'emptyIds'>,
+  testCases: Pick<TestCase, 'refs'>[],
+): string[] {
+  const out: string[] = [];
+  const known = new Set([...brd.requirements, ...brd.nonFunctional, ...brd.acceptanceCriteria].map((r) => r.id));
+  const referenced = new Set(testCases.flatMap((tc) => tc.refs));
+  // Ids the BRD lists with no text are in the BRD: report them as empty, not as missing.
+  const emptyRefs = [...referenced].filter((r) => !known.has(r) && brd.emptyIds.includes(r));
+  const unknownRefs = [...referenced].filter((r) => !known.has(r) && !brd.emptyIds.includes(r));
+  if (unknownRefs.length) out.push(`Trace: test cases reference ids not in the BRD: ${unknownRefs.join(', ')}.`);
+  if (emptyRefs.length) out.push(`Trace: test cases reference BRD ids whose text is empty: ${emptyRefs.join(', ')}.`);
+  const uncovered = [...brd.requirements, ...brd.acceptanceCriteria].map((r) => r.id).filter((id) => !referenced.has(id));
+  if (uncovered.length) out.push(`Trace: BRD ids no test case references: ${uncovered.join(', ')}.`);
+  return out;
 }
 
 export interface IngestInput {
@@ -74,17 +103,11 @@ export async function ingestBuffers(input: IngestInput): Promise<IngestResult> {
 
   const warnings = [...brd.warnings.map((w) => `BRD: ${w}`), ...sheet.warnings.map((w) => `Sheet: ${w}`)];
 
-  // Traceability cross-checks (informational; the coverage gate in a later step enforces the hard rules).
-  const known = new Set([...brd.requirements, ...brd.nonFunctional, ...brd.acceptanceCriteria].map((r) => r.id));
-  const referenced = new Set(sheet.testCases.flatMap((tc) => tc.refs));
-  const unknownRefs = [...referenced].filter((r) => !known.has(r));
-  if (unknownRefs.length) warnings.push(`Trace: test cases reference ids not in the BRD: ${unknownRefs.join(', ')}.`);
-  const uncovered = [...brd.requirements, ...brd.acceptanceCriteria].map((r) => r.id).filter((id) => !referenced.has(id));
-  if (uncovered.length) warnings.push(`Trace: BRD ids no test case references: ${uncovered.join(', ')}.`);
+  warnings.push(...traceWarnings(brd, sheet.testCases));
   const kind = kindOf(brd);
   if (kind === 'form' && !brd.fields.length) warnings.push('BRD: page type is a form but no field table was found.');
 
-  const { warnings: _bw, ...brdOut } = brd;
+  const { warnings: _bw, emptyIds: _empty, ...brdOut } = brd;
   const title = brd.title ? brd.title.replace(ticket ? new RegExp(`^${ticket}\\s*[-–:·|]?\\s*`) : /^$/, '').trim() || brd.title : null;
 
   const body: Omit<IngestResult, 'contentHash'> = {

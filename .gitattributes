@@ -1,0 +1,9 @@
+# Golden files are compared byte for byte with LF output: keep LF on every OS (Windows autocrlf would add CR).
+packages/engine/test/golden/*.json text eol=lf
+
+# Generated Office files and media: never touch line endings.
+*.docx binary
+*.xlsx binary
+*.webm binary
+*.jpg binary
+*.png binary

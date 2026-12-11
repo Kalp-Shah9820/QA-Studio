@@ -116,6 +116,22 @@ describe('test-case sheet parser: messy sheets', () => {
     assert.deepEqual(doc.warnings, []);
   });
 
+  test('merged TC IDs also work on a fallback sheet (sheet read twice)', () => {
+    const buf = workbook({
+      Sheet1: {
+        rows: [
+          ['TC ID', 'Steps', 'Expected'],
+          ['TC_005', 'Open', 'Loads'],
+          [null, 'Click Send', 'Redirects'],
+        ],
+        merges: [{ s: { r: 1, c: 0 }, e: { r: 2, c: 0 } }],
+      },
+    });
+    const doc = parseTestCaseSheet(buf);
+    assert.deepEqual(doc.testCases.map((t) => [t.id, t.steps]), [['TC_005', ['Open', 'Click Send']]]);
+    assert.ok(!doc.warnings.some((w) => w.includes('duplicate')));
+  });
+
   test('a test case with an id but no steps yet is kept, with a warning', () => {
     const buf = workbook({
       'Testcase Execution': {

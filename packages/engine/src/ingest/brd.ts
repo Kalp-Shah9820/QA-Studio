@@ -95,25 +95,48 @@ function tableRows(table: HTMLElement): string[][] {
   return rows.filter((row) => row.some((c) => c !== ''));
 }
 
-function listItems(list: HTMLElement): string[] {
+interface ListItem {
+  text: string;
+  nested: ListItem[];
+}
+
+/** A list as a tree: each item's own text plus its nested items. */
+function listTree(list: HTMLElement): ListItem[] {
   return elementChildren(list)
     .filter((c) => c.tagName === 'LI')
     .map((li) => {
-      // Ignore text of nested lists when reading the item itself; nested items are read separately.
       const copy = li.clone() as HTMLElement;
       copy.querySelectorAll('ul, ol').forEach((n) => n.remove());
-      return clean(copy.text);
-    })
-    .filter(Boolean)
-    .concat(
-      elementChildren(list)
-        .flatMap((li) => elementChildren(li).filter((c) => c.tagName === 'UL' || c.tagName === 'OL'))
-        .flatMap((nested) => listItems(nested)),
-    );
+      const nested = elementChildren(li)
+        .filter((c) => c.tagName === 'UL' || c.tagName === 'OL')
+        .flatMap((n) => listTree(n));
+      return { text: clean(copy.text), nested };
+    });
+}
+
+/**
+ * Split an item's sub-tree into detail lines (no id, at any depth, depth first) and items that carry
+ * their own id (which stand alone, with their own sub-tree), so "FR-03.1" two levels down is not
+ * flattened into FR-03's text.
+ */
+function splitDetails(items: ListItem[]): { details: string[]; own: ListItem[] } {
+  const details: string[] = [];
+  const own: ListItem[] = [];
+  for (const item of items) {
+    if (item.text && leadingId(item.text)) {
+      own.push(item);
+      continue;
+    }
+    if (item.text) details.push(item.text);
+    const inner = splitDetails(item.nested);
+    details.push(...inner.details);
+    own.push(...inner.own);
+  }
+  return { details, own };
 }
 
 function isEmptyValue(v: string): boolean {
-  return ['', '-', '–', 'na', 'n/a', 'none', 'nil'].includes(v.trim().toLowerCase());
+  return ['', '-', '–', '—', 'na', 'n/a', 'none', 'nil', 'tbd', 'tbc'].includes(v.trim().toLowerCase());
 }
 
 function messageOrNull(v: string | undefined): string | null {
@@ -279,6 +302,7 @@ export function parseBrdHtml(html: string): BrdDoc {
     assumptions: [],
     outline: [],
     warnings: [],
+    emptyIds: [],
   };
   const warnings = doc.warnings;
   let section: Section = 'preamble';
@@ -296,19 +320,34 @@ export function parseBrdHtml(html: string): BrdDoc {
     }
   };
 
-  const addRequirement = (id: string, text: string, priority: string | null, target: 'requirements' | 'nonFunctional') => {
+  /** Nested sub-bullets are details of their parent item: "Name", "Email" under "FR-03: collects details". */
+  const withDetails = (text: string, details: string[]) => [text, ...details.map((d) => `- ${d}`)].filter(Boolean).join('\n');
+
+  const addRequirement = (
+    id: string,
+    text: string,
+    priority: string | null,
+    target: 'requirements' | 'nonFunctional',
+    details: string[] = [],
+  ) => {
     const list = id.startsWith('NFR') ? doc.nonFunctional : target === 'nonFunctional' ? doc.nonFunctional : doc.requirements;
     if (seen.has(id)) {
       warnings.push(`Duplicate id ${id} in the BRD; kept the first.`);
       return;
     }
-    seen.add(id);
     // "… (Priority: High)" at the end of a list item.
     const suffix = /\s*\(\s*priority\s*[:\-]\s*([a-z0-9 ]+)\)\s*$/i.exec(text);
     if (suffix && !priority) {
       priority = suffix[1] ?? null;
       text = text.slice(0, suffix.index).trim();
     }
+    text = withDetails(isEmptyValue(text) ? '' : text, details);
+    if (!text) {
+      warnings.push(`Requirement ${id} has an id but no text; skipped.`);
+      if (!doc.emptyIds.includes(id)) doc.emptyIds.push(id);
+      return;
+    }
+    seen.add(id);
     const req: Requirement = { id, text, priority: normalisePriority(priority), section: sectionTitle || 'Unsectioned' };
     list.push(req);
   };
@@ -318,19 +357,32 @@ export function parseBrdHtml(html: string): BrdDoc {
       warnings.push(`Duplicate id ${id} in the BRD; kept the first.`);
       return;
     }
+    if (!text || isEmptyValue(text)) {
+      warnings.push(`Acceptance criterion ${id} has an id but no text; skipped.`);
+      if (!doc.emptyIds.includes(id)) doc.emptyIds.push(id);
+      return;
+    }
     seen.add(id);
     const ac: AcceptanceCriterion = { id, text, ...(parts ?? splitGherkin(text)) };
     doc.acceptanceCriteria.push(ac);
   };
 
   /** A line of text with or without a leading id, read in the context of the current section. */
-  const handleLine = (text: string, fromList: boolean) => {
+  const handleLine = (text: string, fromList: boolean, details: string[] = []) => {
     const lead = leadingId(text);
     if (lead) {
-      if (lead.id.startsWith('AC')) addCriterion(lead.id, lead.rest);
-      else addRequirement(lead.id, lead.rest, null, section === 'nonFunctional' ? 'nonFunctional' : 'requirements');
+      // Given/When/Then comes from the criterion itself; sub-bullet details only extend its text.
+      // A placeholder ("AC-02: TBD") is no text, for criteria as for requirements.
+      const rest = isEmptyValue(lead.rest) ? '' : lead.rest;
+      if (lead.id.startsWith('AC')) addCriterion(lead.id, withDetails(rest, details), splitGherkin(rest));
+      else addRequirement(lead.id, rest, null, section === 'nonFunctional' ? 'nonFunctional' : 'requirements', details);
       return;
     }
+    // In requirement and criteria lists, a bullet that is only a placeholder ("TBD") with nothing
+    // under it is not an item (elsewhere, e.g. "Out of scope: None", the text is kept as written).
+    const own = isEmptyValue(text) ? '' : text;
+    const itemSection = section === 'acceptance' || section === 'requirements' || section === 'nonFunctional';
+    if (itemSection && !own && !details.length) return;
     switch (section) {
       case 'overview':
         doc.overview.push(text);
@@ -347,7 +399,7 @@ export function parseBrdHtml(html: string): BrdDoc {
         if (fromList) {
           const id = nextFreeId('AC', doc.acceptanceCriteria.length + 1);
           warnings.push(`Acceptance criterion without an id; assigned ${id}: "${text.slice(0, 60)}"`);
-          addCriterion(id, text);
+          addCriterion(id, withDetails(own, details), splitGherkin(own));
         }
         break;
       case 'requirements':
@@ -357,7 +409,7 @@ export function parseBrdHtml(html: string): BrdDoc {
           const list = section === 'requirements' ? doc.requirements : doc.nonFunctional;
           const id = nextFreeId(prefix, list.length + 1);
           warnings.push(`Requirement without an id; assigned ${id}: "${text.slice(0, 60)}"`);
-          addRequirement(id, text, null, section);
+          addRequirement(id, own, null, section, details);
         }
         break;
       default:
@@ -382,45 +434,84 @@ export function parseBrdHtml(html: string): BrdDoc {
       Object.assign(doc.pageDetails, twoCol ? keyValues(rows) : records(rows)[0] ?? {});
       return;
     }
-    const idCol = keys.findIndex((k) => k === 'id' || k.endsWith('id') || k === 'no' || k === 'ref' || k === '');
-    const pickText = (pred: (k: string, i: number) => boolean) => keys.findIndex(pred);
-    if (section === 'acceptance') {
-      const g = pickText((k) => k === 'given');
-      const w = pickText((k) => k === 'when');
-      const t = pickText((k) => k === 'then');
-      const gwt = g >= 0 && w >= 0 && t >= 0;
-      // An id-like header ("Criteria ID", "AC No") is never the text column.
-      const textCol = pickText((k, i) => i !== idCol && /criteri|description|scenario|text|detail/.test(k) && !/(id|no|ref)$/.test(k));
-      rows.slice(1).forEach((r, i) => {
-        const idRaw = idCol >= 0 ? r[idCol] ?? '' : '';
-        const lead = leadingId(idRaw) ?? leadingId(r.join(' '));
-        const id = lead && lead.id.startsWith('AC') ? lead.id : nextFreeId('AC', doc.acceptanceCriteria.length + 1);
-        if (!lead || !lead.id.startsWith('AC')) warnings.push(`Acceptance criterion without an id in row ${i + 2}; assigned ${id}.`);
-        if (gwt) {
-          // Read the parts straight from their cells: no re-splitting, no doubled keywords.
-          const given = gherkinPart(r[g], 'given');
-          const when = gherkinPart(r[w], 'when');
-          const then = gherkinPart(r[t], 'then');
-          if (given || when || then) {
-            addCriterion(id, `Given ${given ?? ''}, when ${when ?? ''}, then ${then ?? ''}`, { given, when, then });
-          }
-          return;
-        }
-        const text = textCol >= 0 ? clean(r[textCol]) : clean(r.filter((_, j) => j !== idCol).join(' '));
-        if (text) addCriterion(id, text);
-      });
-      return;
-    }
-    if (section === 'requirements' || section === 'nonFunctional') {
-      const textCol = pickText((k) => /requirement|description|text|detail|statement/.test(k) && !k.endsWith('id'));
-      const prCol = pickText((k) => k.includes('priority') || k.includes('moscow'));
+    if (section === 'acceptance' || section === 'requirements' || section === 'nonFunctional') {
       const target = section;
-      rows.slice(1).forEach((r) => {
-        const idRaw = idCol >= 0 ? r[idCol] ?? '' : r[0] ?? '';
-        const lead = leadingId(idRaw);
-        const text = textCol >= 0 ? clean(r[textCol]) : clean(r.slice(1).join(' '));
-        if (lead && text) addRequirement(lead.id, text, prCol >= 0 ? r[prCol] ?? null : null, target);
-        else if (text) handleLine(text, true);
+      const ownKind = target === 'acceptance' ? /^AC-/ : /^(FR|NFR|REQ|BR)-/;
+      const ownId = (v: string | undefined) => {
+        const lead = leadingId(v ?? '');
+        return lead && ownKind.test(lead.id) ? lead : null;
+      };
+      // A first row that already holds an id ("FR-01 | Show form") is data, not a header.
+      const headerless = header.some((c) => ownId(c));
+      const colKeys = headerless ? [] : keys;
+      const body = headerless ? rows : rows.slice(1);
+      const colKey = (j: number) => colKeys[j] ?? '';
+      // Cross-reference columns never give a row its id or its text.
+      const crossRef = (k: string) => /link|relat|trace|depend|mapped|cover|parent|supersed|replac|seealso|duplicat|source/.test(k);
+      const idLikeHeader = (k: string) => k === '' || /(id|no|num|number|ref)$/.test(k);
+      // Id column: an id-like header ("ID", "Req ID", "Requirement No", "#") whose cells really hold ids of
+      // this section's kind. A "#" or "No" column of plain serial numbers is not one.
+      const idCol = colKeys.findIndex((k, j) => !crossRef(k) && idLikeHeader(k) && body.some((r) => ownId(r[j])));
+      const pick = (pred: (k: string) => boolean) => colKeys.findIndex((k, j) => j !== idCol && !crossRef(k) && pred(k));
+      /** A row's id: from the id column, else the id its text starts with, else the first cell starting with one. */
+      const rowId = (r: string[], text: string) =>
+        (idCol >= 0 ? ownId(r[idCol]) : null) ??
+        ownId(text) ??
+        r.map((c, j) => (crossRef(colKey(j)) ? null : ownId(c))).find((l) => l !== null) ??
+        null;
+      /** Text without a text column: the other cells, minus bare ids, cross-references and `skip` columns. */
+      const restText = (r: string[], skip: number) =>
+        clean(r.filter((c, j) => j !== idCol && j !== skip && !crossRef(colKey(j)) && ownId(c)?.rest !== '').join(' '));
+      /** "FR-01: Show form" in the text cell itself: the id is not part of the text. */
+      const withoutId = (text: string, id: string) => {
+        const lead = ownId(text);
+        return lead && lead.id === id ? lead.rest : text;
+      };
+      const rowNum = (i: number) => i + (headerless ? 1 : 2);
+
+      if (target === 'acceptance') {
+        const g = colKeys.indexOf('given');
+        const w = colKeys.indexOf('when');
+        const t = colKeys.indexOf('then');
+        const gwt = g >= 0 && w >= 0 && t >= 0;
+        const textCol = pick((k) => /criteri|description|scenario|text|detail/.test(k) && !idLikeHeader(k));
+        body.forEach((r, i) => {
+          let text: string;
+          let parts: Pick<AcceptanceCriterion, 'given' | 'when' | 'then'> | undefined;
+          if (gwt) {
+            // Read the parts straight from their cells: no re-splitting, no doubled keywords.
+            const given = gherkinPart(r[g], 'given');
+            const when = gherkinPart(r[w], 'when');
+            const then = gherkinPart(r[t], 'then');
+            parts = { given, when, then };
+            text = given || when || then ? `Given ${given ?? ''}, when ${when ?? ''}, then ${then ?? ''}` : '';
+          } else {
+            text = textCol >= 0 ? clean(r[textCol]) : restText(r, -1);
+          }
+          const lead = rowId(r, text);
+          if (lead) text = withoutId(text, lead.id);
+          if (!text || isEmptyValue(text)) {
+            // An id with no text is reported (addCriterion warns); a row with neither is just empty.
+            if (lead) addCriterion(lead.id, '');
+            return;
+          }
+          const id = lead ? lead.id : nextFreeId('AC', doc.acceptanceCriteria.length + 1);
+          if (!lead) warnings.push(`Acceptance criterion without an id in row ${rowNum(i)}; assigned ${id}.`);
+          addCriterion(id, text, parts);
+        });
+        return;
+      }
+
+      // Requirements: prefer a real description column over a bare "Requirement" one.
+      const described = pick((k) => /description|text|detail|statement/.test(k) && !idLikeHeader(k));
+      const textCol = described >= 0 ? described : pick((k) => /requirement/.test(k) && !idLikeHeader(k));
+      const prCol = pick((k) => k.includes('priority') || k.includes('moscow'));
+      body.forEach((r) => {
+        const text = textCol >= 0 ? clean(r[textCol]) : restText(r, prCol);
+        const lead = rowId(r, text);
+        // With an id, always go through addRequirement: an empty or "TBD" text is then reported, not lost.
+        if (lead) addRequirement(lead.id, withoutId(text, lead.id), prCol >= 0 ? r[prCol] ?? null : null, target);
+        else if (text && !isEmptyValue(text)) handleLine(text, true);
       });
       return;
     }
@@ -476,7 +567,25 @@ export function parseBrdHtml(html: string): BrdDoc {
     if (tag === 'table') {
       handleTable(tableRows(el));
     } else if (tag === 'ul' || tag === 'ol') {
-      listItems(el).forEach((item) => handleLine(item, true));
+      const walk = (items: ListItem[]) => {
+        for (const item of items) {
+          if (section === 'requirements' || section === 'nonFunctional' || section === 'acceptance') {
+            // An item with no text of its own only wraps a nested list: read that list as top-level items.
+            if (!item.text) {
+              walk(item.nested);
+              continue;
+            }
+            // Sub-bullets without their own id are details of the parent; ones with an id stand alone.
+            const { details, own } = splitDetails(item.nested);
+            handleLine(item.text, true, details);
+            walk(own);
+          } else {
+            if (item.text) handleLine(item.text, true);
+            walk(item.nested);
+          }
+        }
+      };
+      walk(listTree(el));
     } else if (tag === 'p') {
       const text = clean(el.text);
       if (text) handleLine(text, false);

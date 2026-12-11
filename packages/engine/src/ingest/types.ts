@@ -60,6 +60,8 @@ export interface BrdDoc {
   /** Heading outline, in document order. */
   outline: { level: number; text: string }[];
   warnings: string[];
+  /** Ids the BRD lists with no text ("FR-09 | TBD"): skipped with a warning. Internal; not in ingest.json. */
+  emptyIds: string[];
 }
 
 export interface TestCase {
@@ -118,7 +120,7 @@ export interface IngestResult {
     brd: { file: string; sha256: string };
     sheet: { file: string; sha256: string };
   };
-  brd: Omit<BrdDoc, 'warnings'>;
+  brd: Omit<BrdDoc, 'warnings' | 'emptyIds'>;
   testCases: TestCase[];
   dataEvents: DataEvent[];
   regressionUrls: RegressionUrl[];

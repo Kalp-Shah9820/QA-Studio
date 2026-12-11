@@ -24,9 +24,13 @@ const ID_NUM = String.raw`\d{1,4}(?:\.\d{1,3})*`;
 const ID_RE = new RegExp(String.raw`\b(FR|NFR|AC|REQ|BR)\s*[-_ ]?\s*(${ID_NUM})\b`, 'gi');
 const LEADING_ID_RE = new RegExp(String.raw`^\s*(FR|NFR|AC|REQ|BR)\s*[-_ ]?\s*(${ID_NUM})(?!\.?\d)\s*[:.)\-–—]?\s*(.*)$`, 'is');
 
-/** "fr_3", "FR 03", "FR-3" → "FR-03"; "FR-1.2" → "FR-01.2" (only the first part is padded). */
+/**
+ * "fr_3", "FR 03", "FR-003" → "FR-03": one spelling per id, so BRD and sheet ids always match.
+ * "FR-1.2" → "FR-01.2" (only the first part is padded; sub-numbers lose leading zeros too).
+ */
 export function normaliseRefId(prefix: string, num: string): string {
-  const [head = '', ...rest] = num.split('.');
+  const parts = num.split('.').map((p) => String(Number.parseInt(p, 10) || 0));
+  const [head = '0', ...rest] = parts;
   return `${prefix.toUpperCase()}-${[head.padStart(2, '0'), ...rest].join('.')}`;
 }
 
@@ -64,9 +68,14 @@ export function splitLines(value: unknown): string[] {
   if (!text.includes('\n') && /(^|\s)\d+[.)]\s/.test(text)) {
     text = text.replace(/\s+(?=\d+[.)]\s)/g, '\n');
   }
+  // Strip list numbering only: "1. ", "1.Open", "2)Click", "3: ", "4 - Open", "5- Open", "Step 6:Check",
+  // and a bare "1." on its own line. Never "3-digit", "10:00", "1.5 kg", "2024-12-01", "Step 2 is shown"
+  // (a step about the form's step 2) or a range such as "8 - 20 characters": after ".", ")" or ":" a
+  // space, a letter or the end of the line must follow; after a dash, a space and then a letter.
+  const numbering = /^\s*(?:step\s*\d+\s*[:.)\-–]\s*|\d{1,3}\s*[.):](?=\s|\p{L}|$)\s*|\d{1,3}\s*[-–]\s+(?=\p{L}))/iu;
   return text
     .split('\n')
-    .map((line) => line.replace(/^\s*(?:step\s*)?\d+\s*[.):-]\s*/i, '').replace(/^\s*[-•*]\s+/, '').trim())
+    .map((line) => line.replace(numbering, '').replace(/^\s*[-•*]\s+/, '').trim())
     .filter(Boolean);
 }
 

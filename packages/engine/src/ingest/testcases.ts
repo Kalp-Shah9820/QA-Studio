@@ -33,7 +33,10 @@ interface Grid {
  * a Module merged over several rows applies to each row, while a label merged ACROSS a row
  * ("Module: Validation" over A7:M7) stays in one cell and is still recognised as a label.
  */
-function grid(ws: XLSX.WorkSheet): Grid {
+function grid(source: XLSX.WorkSheet): Grid {
+  // Work on a shallow copy: filling must not change the workbook, or a second read of the
+  // same sheet would no longer see which cells came from merges.
+  const ws: XLSX.WorkSheet = { ...source };
   const range = XLSX.utils.decode_range(ws['!ref'] ?? 'A1:A1');
   const mergedDown = new Set<string>();
   for (const m of ws['!merges'] ?? []) {
