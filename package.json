@@ -13,6 +13,10 @@
     "start:site:live": "npm run start:live -w @qa-studio/demo-site",
     "media": "npm run media -w @qa-studio/demo-site",
     "smoke:site": "npm run smoke -w @qa-studio/demo-site",
+    "samples": "npm run samples -w @qa-studio/engine",
+    "ingest": "npm run ingest -w @qa-studio/engine --",
+    "ingest:samples": "npm run ingest:samples -w @qa-studio/engine",
+    "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "engines": {

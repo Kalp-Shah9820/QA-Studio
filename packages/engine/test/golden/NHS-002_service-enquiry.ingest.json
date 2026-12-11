@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": 1,
+  "itemId": "NHS-002_service-enquiry",
+  "ticket": "NHS-002",
+  "title": "Service Enquiry Form",
+  "kind": "form",
+  "page": {
+    "path": "/service-enquiry",
+    "url": "https://www.nimbus-home.example/service-enquiry"
+  },
+  "source": {
+    "brd": {
+      "file": "NHS-002_service-enquiry.brd.docx",
+      "sha256": "c76fc5fc69899a60572bb4956f7c9784c6ac74923dbe6bedecb8f66b8f8b8b8c"
+    },
+    "sheet": {
+      "file": "NHS-002_service-enquiry.testcases.xlsx",
+      "sha256": "64009362305df7f94caa823a989f0821841989cd1666813e858002cf5c007b59"
+    }
+  },
+  "brd": {
+    "title": "NHS-002 Service Enquiry Form",
+    "documentControl": {
+      "Document": "Business Requirements Document",
+      "Ticket": "NHS-002",
+      "Title": "Service Enquiry Form",
+      "Version": "2.0",
+      "Status": "Approved",
+      "Date": "2026-11-02",
+      "Prepared by": "Business Analysis, Nimbus Digital",
+      "Approved by": "Product Owner, Nimbus Digital"
+    },
+    "pageDetails": {
+      "Page name": "Get a free solar quote",
+      "Page URL": "https://www.nimbus-home.example/service-enquiry",
+      "Page type": "Form with OTP verification",
+      "Themes": "classic, modern (same content, different markup)",
+      "Devices": "Desktop 1440 px, tablet 768 px, mobile 375 px"
+    },
+    "overview": [
+      "The Service Enquiry form captures solar quote requests. To reduce fake leads, the customer's mobile number is verified with a one-time password (OTP) before the enquiry is accepted.",
+      "The form adapts to the customer: the City list depends on the chosen State, and a Referral Code field appears only for referred customers."
+    ],
+    "scope": {
+      "in": [
+        "Enquiry form with dependent and conditional fields",
+        "Text captcha",
+        "OTP step: send, verify, resend with a 30-second cooldown",
+        "Inline success message with an enquiry reference"
+      ],
+      "out": [
+        "Payment or deposit collection",
+        "Quote calculation",
+        "SMS gateway configuration"
+      ]
+    },
+    "requirements": [
+      {
+        "id": "FR-01",
+        "text": "The page shall display the enquiry form with Customer Type, Full Name, Email ID, Mobile Number, State, City, Service Required, Monthly Electricity Bill, a referral checkbox, Captcha and Consent.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-02",
+        "text": "Customer Type shall be a single choice of Homeowner, Business or Housing society.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-03",
+        "text": "City shall stay disabled until a State is selected, and shall list only the cities of the selected State.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-04",
+        "text": "The Referral Code field shall appear only when \"I have a referral code\" is ticked, and is then mandatory.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-05",
+        "text": "Monthly Electricity Bill shall accept whole amounts from ₹500 to ₹1,00,000.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-06",
+        "text": "A text captcha shall be shown; a wrong captcha shall be rejected by the server.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-07",
+        "text": "All fields shall be validated as per the field specification, with inline error messages.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-08",
+        "text": "On a valid submission a 6-digit OTP shall be sent to the mobile number and an OTP step shall be shown.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-09",
+        "text": "An incorrect OTP shall show an error and let the customer try again.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-10",
+        "text": "\"Resend code\" shall become available only 30 seconds after the last code was sent.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-11",
+        "text": "After successful OTP verification an inline success message with the enquiry reference shall be shown.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-12",
+        "text": "Verified enquiries shall be pushed to the CRM within 15 minutes.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-13",
+        "text": "State, City and Service lists shall be maintained by content authors in the CMS.",
+        "priority": "low",
+        "section": "Functional requirements"
+      }
+    ],
+    "nonFunctional": [
+      {
+        "id": "NFR-01",
+        "text": "The form, including the OTP step, shall meet WCAG 2.1 AA.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-02",
+        "text": "Largest Contentful Paint shall be under 2.5 seconds on a typical 4G connection.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-03",
+        "text": "The OTP SMS shall reach the customer within 30 seconds.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-04",
+        "text": "The page shall have a unique title and a meta description.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-01",
+        "text": "Given the enquiry page is open, when the user clicks Continue without entering data, then each mandatory field shows its required message",
+        "given": "the enquiry page is open",
+        "when": "the user clicks Continue without entering data",
+        "then": "each mandatory field shows its required message"
+      },
+      {
+        "id": "AC-02",
+        "text": "Given no State is selected, when the user looks at the City field, then City is disabled",
+        "given": "no State is selected",
+        "when": "the user looks at the City field",
+        "then": "City is disabled"
+      },
+      {
+        "id": "AC-03",
+        "text": "Given the user selects State \"Karnataka\", when the City list is opened, then only Bengaluru, Mysuru and Mangaluru are listed",
+        "given": "the user selects State \"Karnataka\"",
+        "when": "the City list is opened",
+        "then": "only Bengaluru, Mysuru and Mangaluru are listed"
+      },
+      {
+        "id": "AC-04",
+        "text": "Given the referral checkbox is ticked, when the user submits with an empty Referral Code, then \"Please enter your referral code.\" is shown",
+        "given": "the referral checkbox is ticked",
+        "when": "the user submits with an empty Referral Code",
+        "then": "\"Please enter your referral code.\" is shown"
+      },
+      {
+        "id": "AC-05",
+        "text": "Given a monthly bill of 200, when the user submits, then the amount range error is shown",
+        "given": "a monthly bill of 200",
+        "when": "the user submits",
+        "then": "the amount range error is shown"
+      },
+      {
+        "id": "AC-06",
+        "text": "Given all details are valid, when the user clicks Continue, then the OTP step is shown with the masked mobile number",
+        "given": "all details are valid",
+        "when": "the user clicks Continue",
+        "then": "the OTP step is shown with the masked mobile number"
+      },
+      {
+        "id": "AC-07",
+        "text": "Given the OTP step is shown, when the user enters a wrong OTP, then \"The code you entered is incorrect. Please try again.\" is shown",
+        "given": "the OTP step is shown",
+        "when": "the user enters a wrong OTP",
+        "then": "\"The code you entered is incorrect. Please try again.\" is shown"
+      },
+      {
+        "id": "AC-08",
+        "text": "Given an OTP was just sent, when the user looks at \"Resend code\", then it is disabled and shows a countdown for 30 seconds",
+        "given": "an OTP was just sent",
+        "when": "the user looks at \"Resend code\"",
+        "then": "it is disabled and shows a countdown for 30 seconds"
+      },
+      {
+        "id": "AC-09",
+        "text": "Given the correct OTP, when the user clicks Verify, then \"Thank you! Your enquiry is confirmed.\" and a reference number are shown",
+        "given": "the correct OTP",
+        "when": "the user clicks Verify",
+        "then": "\"Thank you! Your enquiry is confirmed.\" and a reference number are shown"
+      },
+      {
+        "id": "AC-10",
+        "text": "Given a wrong captcha, when the user clicks Continue, then the captcha error is shown and no OTP is sent",
+        "given": "a wrong captcha",
+        "when": "the user clicks Continue",
+        "then": "the captcha error is shown and no OTP is sent"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Customer Type",
+        "type": "Radio",
+        "mandatory": true,
+        "validation": "One option",
+        "messages": {
+          "required": "Please select a customer type.",
+          "invalid": null
+        },
+        "extra": {}
+      },
+      {
+        "name": "Full Name",
+        "type": "Text",
+        "mandatory": true,
+        "validation": "Letters, spaces, apostrophe, dot and hyphen; 2 to 80 characters",
+        "messages": {
+          "required": "Please enter your full name.",
+          "invalid": "Please enter a name using letters only."
+        },
+        "extra": {}
+      },
+      {
+        "name": "Email ID",
+        "type": "Email",
+        "mandatory": true,
+        "validation": "Valid email format",
+        "messages": {
+          "required": "Please enter your email address.",
+          "invalid": "Please enter a valid email address."
+        },
+        "extra": {}
+      },
+      {
+        "name": "Mobile Number",
+        "type": "Text (numeric)",
+        "mandatory": true,
+        "validation": "10 digits starting with 6 to 9",
+        "messages": {
+          "required": "Please enter your mobile number.",
+          "invalid": "Please enter a valid 10-digit mobile number."
+        },
+        "extra": {
+          "Notes": "OTP is sent to this number"
+        }
+      },
+      {
+        "name": "State",
+        "type": "Dropdown",
+        "mandatory": true,
+        "validation": "From the list",
+        "messages": {
+          "required": "Please select your state.",
+          "invalid": null
+        },
+        "extra": {}
+      },
+      {
+        "name": "City",
+        "type": "Dropdown",
+        "mandatory": true,
+        "validation": "Cities of the selected State",
+        "messages": {
+          "required": "Please select a city.",
+          "invalid": null
+        },
+        "extra": {
+          "Notes": "Disabled until State is selected"
+        }
+      },
+      {
+        "name": "Service Required",
+        "type": "Dropdown",
+        "mandatory": true,
+        "validation": "From the list",
+        "messages": {
+          "required": "Please choose a service.",
+          "invalid": null
+        },
+        "extra": {}
+      },
+      {
+        "name": "Monthly Electricity Bill",
+        "type": "Number",
+        "mandatory": true,
+        "validation": "500 to 100000",
+        "messages": {
+          "required": "Please enter your average monthly bill.",
+          "invalid": "Enter an amount between ₹500 and ₹1,00,000."
+        },
+        "extra": {}
+      },
+      {
+        "name": "I have a referral code",
+        "type": "Checkbox",
+        "mandatory": false,
+        "validation": null,
+        "messages": {
+          "required": null,
+          "invalid": null
+        },
+        "extra": {
+          "Notes": "Shows the Referral Code field"
+        }
+      },
+      {
+        "name": "Referral Code",
+        "type": "Text",
+        "mandatory": "conditional",
+        "validation": "Format AAA-9999, e.g. SUN-1234",
+        "messages": {
+          "required": "Please enter your referral code.",
+          "invalid": "Please enter a valid referral code, for example SUN-1234."
+        },
+        "extra": {
+          "Notes": "Visible only when the referral checkbox is ticked"
+        }
+      },
+      {
+        "name": "Captcha",
+        "type": "Text",
+        "mandatory": true,
+        "validation": "Must match the characters shown",
+        "messages": {
+          "required": "Please enter the characters shown.",
+          "invalid": "The characters you entered do not match. Please try again."
+        },
+        "extra": {}
+      },
+      {
+        "name": "Consent",
+        "type": "Checkbox",
+        "mandatory": true,
+        "validation": "Must be ticked",
+        "messages": {
+          "required": "Please accept the terms to continue.",
+          "invalid": null
+        },
+        "extra": {}
+      },
+      {
+        "name": "OTP",
+        "type": "Text (numeric)",
+        "mandatory": true,
+        "validation": "6 digits",
+        "messages": {
+          "required": "Please enter the 6-digit code.",
+          "invalid": "The code you entered is incorrect. Please try again."
+        },
+        "extra": {
+          "Notes": "Shown on the OTP step"
+        }
+      }
+    ],
+    "components": [],
+    "analytics": [
+      {
+        "Event": "form_start",
+        "Trigger": "First interaction with any field"
+      },
+      {
+        "Event": "form_error",
+        "Trigger": "A validation error is shown"
+      },
+      {
+        "Event": "form_submit",
+        "Trigger": "Continue clicked with valid details"
+      },
+      {
+        "Event": "otp_sent",
+        "Trigger": "An OTP is sent or re-sent"
+      },
+      {
+        "Event": "otp_verified",
+        "Trigger": "OTP verified successfully"
+      }
+    ],
+    "links": [
+      {
+        "text": "Service Enquiry design v5 (Figma)",
+        "href": "https://design.nimbus-home.example/files/service-enquiry-v5",
+        "kind": "design"
+      },
+      {
+        "text": "Get a free solar quote",
+        "href": "https://www.nimbus-home.example/service-enquiry",
+        "kind": "page"
+      },
+      {
+        "text": "Tracking plan: lead forms",
+        "href": "https://docs.nimbus-home.example/analytics/lead-forms",
+        "kind": "document"
+      },
+      {
+        "text": "OTP service specification",
+        "href": "https://docs.nimbus-home.example/platform/otp-service",
+        "kind": "document"
+      }
+    ],
+    "assumptions": [
+      "In test environments the OTP is fixed at 000000 so automated tests can complete the flow.",
+      "Open question: should the Referral Code be validated against active campaigns? Not in this release."
+    ],
+    "outline": [
+      {
+        "level": 1,
+        "text": "NHS-002 Service Enquiry Form"
+      },
+      {
+        "level": 1,
+        "text": "1. Document control"
+      },
+      {
+        "level": 1,
+        "text": "2. Overview"
+      },
+      {
+        "level": 1,
+        "text": "3. Scope"
+      },
+      {
+        "level": 2,
+        "text": "In scope"
+      },
+      {
+        "level": 2,
+        "text": "Out of scope"
+      },
+      {
+        "level": 1,
+        "text": "4. Page details"
+      },
+      {
+        "level": 1,
+        "text": "5. Functional requirements"
+      },
+      {
+        "level": 1,
+        "text": "6. Field specification"
+      },
+      {
+        "level": 1,
+        "text": "7. Acceptance criteria"
+      },
+      {
+        "level": 1,
+        "text": "8. Non-functional requirements"
+      },
+      {
+        "level": 1,
+        "text": "9. Analytics requirements"
+      },
+      {
+        "level": 1,
+        "text": "10. Links and references"
+      },
+      {
+        "level": 1,
+        "text": "11. Assumptions and open questions"
+      }
+    ]
+  },
+  "testCases": [
+    {
+      "id": "TC_001",
+      "module": "Page load",
+      "scenario": "Verify the enquiry page loads",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the Service Enquiry page (/service-enquiry)"
+      ],
+      "testData": null,
+      "expected": "The page loads with the heading \"Get a free solar quote\" and the enquiry form",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-01"
+      ],
+      "row": 6
+    },
+    {
+      "id": "TC_002",
+      "module": "Page load",
+      "scenario": "Verify all fields are displayed",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the page",
+        "Observe the form"
+      ],
+      "testData": null,
+      "expected": "All fields listed in FR-01 are displayed with labels; Referral Code is not visible",
+      "priority": "high",
+      "type": "UI",
+      "refs": [
+        "FR-01"
+      ],
+      "row": 7
+    },
+    {
+      "id": "TC_003",
+      "module": "Customer type",
+      "scenario": "Verify customer type options",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Select Homeowner",
+        "Select Business"
+      ],
+      "testData": null,
+      "expected": "Options are Homeowner, Business and Housing society; only one can be selected at a time",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-02"
+      ],
+      "row": 8
+    },
+    {
+      "id": "TC_004",
+      "module": "Validation",
+      "scenario": "Verify required errors on empty submit",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Click Continue without entering data"
+      ],
+      "testData": null,
+      "expected": "Each mandatory field shows its required message and no OTP is sent",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-07",
+        "AC-01"
+      ],
+      "row": 9
+    },
+    {
+      "id": "TC_005",
+      "module": "State and city",
+      "scenario": "Verify City is disabled until a State is selected",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the page",
+        "Check the City field",
+        "Select State \"Gujarat\"",
+        "Check the City field again"
+      ],
+      "testData": null,
+      "expected": "City is disabled before a State is chosen and enabled after",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-03",
+        "AC-02"
+      ],
+      "row": 10
+    },
+    {
+      "id": "TC_006",
+      "module": "State and city",
+      "scenario": "Verify City lists only cities of the State",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Select State \"Karnataka\"",
+        "Open the City dropdown"
+      ],
+      "testData": null,
+      "expected": "Only Bengaluru, Mysuru and Mangaluru are listed",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-03",
+        "AC-03"
+      ],
+      "row": 11
+    },
+    {
+      "id": "TC_007",
+      "module": "State and city",
+      "scenario": "Verify City resets when State changes",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Select State \"Gujarat\" and City \"Surat\"",
+        "Change State to \"Maharashtra\""
+      ],
+      "testData": null,
+      "expected": "City resets to \"Select a city\" and lists Mumbai, Pune and Nagpur",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-03"
+      ],
+      "row": 12
+    },
+    {
+      "id": "TC_008",
+      "module": "Validation",
+      "scenario": "Verify Full Name rejects digits",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the test data in Full Name",
+        "Click Continue"
+      ],
+      "testData": "Full Name: Ravi 2",
+      "expected": "\"Please enter a name using letters only.\" is displayed",
+      "priority": "medium",
+      "type": "Negative",
+      "refs": [
+        "FR-07"
+      ],
+      "row": 13
+    },
+    {
+      "id": "TC_009",
+      "module": "Validation",
+      "scenario": "Verify invalid email is rejected",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the test data in Email ID",
+        "Click Continue"
+      ],
+      "testData": "Email: ravi@@example.com",
+      "expected": "\"Please enter a valid email address.\" is displayed",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-07"
+      ],
+      "row": 14
+    },
+    {
+      "id": "TC_010",
+      "module": "Validation",
+      "scenario": "Verify invalid mobile number is rejected",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the test data in Mobile Number",
+        "Click Continue"
+      ],
+      "testData": "Mobile: 12345",
+      "expected": "\"Please enter a valid 10-digit mobile number.\" is displayed",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-07"
+      ],
+      "row": 15
+    },
+    {
+      "id": "TC_011",
+      "module": "Monthly bill",
+      "scenario": "Verify bill below the minimum",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the test data in Monthly Electricity Bill",
+        "Click Continue"
+      ],
+      "testData": "Bill: 200",
+      "expected": "\"Enter an amount between ₹500 and ₹1,00,000.\" is displayed",
+      "priority": "medium",
+      "type": "Negative",
+      "refs": [
+        "FR-05",
+        "AC-05"
+      ],
+      "row": 16
+    },
+    {
+      "id": "TC_012",
+      "module": "Monthly bill",
+      "scenario": "Verify bill above the maximum",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the test data in Monthly Electricity Bill",
+        "Click Continue"
+      ],
+      "testData": "Bill: 250000",
+      "expected": "\"Enter an amount between ₹500 and ₹1,00,000.\" is displayed",
+      "priority": "low",
+      "type": "Negative",
+      "refs": [
+        "FR-05"
+      ],
+      "row": 17
+    },
+    {
+      "id": "TC_013",
+      "module": "Referral",
+      "scenario": "Verify Referral Code is hidden by default",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the page"
+      ],
+      "testData": null,
+      "expected": "Referral Code field is not visible",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-04"
+      ],
+      "row": 18
+    },
+    {
+      "id": "TC_014",
+      "module": "Referral",
+      "scenario": "Verify Referral Code is mandatory when shown",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Tick \"I have a referral code\"",
+        "Leave Referral Code empty",
+        "Click Continue"
+      ],
+      "testData": null,
+      "expected": "\"Please enter your referral code.\" is displayed",
+      "priority": "medium",
+      "type": "Negative",
+      "refs": [
+        "FR-04",
+        "AC-04"
+      ],
+      "row": 19
+    },
+    {
+      "id": "TC_015",
+      "module": "Referral",
+      "scenario": "Verify Referral Code format",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Tick \"I have a referral code\"",
+        "Enter the test data",
+        "Click Continue"
+      ],
+      "testData": "Referral Code: SUN1234",
+      "expected": "\"Please enter a valid referral code, for example SUN-1234.\" is displayed",
+      "priority": "low",
+      "type": "Negative",
+      "refs": [
+        "FR-04"
+      ],
+      "row": 20
+    },
+    {
+      "id": "TC_016",
+      "module": "Captcha",
+      "scenario": "Verify a wrong captcha is rejected",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Fill all fields with valid data",
+        "Enter a wrong captcha",
+        "Click Continue"
+      ],
+      "testData": "Captcha: XXXXX",
+      "expected": "\"The characters you entered do not match. Please try again.\" is displayed and no OTP step is shown",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-06",
+        "AC-10"
+      ],
+      "row": 21
+    },
+    {
+      "id": "TC_017",
+      "module": "Validation",
+      "scenario": "Verify consent is mandatory",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Fill all fields with valid data",
+        "Leave consent unticked",
+        "Click Continue"
+      ],
+      "testData": null,
+      "expected": "\"Please accept the terms to continue.\" is displayed",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-07"
+      ],
+      "row": 22
+    },
+    {
+      "id": "TC_018",
+      "module": "OTP",
+      "scenario": "Verify the OTP step is shown after a valid submission",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Fill all fields with valid data",
+        "Click Continue"
+      ],
+      "testData": "Mobile: 9123456780",
+      "expected": "The OTP step is shown with the text \"We sent a 6-digit code to +91 ******6780.\"",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-08",
+        "AC-06"
+      ],
+      "row": 23
+    },
+    {
+      "id": "TC_019",
+      "module": "OTP",
+      "scenario": "Verify a wrong OTP is rejected",
+      "description": null,
+      "preconditions": [
+        "OTP step is shown"
+      ],
+      "steps": [
+        "Enter the test data as OTP",
+        "Click Verify"
+      ],
+      "testData": "OTP: 123456",
+      "expected": "\"The code you entered is incorrect. Please try again.\" is displayed",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-09",
+        "AC-07"
+      ],
+      "row": 24
+    },
+    {
+      "id": "TC_020",
+      "module": "OTP",
+      "scenario": "Verify OTP must be 6 digits",
+      "description": null,
+      "preconditions": [
+        "OTP step is shown"
+      ],
+      "steps": [
+        "Enter the test data as OTP",
+        "Click Verify"
+      ],
+      "testData": "OTP: 12ab",
+      "expected": "An error is shown and the code is not accepted",
+      "priority": "medium",
+      "type": "Negative",
+      "refs": [
+        "FR-09"
+      ],
+      "row": 25
+    },
+    {
+      "id": "TC_021",
+      "module": "OTP",
+      "scenario": "Verify Resend is disabled for 30 seconds",
+      "description": null,
+      "preconditions": [
+        "OTP step was just shown"
+      ],
+      "steps": [
+        "Look at the \"Resend code\" button"
+      ],
+      "testData": null,
+      "expected": "The button is disabled and shows a countdown",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-10",
+        "AC-08"
+      ],
+      "row": 26
+    },
+    {
+      "id": "TC_022",
+      "module": "OTP",
+      "scenario": "Verify a new code can be requested after 30 seconds",
+      "description": null,
+      "preconditions": [
+        "OTP step is shown"
+      ],
+      "steps": [
+        "Wait 30 seconds",
+        "Click \"Resend code\""
+      ],
+      "testData": null,
+      "expected": "A message confirms that a new code was sent",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-10"
+      ],
+      "row": 27
+    },
+    {
+      "id": "TC_023",
+      "module": "OTP",
+      "scenario": "Verify successful OTP verification",
+      "description": null,
+      "preconditions": [
+        "OTP step is shown"
+      ],
+      "steps": [
+        "Enter the automation OTP",
+        "Click Verify"
+      ],
+      "testData": "OTP: 000000",
+      "expected": "\"Thank you! Your enquiry is confirmed.\" is shown with an enquiry reference",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-11",
+        "AC-09"
+      ],
+      "row": 28
+    },
+    {
+      "id": "TC_024",
+      "module": "Integration",
+      "scenario": "Verify the OTP SMS reaches a real phone",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Submit the form with a real test phone number",
+        "Wait for the SMS"
+      ],
+      "testData": null,
+      "expected": "The SMS with a 6-digit code arrives within 30 seconds",
+      "priority": "medium",
+      "type": "Integration",
+      "refs": [
+        "NFR-03"
+      ],
+      "row": 29
+    },
+    {
+      "id": "TC_025",
+      "module": "Integration",
+      "scenario": "Verify the verified enquiry appears in the CRM",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Complete the enquiry with OTP",
+        "Search the CRM for the reference"
+      ],
+      "testData": null,
+      "expected": "The enquiry is in the CRM within 15 minutes",
+      "priority": "medium",
+      "type": "Integration",
+      "refs": [
+        "FR-12"
+      ],
+      "row": 30
+    },
+    {
+      "id": "TC_026",
+      "module": "CMS",
+      "scenario": "Verify an author can add a city in the CMS",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Log in to the CMS as an author",
+        "Add \"Bhavnagar\" to Gujarat and publish",
+        "Open the enquiry page and select Gujarat"
+      ],
+      "testData": null,
+      "expected": "Bhavnagar appears in the City list",
+      "priority": "low",
+      "type": "Functional",
+      "refs": [
+        "FR-13"
+      ],
+      "row": 31
+    },
+    {
+      "id": "TC_027",
+      "module": "Accessibility",
+      "scenario": "Verify there are no serious accessibility violations",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Run an automated accessibility scan on the form and on the OTP step"
+      ],
+      "testData": null,
+      "expected": "No serious or critical violations are reported",
+      "priority": "medium",
+      "type": "Accessibility",
+      "refs": [
+        "NFR-01"
+      ],
+      "row": 32
+    },
+    {
+      "id": "TC_028",
+      "module": "UI",
+      "scenario": "Verify the mobile layout matches Figma",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the page at 375 px",
+        "Compare with the Figma design"
+      ],
+      "testData": null,
+      "expected": "Layout, spacing and typography match the design",
+      "priority": "low",
+      "type": "UI",
+      "refs": [],
+      "row": 33
+    }
+  ],
+  "dataEvents": [
+    {
+      "event": "form_view",
+      "trigger": "Enquiry page loads",
+      "parameters": {
+        "form_name": "service_enquiry"
+      },
+      "notes": null,
+      "row": 2
+    },
+    {
+      "event": "form_start",
+      "trigger": "First interaction with any field",
+      "parameters": {
+        "form_name": "service_enquiry"
+      },
+      "notes": null,
+      "row": 3
+    },
+    {
+      "event": "form_error",
+      "trigger": "A validation error is shown",
+      "parameters": {
+        "form_name": "service_enquiry",
+        "field_name": "<field>",
+        "error_message": "<message>"
+      },
+      "notes": "One event per field in error",
+      "row": 4
+    },
+    {
+      "event": "form_submit",
+      "trigger": "Continue clicked with valid details",
+      "parameters": {
+        "form_name": "service_enquiry",
+        "customer_type": "<homeowner|business|society>"
+      },
+      "notes": null,
+      "row": 5
+    },
+    {
+      "event": "otp_sent",
+      "trigger": "An OTP is sent or re-sent",
+      "parameters": {
+        "form_name": "service_enquiry",
+        "resend": "<true|false>"
+      },
+      "notes": null,
+      "row": 6
+    },
+    {
+      "event": "otp_verified",
+      "trigger": "OTP verified successfully",
+      "parameters": {
+        "form_name": "service_enquiry",
+        "enquiry_ref": "<reference>"
+      },
+      "notes": null,
+      "row": 7
+    }
+  ],
+  "regressionUrls": [
+    {
+      "page": "Service enquiry",
+      "url": "https://uat.nimbus-home.example/service-enquiry",
+      "path": "/service-enquiry",
+      "notes": "Accessibility, SEO metadata, broken links, console errors, performance budget",
+      "row": 2
+    },
+    {
+      "page": "Home",
+      "url": "https://uat.nimbus-home.example/",
+      "path": "/",
+      "notes": "Banner call-to-action opens the enquiry form",
+      "row": 3
+    }
+  ],
+  "sheets": [
+    {
+      "name": "Instructions",
+      "usedAs": "ignored"
+    },
+    {
+      "name": "Testcase Execution",
+      "usedAs": "testCases"
+    },
+    {
+      "name": "Data Events",
+      "usedAs": "dataEvents"
+    },
+    {
+      "name": "Mandatory Validation",
+      "usedAs": "regressionUrls"
+    }
+  ],
+  "stats": {
+    "requirements": 13,
+    "acceptanceCriteria": 10,
+    "fields": 13,
+    "testCases": 28,
+    "testCasesWithRefs": 27
+  },
+  "warnings": [],
+  "contentHash": "2a98b3ea1c746ae9cca36847e4c49cc96e80246e58318f0a3cba8dd0984415e0"
+}

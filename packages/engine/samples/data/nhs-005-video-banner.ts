@@ -1,0 +1,88 @@
+import { DESIGN, DOCS, LIVE, UAT } from '../types.js';
+import type { SampleSpec } from '../types.js';
+
+export const nhs005: SampleSpec = {
+  id: 'NHS-005_video-banner',
+  ticket: 'NHS-005',
+  title: 'Video Banner Component',
+  brd: {
+    version: '1.2',
+    date: '2026-11-02',
+    status: 'Approved',
+    pageName: 'Our story in 12 seconds (video banner)',
+    pageUrl: `${LIVE}/video-banner`,
+    pageType: 'Component on a content page',
+    overview: [
+      'The video banner is the hero component of the home page. It plays a short, muted background video behind a headline, supporting text and a call-to-action.',
+      'Because moving content can distract or harm some users, the banner must be fully controllable with buttons and with the keyboard, and must offer captions.',
+    ],
+    scopeIn: ['Video playback controls: play/pause, mute/unmute, captions', 'Keyboard shortcuts', 'Reduced-motion behaviour'],
+    scopeOut: ['Video production', 'Analytics for video milestones', 'Full-screen mode'],
+    requirementsStyle: 'table',
+    requirements: [
+      { id: 'FR-01', text: 'The banner shall play a muted, looping background video with a headline, supporting text and a call-to-action.', priority: 'High' },
+      { id: 'FR-02', text: 'The video shall start automatically unless the user has asked the system for reduced motion.', priority: 'Medium' },
+      { id: 'FR-03', text: 'A Play/Pause control shall start and stop the video.', priority: 'High' },
+      { id: 'FR-04', text: 'A Mute/Unmute control shall switch the sound; the video is muted by default.', priority: 'High' },
+      { id: 'FR-05', text: 'A Captions control shall turn English captions on and off; captions are off by default.', priority: 'High' },
+      { id: 'FR-06', text: 'When the banner has keyboard focus, K or Space shall toggle play, M shall toggle mute and C shall toggle captions.', priority: 'Medium' },
+      { id: 'FR-07', text: 'Each control shall have an accessible name that reflects its current state.', priority: 'Medium' },
+      { id: 'FR-08', text: 'The call-to-action "Get a free solar quote" shall open the Service Enquiry page.', priority: 'Medium' },
+      { id: 'FR-09', text: 'Authors shall be able to replace the video, poster image and captions file in the CMS.', priority: 'Medium' },
+    ],
+    components: [
+      { component: 'Video', behaviour: 'Muted, looping, plays inline; poster image shown before playback', notes: 'WebM, about 12 seconds' },
+      { component: 'Controls', behaviour: 'Play/Pause, Mute/Unmute, Captions toggle', notes: 'Classic theme uses text buttons; modern theme uses icon buttons with labels' },
+      { component: 'Captions', behaviour: 'English WebVTT track, hidden by default', notes: '–' },
+      { component: 'Keyboard', behaviour: 'K or Space, M and C while the banner is focused', notes: 'Space on a focused button keeps its normal behaviour' },
+    ],
+    acStyle: 'text-table',
+    acceptanceCriteria: [
+      { id: 'AC-01', given: 'the video is playing', when: 'the user activates Pause', then: 'the video stops and the control is named "Play video"' },
+      { id: 'AC-02', given: 'the video is muted', when: 'the user activates Unmute', then: 'sound is on and the control is named "Mute"' },
+      { id: 'AC-03', given: 'captions are off', when: 'the user activates Captions', then: 'captions are shown and the control is marked pressed' },
+      { id: 'AC-04', given: 'the banner has keyboard focus', when: 'the user presses K', then: 'playback toggles between playing and paused' },
+      { id: 'AC-05', given: 'any control changes state', when: 'a screen reader reads the control', then: 'its name or pressed state matches the new state' },
+      { id: 'AC-06', given: 'the banner is shown', when: 'the user activates "Get a free solar quote"', then: 'the Service Enquiry page opens' },
+    ],
+    nonFunctional: [
+      { id: 'NFR-01', text: 'The component shall meet WCAG 2.1 AA, including 2.2.2 Pause, Stop, Hide.' },
+      { id: 'NFR-02', text: 'The video file shall be under 1 MB so the page stays within its performance budget.' },
+      { id: 'NFR-03', text: 'Controls shall remain reachable at 375 px width.' },
+    ],
+    links: [
+      { label: 'Design', text: 'Home hero video banner (Figma)', href: `${DESIGN}/home-hero-video` },
+      { label: 'Live page', text: 'Our story in 12 seconds', href: `${LIVE}/video-banner` },
+      { label: 'Storyboard', text: 'Banner video storyboard', href: `${DOCS}/content/banner-storyboard` },
+    ],
+    assumptions: [
+      'The same component is used on the home page; testing /video-banner covers both.',
+      'The current video has no voice-over; captions describe the on-screen message.',
+    ],
+  },
+  sheet: {
+    style: 'standard',
+    regression: [
+      { page: 'Video banner', url: `${UAT}/video-banner`, check: 'Accessibility, console errors, performance budget' },
+      { page: 'Home', url: `${UAT}/`, check: 'Accessibility, SEO metadata, broken links, console errors' },
+    ],
+    testCases: [
+      { id: 'TC_001', module: 'Display', scenario: 'Verify the banner shows headline, text and call-to-action', steps: ['Open /video-banner'], expected: 'Headline "Clean energy for every rooftop", supporting text and "Get a free solar quote" are visible over the video', priority: 'High', type: 'UI', refs: 'FR-01' },
+      { id: 'TC_002', module: 'Playback', scenario: 'Verify the video autoplays muted', steps: ['Open /video-banner', 'Observe the video and the controls'], expected: 'The video is playing, is muted, and the controls read "Pause video" and "Unmute"', priority: 'High', type: 'Functional', refs: 'FR-02, FR-04' },
+      { id: 'TC_003', module: 'Playback', scenario: 'Verify Pause stops the video', pre: 'Video is playing', steps: ['Activate "Pause video"'], expected: 'The video stops and the control reads "Play video"', priority: 'High', type: 'Functional', refs: 'FR-03, AC-01' },
+      { id: 'TC_004', module: 'Playback', scenario: 'Verify Play resumes the video', pre: 'Video is paused', steps: ['Activate "Play video"'], expected: 'The video plays and the control reads "Pause video"', priority: 'High', type: 'Functional', refs: 'FR-03' },
+      { id: 'TC_005', module: 'Sound', scenario: 'Verify Unmute turns the sound on', steps: ['Activate "Unmute"'], expected: 'The video is no longer muted and the control reads "Mute"', priority: 'High', type: 'Functional', refs: 'FR-04, AC-02' },
+      { id: 'TC_006', module: 'Captions', scenario: 'Verify captions can be turned on', steps: ['Activate "Captions"'], expected: 'Captions are shown and the Captions control is marked pressed', priority: 'High', type: 'Functional', refs: 'FR-05, AC-03' },
+      { id: 'TC_007', module: 'Keyboard', scenario: 'Verify K toggles playback', steps: ['Tab to the video banner', 'Press K'], expected: 'Playback toggles between playing and paused', priority: 'Medium', type: 'Accessibility', refs: 'FR-06, AC-04' },
+      { id: 'TC_008', module: 'Keyboard', scenario: 'Verify M toggles mute', steps: ['Tab to the video banner', 'Press M'], expected: 'Sound toggles between muted and unmuted', priority: 'Medium', type: 'Accessibility', refs: 'FR-06' },
+      { id: 'TC_009', module: 'Keyboard', scenario: 'Verify C toggles captions', steps: ['Tab to the video banner', 'Press C'], expected: 'Captions toggle on and off', priority: 'Medium', type: 'Accessibility', refs: 'FR-06' },
+      { id: 'TC_010', module: 'Accessibility', scenario: 'Verify control names follow their state', steps: ['Toggle each control once', 'Inspect accessible names and pressed states'], expected: 'Names and pressed states match the current state', priority: 'Medium', type: 'Accessibility', refs: 'FR-07, AC-05' },
+      { id: 'TC_011', module: 'Navigation', scenario: 'Verify the call-to-action opens the enquiry page', steps: ['Activate "Get a free solar quote"'], expected: 'The Service Enquiry page (/service-enquiry) opens', priority: 'Medium', type: 'Functional', refs: 'FR-08, AC-06' },
+      { id: 'TC_012', module: 'Playback', scenario: 'Verify no autoplay with reduced motion', pre: 'Operating system "reduce motion" setting is on', steps: ['Open /video-banner'], expected: 'The video does not start; the control reads "Play video"', priority: 'Medium', type: 'Accessibility', refs: 'FR-02' },
+      { id: 'TC_013', module: 'Captions', scenario: 'Verify captions match the voice-over', steps: ['Turn captions on', 'Listen to the voice-over and compare'], expected: 'Captions are accurate and in sync with the voice-over', priority: 'Low', type: 'Content', refs: 'FR-05' },
+      { id: 'TC_014', module: 'CMS', scenario: 'Verify an author can replace the banner video', steps: ['Log in to the CMS as an author', 'Replace the video and poster and publish', 'Open the page'], expected: 'The new video and poster are shown', priority: 'Medium', type: 'Functional', refs: 'FR-09' },
+      { id: 'TC_015', module: 'Content', scenario: 'Verify the video matches the approved storyboard', steps: ['Watch the video', 'Compare with the storyboard'], expected: 'Scenes and messages match the storyboard', priority: 'Low', type: 'Content' },
+      { id: 'TC_016', module: 'Responsive', scenario: 'Verify controls are reachable at 375 px', steps: ['Open the page at 375 px width', 'Tab through the banner controls'], expected: 'All controls are visible and can be activated', priority: 'Medium', type: 'UI', refs: 'NFR-03' },
+    ],
+  },
+};

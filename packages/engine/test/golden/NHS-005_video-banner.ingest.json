@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "itemId": "NHS-005_video-banner",
+  "ticket": "NHS-005",
+  "title": "Video Banner Component",
+  "kind": "page",
+  "page": {
+    "path": "/video-banner",
+    "url": "https://www.nimbus-home.example/video-banner"
+  },
+  "source": {
+    "brd": {
+      "file": "NHS-005_video-banner.brd.docx",
+      "sha256": "635dc2ebe3a617776f9012c4239d8f36b33d0fd125b647fcf8c834411550d90f"
+    },
+    "sheet": {
+      "file": "NHS-005_video-banner.testcases.xlsx",
+      "sha256": "9bb77547ada1096333cea8da25f0c8936763d264242b456016be85f243fb763f"
+    }
+  },
+  "brd": {
+    "title": "NHS-005 Video Banner Component",
+    "documentControl": {
+      "Document": "Business Requirements Document",
+      "Ticket": "NHS-005",
+      "Title": "Video Banner Component",
+      "Version": "1.2",
+      "Status": "Approved",
+      "Date": "2026-11-02",
+      "Prepared by": "Business Analysis, Nimbus Digital",
+      "Approved by": "Product Owner, Nimbus Digital"
+    },
+    "pageDetails": {
+      "Page name": "Our story in 12 seconds (video banner)",
+      "Page URL": "https://www.nimbus-home.example/video-banner",
+      "Page type": "Component on a content page",
+      "Themes": "classic, modern (same content, different markup)",
+      "Devices": "Desktop 1440 px, tablet 768 px, mobile 375 px"
+    },
+    "overview": [
+      "The video banner is the hero component of the home page. It plays a short, muted background video behind a headline, supporting text and a call-to-action.",
+      "Because moving content can distract or harm some users, the banner must be fully controllable with buttons and with the keyboard, and must offer captions."
+    ],
+    "scope": {
+      "in": [
+        "Video playback controls: play/pause, mute/unmute, captions",
+        "Keyboard shortcuts",
+        "Reduced-motion behaviour"
+      ],
+      "out": [
+        "Video production",
+        "Analytics for video milestones",
+        "Full-screen mode"
+      ]
+    },
+    "requirements": [
+      {
+        "id": "FR-01",
+        "text": "The banner shall play a muted, looping background video with a headline, supporting text and a call-to-action.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-02",
+        "text": "The video shall start automatically unless the user has asked the system for reduced motion.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-03",
+        "text": "A Play/Pause control shall start and stop the video.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-04",
+        "text": "A Mute/Unmute control shall switch the sound; the video is muted by default.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-05",
+        "text": "A Captions control shall turn English captions on and off; captions are off by default.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-06",
+        "text": "When the banner has keyboard focus, K or Space shall toggle play, M shall toggle mute and C shall toggle captions.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-07",
+        "text": "Each control shall have an accessible name that reflects its current state.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-08",
+        "text": "The call-to-action \"Get a free solar quote\" shall open the Service Enquiry page.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-09",
+        "text": "Authors shall be able to replace the video, poster image and captions file in the CMS.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      }
+    ],
+    "nonFunctional": [
+      {
+        "id": "NFR-01",
+        "text": "The component shall meet WCAG 2.1 AA, including 2.2.2 Pause, Stop, Hide.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-02",
+        "text": "The video file shall be under 1 MB so the page stays within its performance budget.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-03",
+        "text": "Controls shall remain reachable at 375 px width.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-01",
+        "text": "Given the video is playing, when the user activates Pause, then the video stops and the control is named \"Play video\".",
+        "given": "the video is playing",
+        "when": "the user activates Pause",
+        "then": "the video stops and the control is named \"Play video\""
+      },
+      {
+        "id": "AC-02",
+        "text": "Given the video is muted, when the user activates Unmute, then sound is on and the control is named \"Mute\".",
+        "given": "the video is muted",
+        "when": "the user activates Unmute",
+        "then": "sound is on and the control is named \"Mute\""
+      },
+      {
+        "id": "AC-03",
+        "text": "Given captions are off, when the user activates Captions, then captions are shown and the control is marked pressed.",
+        "given": "captions are off",
+        "when": "the user activates Captions",
+        "then": "captions are shown and the control is marked pressed"
+      },
+      {
+        "id": "AC-04",
+        "text": "Given the banner has keyboard focus, when the user presses K, then playback toggles between playing and paused.",
+        "given": "the banner has keyboard focus",
+        "when": "the user presses K",
+        "then": "playback toggles between playing and paused"
+      },
+      {
+        "id": "AC-05",
+        "text": "Given any control changes state, when a screen reader reads the control, then its name or pressed state matches the new state.",
+        "given": "any control changes state",
+        "when": "a screen reader reads the control",
+        "then": "its name or pressed state matches the new state"
+      },
+      {
+        "id": "AC-06",
+        "text": "Given the banner is shown, when the user activates \"Get a free solar quote\", then the Service Enquiry page opens.",
+        "given": "the banner is shown",
+        "when": "the user activates \"Get a free solar quote\"",
+        "then": "the Service Enquiry page opens"
+      }
+    ],
+    "fields": [],
+    "components": [
+      {
+        "Component": "Video",
+        "Behaviour": "Muted, looping, plays inline; poster image shown before playback",
+        "Notes": "WebM, about 12 seconds"
+      },
+      {
+        "Component": "Controls",
+        "Behaviour": "Play/Pause, Mute/Unmute, Captions toggle",
+        "Notes": "Classic theme uses text buttons; modern theme uses icon buttons with labels"
+      },
+      {
+        "Component": "Captions",
+        "Behaviour": "English WebVTT track, hidden by default",
+        "Notes": "–"
+      },
+      {
+        "Component": "Keyboard",
+        "Behaviour": "K or Space, M and C while the banner is focused",
+        "Notes": "Space on a focused button keeps its normal behaviour"
+      }
+    ],
+    "analytics": [],
+    "links": [
+      {
+        "text": "Home hero video banner (Figma)",
+        "href": "https://design.nimbus-home.example/files/home-hero-video",
+        "kind": "design"
+      },
+      {
+        "text": "Our story in 12 seconds",
+        "href": "https://www.nimbus-home.example/video-banner",
+        "kind": "page"
+      },
+      {
+        "text": "Banner video storyboard",
+        "href": "https://docs.nimbus-home.example/content/banner-storyboard",
+        "kind": "document"
+      }
+    ],
+    "assumptions": [
+      "The same component is used on the home page; testing /video-banner covers both.",
+      "The current video has no voice-over; captions describe the on-screen message."
+    ],
+    "outline": [
+      {
+        "level": 1,
+        "text": "NHS-005 Video Banner Component"
+      },
+      {
+        "level": 1,
+        "text": "1. Document control"
+      },
+      {
+        "level": 1,
+        "text": "2. Overview"
+      },
+      {
+        "level": 1,
+        "text": "3. Scope"
+      },
+      {
+        "level": 2,
+        "text": "In scope"
+      },
+      {
+        "level": 2,
+        "text": "Out of scope"
+      },
+      {
+        "level": 1,
+        "text": "4. Page details"
+      },
+      {
+        "level": 1,
+        "text": "5. Functional requirements"
+      },
+      {
+        "level": 1,
+        "text": "6. Component behaviour"
+      },
+      {
+        "level": 1,
+        "text": "7. Acceptance criteria"
+      },
+      {
+        "level": 1,
+        "text": "8. Non-functional requirements"
+      },
+      {
+        "level": 1,
+        "text": "9. Links and references"
+      },
+      {
+        "level": 1,
+        "text": "10. Assumptions and open questions"
+      }
+    ]
+  },
+  "testCases": [
+    {
+      "id": "TC_001",
+      "module": "Display",
+      "scenario": "Verify the banner shows headline, text and call-to-action",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open /video-banner"
+      ],
+      "testData": null,
+      "expected": "Headline \"Clean energy for every rooftop\", supporting text and \"Get a free solar quote\" are visible over the video",
+      "priority": "high",
+      "type": "UI",
+      "refs": [
+        "FR-01"
+      ],
+      "row": 6
+    },
+    {
+      "id": "TC_002",
+      "module": "Playback",
+      "scenario": "Verify the video autoplays muted",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open /video-banner",
+        "Observe the video and the controls"
+      ],
+      "testData": null,
+      "expected": "The video is playing, is muted, and the controls read \"Pause video\" and \"Unmute\"",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-02",
+        "FR-04"
+      ],
+      "row": 7
+    },
+    {
+      "id": "TC_003",
+      "module": "Playback",
+      "scenario": "Verify Pause stops the video",
+      "description": null,
+      "preconditions": [
+        "Video is playing"
+      ],
+      "steps": [
+        "Activate \"Pause video\""
+      ],
+      "testData": null,
+      "expected": "The video stops and the control reads \"Play video\"",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-03",
+        "AC-01"
+      ],
+      "row": 8
+    },
+    {
+      "id": "TC_004",
+      "module": "Playback",
+      "scenario": "Verify Play resumes the video",
+      "description": null,
+      "preconditions": [
+        "Video is paused"
+      ],
+      "steps": [
+        "Activate \"Play video\""
+      ],
+      "testData": null,
+      "expected": "The video plays and the control reads \"Pause video\"",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-03"
+      ],
+      "row": 9
+    },
+    {
+      "id": "TC_005",
+      "module": "Sound",
+      "scenario": "Verify Unmute turns the sound on",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Activate \"Unmute\""
+      ],
+      "testData": null,
+      "expected": "The video is no longer muted and the control reads \"Mute\"",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-04",
+        "AC-02"
+      ],
+      "row": 10
+    },
+    {
+      "id": "TC_006",
+      "module": "Captions",
+      "scenario": "Verify captions can be turned on",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Activate \"Captions\""
+      ],
+      "testData": null,
+      "expected": "Captions are shown and the Captions control is marked pressed",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-05",
+        "AC-03"
+      ],
+      "row": 11
+    },
+    {
+      "id": "TC_007",
+      "module": "Keyboard",
+      "scenario": "Verify K toggles playback",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Tab to the video banner",
+        "Press K"
+      ],
+      "testData": null,
+      "expected": "Playback toggles between playing and paused",
+      "priority": "medium",
+      "type": "Accessibility",
+      "refs": [
+        "FR-06",
+        "AC-04"
+      ],
+      "row": 12
+    },
+    {
+      "id": "TC_008",
+      "module": "Keyboard",
+      "scenario": "Verify M toggles mute",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Tab to the video banner",
+        "Press M"
+      ],
+      "testData": null,
+      "expected": "Sound toggles between muted and unmuted",
+      "priority": "medium",
+      "type": "Accessibility",
+      "refs": [
+        "FR-06"
+      ],
+      "row": 13
+    },
+    {
+      "id": "TC_009",
+      "module": "Keyboard",
+      "scenario": "Verify C toggles captions",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Tab to the video banner",
+        "Press C"
+      ],
+      "testData": null,
+      "expected": "Captions toggle on and off",
+      "priority": "medium",
+      "type": "Accessibility",
+      "refs": [
+        "FR-06"
+      ],
+      "row": 14
+    },
+    {
+      "id": "TC_010",
+      "module": "Accessibility",
+      "scenario": "Verify control names follow their state",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Toggle each control once",
+        "Inspect accessible names and pressed states"
+      ],
+      "testData": null,
+      "expected": "Names and pressed states match the current state",
+      "priority": "medium",
+      "type": "Accessibility",
+      "refs": [
+        "FR-07",
+        "AC-05"
+      ],
+      "row": 15
+    },
+    {
+      "id": "TC_011",
+      "module": "Navigation",
+      "scenario": "Verify the call-to-action opens the enquiry page",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Activate \"Get a free solar quote\""
+      ],
+      "testData": null,
+      "expected": "The Service Enquiry page (/service-enquiry) opens",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-08",
+        "AC-06"
+      ],
+      "row": 16
+    },
+    {
+      "id": "TC_012",
+      "module": "Playback",
+      "scenario": "Verify no autoplay with reduced motion",
+      "description": null,
+      "preconditions": [
+        "Operating system \"reduce motion\" setting is on"
+      ],
+      "steps": [
+        "Open /video-banner"
+      ],
+      "testData": null,
+      "expected": "The video does not start; the control reads \"Play video\"",
+      "priority": "medium",
+      "type": "Accessibility",
+      "refs": [
+        "FR-02"
+      ],
+      "row": 17
+    },
+    {
+      "id": "TC_013",
+      "module": "Captions",
+      "scenario": "Verify captions match the voice-over",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Turn captions on",
+        "Listen to the voice-over and compare"
+      ],
+      "testData": null,
+      "expected": "Captions are accurate and in sync with the voice-over",
+      "priority": "low",
+      "type": "Content",
+      "refs": [
+        "FR-05"
+      ],
+      "row": 18
+    },
+    {
+      "id": "TC_014",
+      "module": "CMS",
+      "scenario": "Verify an author can replace the banner video",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Log in to the CMS as an author",
+        "Replace the video and poster and publish",
+        "Open the page"
+      ],
+      "testData": null,
+      "expected": "The new video and poster are shown",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-09"
+      ],
+      "row": 19
+    },
+    {
+      "id": "TC_015",
+      "module": "Content",
+      "scenario": "Verify the video matches the approved storyboard",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Watch the video",
+        "Compare with the storyboard"
+      ],
+      "testData": null,
+      "expected": "Scenes and messages match the storyboard",
+      "priority": "low",
+      "type": "Content",
+      "refs": [],
+      "row": 20
+    },
+    {
+      "id": "TC_016",
+      "module": "Responsive",
+      "scenario": "Verify controls are reachable at 375 px",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the page at 375 px width",
+        "Tab through the banner controls"
+      ],
+      "testData": null,
+      "expected": "All controls are visible and can be activated",
+      "priority": "medium",
+      "type": "UI",
+      "refs": [
+        "NFR-03"
+      ],
+      "row": 21
+    }
+  ],
+  "dataEvents": [],
+  "regressionUrls": [
+    {
+      "page": "Video banner",
+      "url": "https://uat.nimbus-home.example/video-banner",
+      "path": "/video-banner",
+      "notes": "Accessibility, console errors, performance budget",
+      "row": 2
+    },
+    {
+      "page": "Home",
+      "url": "https://uat.nimbus-home.example/",
+      "path": "/",
+      "notes": "Accessibility, SEO metadata, broken links, console errors",
+      "row": 3
+    }
+  ],
+  "sheets": [
+    {
+      "name": "Instructions",
+      "usedAs": "ignored"
+    },
+    {
+      "name": "Testcase Execution",
+      "usedAs": "testCases"
+    },
+    {
+      "name": "Mandatory Validation",
+      "usedAs": "regressionUrls"
+    }
+  ],
+  "stats": {
+    "requirements": 9,
+    "acceptanceCriteria": 6,
+    "fields": 0,
+    "testCases": 16,
+    "testCasesWithRefs": 15
+  },
+  "warnings": [],
+  "contentHash": "cdde052ba06eeb6f388bc5c1ee9a786a057535171a6062bf2f0af3492740f1f9"
+}

@@ -1,0 +1,749 @@
+{
+  "schemaVersion": 1,
+  "itemId": "NHS-001_contact-us",
+  "ticket": "NHS-001",
+  "title": "Contact Us Form",
+  "kind": "form",
+  "page": {
+    "path": "/contact",
+    "url": "https://www.nimbus-home.example/contact"
+  },
+  "source": {
+    "brd": {
+      "file": "NHS-001_contact-us.brd.docx",
+      "sha256": "d0555175f4a2095d04788c04fee90e1d722b7d54cedeac3d2aa18af47c21ad98"
+    },
+    "sheet": {
+      "file": "NHS-001_contact-us.testcases.xlsx",
+      "sha256": "5a2e3cf78a5dbe60990ae4b26ecc261c5de11b0c34a311cc5a3020219adad505"
+    }
+  },
+  "brd": {
+    "title": "NHS-001 Contact Us Form",
+    "documentControl": {
+      "Document": "Business Requirements Document",
+      "Ticket": "NHS-001",
+      "Title": "Contact Us Form",
+      "Version": "1.3",
+      "Status": "Approved",
+      "Date": "2026-11-02",
+      "Prepared by": "Business Analysis, Nimbus Digital",
+      "Approved by": "Product Owner, Nimbus Digital"
+    },
+    "pageDetails": {
+      "Page name": "Contact us",
+      "Page URL": "https://www.nimbus-home.example/contact",
+      "Page type": "Form",
+      "Themes": "classic, modern (same content, different markup)",
+      "Devices": "Desktop 1440 px, tablet 768 px, mobile 375 px"
+    },
+    "overview": [
+      "Customers need a simple way to send Nimbus Home Services a question about solar, a repair or their bill.",
+      "This document describes the Contact Us form, its validation rules and what happens after a successful submission."
+    ],
+    "scope": {
+      "in": [
+        "Contact Us form on the website, both site themes",
+        "Client-side and server-side validation with inline error messages",
+        "Redirect to the Thank You page after a successful submission"
+      ],
+      "out": [
+        "Live chat",
+        "Call-back scheduling",
+        "Changes to the CRM data model"
+      ]
+    },
+    "requirements": [
+      {
+        "id": "FR-01",
+        "text": "The Contact Us page shall display a form with Full Name, Email ID, Mobile Number, Subject, Message and a consent checkbox.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-02",
+        "text": "All fields are mandatory. Submitting with empty fields shall show an inline error under each field and shall not submit the form.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-03",
+        "text": "Each field shall be validated as per the field specification; an invalid value shows that field's invalid-format message.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-04",
+        "text": "The Subject dropdown shall offer: General question, Service request, Billing, Feedback.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-05",
+        "text": "On successful submission the user shall be redirected to the Thank You page (/thank-you).",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-06",
+        "text": "When errors are shown, focus shall move to the first invalid field and each error shall be announced to assistive technology.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-07",
+        "text": "A confirmation email shall be sent to the customer within 5 minutes of submission.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-08",
+        "text": "Each submission shall be created in the CRM as a lead with source \"Website - Contact Us\".",
+        "priority": "high",
+        "section": "Functional requirements"
+      }
+    ],
+    "nonFunctional": [
+      {
+        "id": "NFR-01",
+        "text": "The page shall meet WCAG 2.1 AA.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-02",
+        "text": "Largest Contentful Paint shall be under 2.5 seconds on a typical 4G connection.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-03",
+        "text": "The page shall have a unique title and a meta description.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-01",
+        "text": "Given the Contact Us page is open, when the user submits the empty form, then each mandatory field shows its required message.",
+        "given": "the Contact Us page is open",
+        "when": "the user submits the empty form",
+        "then": "each mandatory field shows its required message"
+      },
+      {
+        "id": "AC-02",
+        "text": "Given an email without a domain such as \"asha@\", when the user submits, then \"Please enter a valid email ID.\" is shown below the Email field.",
+        "given": "an email without a domain such as \"asha@\"",
+        "when": "the user submits",
+        "then": "\"Please enter a valid email ID.\" is shown below the Email field"
+      },
+      {
+        "id": "AC-03",
+        "text": "Given a mobile number with fewer than 10 digits, when the user submits, then the invalid mobile number message is shown.",
+        "given": "a mobile number with fewer than 10 digits",
+        "when": "the user submits",
+        "then": "the invalid mobile number message is shown"
+      },
+      {
+        "id": "AC-04",
+        "text": "Given a message shorter than 20 characters, when the user submits, then the message length error is shown.",
+        "given": "a message shorter than 20 characters",
+        "when": "the user submits",
+        "then": "the message length error is shown"
+      },
+      {
+        "id": "AC-05",
+        "text": "Given all fields are valid and consent is ticked, when the user submits, then the user lands on /thank-you with the heading \"Thank you for contacting us\".",
+        "given": "all fields are valid and consent is ticked",
+        "when": "the user submits",
+        "then": "the user lands on /thank-you with the heading \"Thank you for contacting us\""
+      },
+      {
+        "id": "AC-06",
+        "text": "Given errors are displayed, when a screen reader user moves through the form, then each invalid field is marked invalid and its error message is announced.",
+        "given": "errors are displayed",
+        "when": "a screen reader user moves through the form",
+        "then": "each invalid field is marked invalid and its error message is announced"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Full Name",
+        "type": "Text",
+        "mandatory": true,
+        "validation": "Letters, spaces, apostrophe, dot and hyphen; 2 to 80 characters",
+        "messages": {
+          "required": "Please enter your full name.",
+          "invalid": "Please enter a name using letters only."
+        },
+        "extra": {}
+      },
+      {
+        "name": "Email ID",
+        "type": "Email",
+        "mandatory": true,
+        "validation": "Valid email format",
+        "messages": {
+          "required": "Please enter your email address.",
+          "invalid": "Please enter a valid email ID."
+        },
+        "extra": {}
+      },
+      {
+        "name": "Mobile Number",
+        "type": "Text (numeric)",
+        "mandatory": true,
+        "validation": "10 digits starting with 6, 7, 8 or 9",
+        "messages": {
+          "required": "Please enter your mobile number.",
+          "invalid": "Please enter a valid 10-digit mobile number."
+        },
+        "extra": {}
+      },
+      {
+        "name": "Subject",
+        "type": "Dropdown",
+        "mandatory": true,
+        "validation": "One of the listed values",
+        "messages": {
+          "required": "Please choose a subject.",
+          "invalid": null
+        },
+        "extra": {}
+      },
+      {
+        "name": "Message",
+        "type": "Text area",
+        "mandatory": true,
+        "validation": "20 to 500 characters",
+        "messages": {
+          "required": "Please enter a message.",
+          "invalid": "Your message must be between 20 and 500 characters."
+        },
+        "extra": {}
+      },
+      {
+        "name": "Consent",
+        "type": "Checkbox",
+        "mandatory": true,
+        "validation": "Must be ticked",
+        "messages": {
+          "required": "Please confirm that we may contact you.",
+          "invalid": null
+        },
+        "extra": {}
+      }
+    ],
+    "components": [],
+    "analytics": [],
+    "links": [
+      {
+        "text": "Contact Us design v3 (Figma)",
+        "href": "https://design.nimbus-home.example/files/contact-us-v3",
+        "kind": "design"
+      },
+      {
+        "text": "Contact us page",
+        "href": "https://www.nimbus-home.example/contact",
+        "kind": "page"
+      },
+      {
+        "text": "Contact Us content deck",
+        "href": "https://docs.nimbus-home.example/content/contact-us",
+        "kind": "document"
+      }
+    ],
+    "assumptions": [
+      "Mobile numbers are Indian mobile numbers without the +91 prefix.",
+      "CRM and email delivery are tested by the integration team; QA verifies them manually in UAT."
+    ],
+    "outline": [
+      {
+        "level": 1,
+        "text": "NHS-001 Contact Us Form"
+      },
+      {
+        "level": 1,
+        "text": "1. Document control"
+      },
+      {
+        "level": 1,
+        "text": "2. Overview"
+      },
+      {
+        "level": 1,
+        "text": "3. Scope"
+      },
+      {
+        "level": 2,
+        "text": "In scope"
+      },
+      {
+        "level": 2,
+        "text": "Out of scope"
+      },
+      {
+        "level": 1,
+        "text": "4. Page details"
+      },
+      {
+        "level": 1,
+        "text": "5. Functional requirements"
+      },
+      {
+        "level": 1,
+        "text": "6. Field specification"
+      },
+      {
+        "level": 1,
+        "text": "7. Acceptance criteria"
+      },
+      {
+        "level": 1,
+        "text": "8. Non-functional requirements"
+      },
+      {
+        "level": 1,
+        "text": "9. Links and references"
+      },
+      {
+        "level": 1,
+        "text": "10. Assumptions and open questions"
+      }
+    ]
+  },
+  "testCases": [
+    {
+      "id": "TC_001",
+      "module": "Page load",
+      "scenario": "Verify the Contact Us page loads",
+      "description": null,
+      "preconditions": [
+        "User is on any page of the site"
+      ],
+      "steps": [
+        "Open the Contact Us page (/contact)"
+      ],
+      "testData": null,
+      "expected": "The page loads with the heading \"Contact us\" and the contact form is displayed",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-01"
+      ],
+      "row": 6
+    },
+    {
+      "id": "TC_002",
+      "module": "Page load",
+      "scenario": "Verify all form fields are displayed",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the Contact Us page",
+        "Observe the form"
+      ],
+      "testData": null,
+      "expected": "Full Name, Email ID, Mobile Number, Subject, Message and the consent checkbox are displayed with labels",
+      "priority": "high",
+      "type": "UI",
+      "refs": [
+        "FR-01"
+      ],
+      "row": 7
+    },
+    {
+      "id": "TC_003",
+      "module": "Validation",
+      "scenario": "Verify errors when submitting an empty form",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the Contact Us page",
+        "Click \"Send message\" without entering any data"
+      ],
+      "testData": null,
+      "expected": "An error message is shown under every mandatory field and the form is not submitted",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-02",
+        "AC-01"
+      ],
+      "row": 8
+    },
+    {
+      "id": "TC_004",
+      "module": "Validation",
+      "scenario": "Verify Full Name rejects digits",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the test data in Full Name",
+        "Click \"Send message\""
+      ],
+      "testData": "Full Name: R2D2",
+      "expected": "\"Please enter a name using letters only.\" is displayed below Full Name",
+      "priority": "medium",
+      "type": "Negative",
+      "refs": [
+        "FR-03"
+      ],
+      "row": 9
+    },
+    {
+      "id": "TC_005",
+      "module": "Validation",
+      "scenario": "Verify invalid email format is rejected",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the test data in Email ID",
+        "Click \"Send message\""
+      ],
+      "testData": "Email: asha@",
+      "expected": "\"Please enter a valid email ID.\" is displayed below the Email field",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-03",
+        "AC-02"
+      ],
+      "row": 10
+    },
+    {
+      "id": "TC_006",
+      "module": "Validation",
+      "scenario": "Verify mobile number with fewer than 10 digits",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the test data in Mobile Number",
+        "Click \"Send message\""
+      ],
+      "testData": "Mobile: 98765",
+      "expected": "\"Please enter a valid 10-digit mobile number.\" is displayed",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-03",
+        "AC-03"
+      ],
+      "row": 11
+    },
+    {
+      "id": "TC_007",
+      "module": "Validation",
+      "scenario": "Verify mobile number starting with 5 is rejected",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the test data in Mobile Number",
+        "Click \"Send message\""
+      ],
+      "testData": "Mobile: 5876543210",
+      "expected": "\"Please enter a valid 10-digit mobile number.\" is displayed",
+      "priority": "medium",
+      "type": "Negative",
+      "refs": [
+        "FR-03"
+      ],
+      "row": 12
+    },
+    {
+      "id": "TC_008",
+      "module": "Validation",
+      "scenario": "Verify mobile number accepts at most 10 digits",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Type the test data into Mobile Number"
+      ],
+      "testData": "Mobile: 98765432109",
+      "expected": "The field holds at most 10 digits",
+      "priority": "low",
+      "type": "Negative",
+      "refs": [
+        "FR-03"
+      ],
+      "row": 13
+    },
+    {
+      "id": "TC_009",
+      "module": "Subject",
+      "scenario": "Verify Subject dropdown values",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the Subject dropdown"
+      ],
+      "testData": null,
+      "expected": "Options are: General question, Service request, Billing, Feedback",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-04"
+      ],
+      "row": 14
+    },
+    {
+      "id": "TC_010",
+      "module": "Validation",
+      "scenario": "Verify minimum message length",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the test data in Message",
+        "Click \"Send message\""
+      ],
+      "testData": "Message: Hello",
+      "expected": "\"Your message must be between 20 and 500 characters.\" is displayed",
+      "priority": "medium",
+      "type": "Negative",
+      "refs": [
+        "FR-03",
+        "AC-04"
+      ],
+      "row": 15
+    },
+    {
+      "id": "TC_011",
+      "module": "Validation",
+      "scenario": "Verify consent is mandatory",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Fill all fields with valid data",
+        "Leave the consent checkbox unticked",
+        "Click \"Send message\""
+      ],
+      "testData": null,
+      "expected": "\"Please confirm that we may contact you.\" is displayed",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-02"
+      ],
+      "row": 16
+    },
+    {
+      "id": "TC_012",
+      "module": "Submission",
+      "scenario": "Verify successful submission",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Fill all fields with the test data",
+        "Tick the consent checkbox",
+        "Click \"Send message\""
+      ],
+      "testData": "Full Name: Asha Patel\nEmail: asha@example.com\nMobile: 9876543210\nSubject: General question\nMessage: I would like a quote for rooftop solar.",
+      "expected": "User is redirected to /thank-you and sees \"Thank you for contacting us\"",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-05",
+        "AC-05"
+      ],
+      "row": 17
+    },
+    {
+      "id": "TC_013",
+      "module": "Accessibility",
+      "scenario": "Verify focus moves to the first invalid field",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Click \"Send message\" on the empty form"
+      ],
+      "testData": null,
+      "expected": "Keyboard focus moves to Full Name",
+      "priority": "medium",
+      "type": "Accessibility",
+      "refs": [
+        "FR-06"
+      ],
+      "row": 18
+    },
+    {
+      "id": "TC_014",
+      "module": "Accessibility",
+      "scenario": "Verify errors are linked to their fields",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Click \"Send message\" on the empty form",
+        "Inspect each invalid field"
+      ],
+      "testData": null,
+      "expected": "Invalid fields have aria-invalid=\"true\" and aria-describedby pointing to their error message",
+      "priority": "medium",
+      "type": "Accessibility",
+      "refs": [
+        "FR-06",
+        "AC-06"
+      ],
+      "row": 19
+    },
+    {
+      "id": "TC_015",
+      "module": "Submission",
+      "scenario": "Verify form state after browser Back and refresh",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Submit the form successfully",
+        "Press the browser Back button",
+        "Refresh the page"
+      ],
+      "testData": null,
+      "expected": "The form is empty and no error messages are shown",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-05"
+      ],
+      "row": 20
+    },
+    {
+      "id": "TC_016",
+      "module": "Integration",
+      "scenario": "Verify the customer receives a confirmation email",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Submit the form with a real test mailbox",
+        "Open the mailbox"
+      ],
+      "testData": null,
+      "expected": "A confirmation email with the customer's name arrives within 5 minutes",
+      "priority": "medium",
+      "type": "Integration",
+      "refs": [
+        "FR-07"
+      ],
+      "row": 21
+    },
+    {
+      "id": "TC_017",
+      "module": "Integration",
+      "scenario": "Verify the lead is created in the CRM",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Submit the form",
+        "Log in to the CRM",
+        "Search for the lead by email"
+      ],
+      "testData": null,
+      "expected": "A lead exists with source \"Website - Contact Us\"",
+      "priority": "high",
+      "type": "Integration",
+      "refs": [
+        "FR-08"
+      ],
+      "row": 22
+    },
+    {
+      "id": "TC_018",
+      "module": "UI",
+      "scenario": "Verify the page matches the approved Figma design",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the page at 1440 px and 375 px",
+        "Compare with the Figma design"
+      ],
+      "testData": null,
+      "expected": "Spacing, typography and colours match the design",
+      "priority": "low",
+      "type": "UI",
+      "refs": [],
+      "row": 23
+    },
+    {
+      "id": "TC_019",
+      "module": "Accessibility",
+      "scenario": "Verify there are no serious accessibility violations",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Run an automated accessibility scan on the page"
+      ],
+      "testData": null,
+      "expected": "No serious or critical violations are reported",
+      "priority": "medium",
+      "type": "Accessibility",
+      "refs": [
+        "NFR-01"
+      ],
+      "row": 24
+    },
+    {
+      "id": "TC_020",
+      "module": "SEO",
+      "scenario": "Verify page title and meta description",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the page source"
+      ],
+      "testData": null,
+      "expected": "The title contains \"Contact us\" and a meta description is present",
+      "priority": "low",
+      "type": "SEO",
+      "refs": [
+        "NFR-03"
+      ],
+      "row": 25
+    }
+  ],
+  "dataEvents": [],
+  "regressionUrls": [
+    {
+      "page": "Contact us",
+      "url": "https://uat.nimbus-home.example/contact",
+      "path": "/contact",
+      "notes": "Accessibility, SEO metadata, broken links, console errors",
+      "row": 2
+    },
+    {
+      "page": "Thank you",
+      "url": "https://uat.nimbus-home.example/thank-you",
+      "path": "/thank-you",
+      "notes": "Accessibility, SEO metadata, broken links",
+      "row": 3
+    },
+    {
+      "page": "Home",
+      "url": "https://uat.nimbus-home.example/",
+      "path": "/",
+      "notes": "Footer link to Contact us works",
+      "row": 4
+    }
+  ],
+  "sheets": [
+    {
+      "name": "Instructions",
+      "usedAs": "ignored"
+    },
+    {
+      "name": "Testcase Execution",
+      "usedAs": "testCases"
+    },
+    {
+      "name": "Mandatory Validation",
+      "usedAs": "regressionUrls"
+    }
+  ],
+  "stats": {
+    "requirements": 8,
+    "acceptanceCriteria": 6,
+    "fields": 6,
+    "testCases": 20,
+    "testCasesWithRefs": 19
+  },
+  "warnings": [],
+  "contentHash": "df62d07771f4194ce5e80df1275aefa90005db7c898c9cec00c8c82caadc01d7"
+}

@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 1,
+  "itemId": "NHS-003_booking-multistep",
+  "ticket": "NHS-003",
+  "title": "Book a Home Visit (multi-step form)",
+  "kind": "form",
+  "page": {
+    "path": "/booking",
+    "url": "https://www.nimbus-home.example/booking"
+  },
+  "source": {
+    "brd": {
+      "file": "NHS-003_booking-multistep.brd.docx",
+      "sha256": "b1e30c950968e1898d4e51a8072cb889f393738c166bb481f7a60a1819c98930"
+    },
+    "sheet": {
+      "file": "NHS-003_booking-multistep.testcases.xlsx",
+      "sha256": "b3b6dd19e968b8cabc55ee1816d6ec3b5ebd057abd1bacef184420a8ed2cfc0a"
+    }
+  },
+  "brd": {
+    "title": "NHS-003 Book a Home Visit (multi-step form)",
+    "documentControl": {
+      "Document": "Business Requirements Document",
+      "Ticket": "NHS-003",
+      "Title": "Book a Home Visit (multi-step form)",
+      "Version": "1.1",
+      "Status": "Approved",
+      "Date": "2026-11-02",
+      "Prepared by": "Business Analysis, Nimbus Digital",
+      "Approved by": "Product Owner, Nimbus Digital"
+    },
+    "pageDetails": {
+      "Page name": "Book a home visit",
+      "Page URL": "https://www.nimbus-home.example/booking",
+      "Page type": "Multi-step form",
+      "Themes": "classic, modern (same content, different markup)",
+      "Devices": "Desktop 1440 px, tablet 768 px, mobile 375 px"
+    },
+    "overview": [
+      "Customers can book a technician visit online in three short steps instead of calling the contact centre.",
+      "Each step is validated before the customer can move on, and the last step shows a summary before the booking is confirmed."
+    ],
+    "scope": {
+      "in": [
+        "Three-step booking form with a progress indicator",
+        "Per-step validation",
+        "Booking summary and inline confirmation"
+      ],
+      "out": [
+        "Online payment",
+        "Rescheduling or cancelling a booking",
+        "Technician availability calendar"
+      ]
+    },
+    "requirements": [
+      {
+        "id": "FR-01",
+        "text": "The booking form shall have three steps (Service, Address, Contact and review) with a progress indicator showing the current step.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-02",
+        "text": "\"Next\" shall validate only the fields of the current step.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-03",
+        "text": "\"Back\" shall return to the previous step without losing entered data.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-04",
+        "text": "Preferred Date shall allow dates from tomorrow up to 60 days ahead.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-05",
+        "text": "Time Slot options shall be Morning (9 am to 12 pm), Afternoon (12 pm to 4 pm) and Evening (4 pm to 7 pm).",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-06",
+        "text": "PIN Code shall be a valid 6-digit Indian PIN code (not starting with 0).",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-07",
+        "text": "Step 3 shall show a summary of the service, date, time slot, address and property type.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-08",
+        "text": "On confirmation an inline message with a booking reference shall be shown.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-09",
+        "text": "The booking shall be created in the scheduling system and the assigned technician notified by SMS.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-10",
+        "text": "Bookings shall not be allowed on national public holidays.",
+        "priority": "low",
+        "section": "Functional requirements"
+      }
+    ],
+    "nonFunctional": [
+      {
+        "id": "NFR-01",
+        "text": "The form shall meet WCAG 2.1 AA, including full keyboard operation.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-02",
+        "text": "The page shall load in under 2.5 seconds (LCP) on a typical 4G connection.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-01",
+        "text": "Given step 1 is shown, when the user clicks Next without choosing anything, then errors are shown for Service, Preferred Date and Time Slot and the form stays on step 1.",
+        "given": "step 1 is shown",
+        "when": "the user clicks Next without choosing anything",
+        "then": "errors are shown for Service, Preferred Date and Time Slot and the form stays on step 1"
+      },
+      {
+        "id": "AC-02",
+        "text": "Given a preferred date in the past, when the user clicks Next, then the date range error is shown.",
+        "given": "a preferred date in the past",
+        "when": "the user clicks Next",
+        "then": "the date range error is shown"
+      },
+      {
+        "id": "AC-03",
+        "text": "Given the user is on step 2, when the user clicks Back, then step 1 is shown with the previously chosen values.",
+        "given": "the user is on step 2",
+        "when": "the user clicks Back",
+        "then": "step 1 is shown with the previously chosen values"
+      },
+      {
+        "id": "AC-04",
+        "text": "Given PIN Code \"12345\", when the user clicks Next, then \"Please enter a valid PIN code.\" is shown.",
+        "given": "PIN Code \"12345\"",
+        "when": "the user clicks Next",
+        "then": "\"Please enter a valid PIN code.\" is shown"
+      },
+      {
+        "id": "AC-05",
+        "text": "Given steps 1 and 2 are complete, when step 3 is shown, then the summary lists the chosen service, date, time slot, address and property type.",
+        "given": "steps 1 and 2 are complete",
+        "when": "step 3 is shown",
+        "then": "the summary lists the chosen service, date, time slot, address and property type"
+      },
+      {
+        "id": "AC-06",
+        "text": "Given all steps are valid, when the user clicks Confirm booking, then \"Your visit is booked\" and a booking reference are shown.",
+        "given": "all steps are valid",
+        "when": "the user clicks Confirm booking",
+        "then": "\"Your visit is booked\" and a booking reference are shown"
+      },
+      {
+        "id": "AC-07",
+        "text": "Given the form is open, when the user uses only the keyboard, then every step can be completed and submitted.",
+        "given": "the form is open",
+        "when": "the user uses only the keyboard",
+        "then": "every step can be completed and submitted"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Service",
+        "type": "Dropdown",
+        "mandatory": true,
+        "validation": "From the list",
+        "messages": {
+          "required": "Please choose a service.",
+          "invalid": null
+        },
+        "extra": {
+          "Step": "1"
+        }
+      },
+      {
+        "name": "Preferred Date",
+        "type": "Date",
+        "mandatory": true,
+        "validation": "Tomorrow to 60 days ahead",
+        "messages": {
+          "required": "Please choose a date.",
+          "invalid": "Please choose a date between tomorrow and 60 days from today."
+        },
+        "extra": {
+          "Step": "1"
+        }
+      },
+      {
+        "name": "Time Slot",
+        "type": "Radio",
+        "mandatory": true,
+        "validation": "One option",
+        "messages": {
+          "required": "Please choose a time slot.",
+          "invalid": null
+        },
+        "extra": {
+          "Step": "1"
+        }
+      },
+      {
+        "name": "Address Line 1",
+        "type": "Text",
+        "mandatory": true,
+        "validation": "Up to 120 characters",
+        "messages": {
+          "required": "Please enter your address.",
+          "invalid": null
+        },
+        "extra": {
+          "Step": "2"
+        }
+      },
+      {
+        "name": "Address Line 2",
+        "type": "Text",
+        "mandatory": false,
+        "validation": "Up to 120 characters",
+        "messages": {
+          "required": null,
+          "invalid": null
+        },
+        "extra": {
+          "Step": "2"
+        }
+      },
+      {
+        "name": "PIN Code",
+        "type": "Text (numeric)",
+        "mandatory": true,
+        "validation": "6 digits, first digit 1 to 9",
+        "messages": {
+          "required": "Please enter your PIN code.",
+          "invalid": "Please enter a valid PIN code."
+        },
+        "extra": {
+          "Step": "2"
+        }
+      },
+      {
+        "name": "Property Type",
+        "type": "Dropdown",
+        "mandatory": true,
+        "validation": "Independent house, Apartment, Commercial building",
+        "messages": {
+          "required": "Please choose a property type.",
+          "invalid": null
+        },
+        "extra": {
+          "Step": "2"
+        }
+      },
+      {
+        "name": "Full Name",
+        "type": "Text",
+        "mandatory": true,
+        "validation": "Letters only; 2 to 80 characters",
+        "messages": {
+          "required": "Please enter your full name.",
+          "invalid": "Please enter a name using letters only."
+        },
+        "extra": {
+          "Step": "3"
+        }
+      },
+      {
+        "name": "Email ID",
+        "type": "Email",
+        "mandatory": true,
+        "validation": "Valid email format",
+        "messages": {
+          "required": "Please enter your email address.",
+          "invalid": "Please enter a valid email address."
+        },
+        "extra": {
+          "Step": "3"
+        }
+      },
+      {
+        "name": "Mobile Number",
+        "type": "Text (numeric)",
+        "mandatory": true,
+        "validation": "10 digits starting with 6 to 9",
+        "messages": {
+          "required": "Please enter your mobile number.",
+          "invalid": "Please enter a valid 10-digit mobile number."
+        },
+        "extra": {
+          "Step": "3"
+        }
+      },
+      {
+        "name": "Notes for the technician",
+        "type": "Text area",
+        "mandatory": false,
+        "validation": "Up to 300 characters",
+        "messages": {
+          "required": null,
+          "invalid": "Notes must be 300 characters or fewer."
+        },
+        "extra": {
+          "Step": "3"
+        }
+      },
+      {
+        "name": "Confirmation",
+        "type": "Checkbox",
+        "mandatory": true,
+        "validation": "Must be ticked",
+        "messages": {
+          "required": "Please confirm your details.",
+          "invalid": null
+        },
+        "extra": {
+          "Step": "3"
+        }
+      }
+    ],
+    "components": [],
+    "analytics": [],
+    "links": [
+      {
+        "text": "Booking flow design (Figma)",
+        "href": "https://design.nimbus-home.example/files/booking-flow-v2",
+        "kind": "design"
+      },
+      {
+        "text": "Book a home visit",
+        "href": "https://www.nimbus-home.example/booking",
+        "kind": "page"
+      },
+      {
+        "text": "Scheduling system interface",
+        "href": "https://docs.nimbus-home.example/integrations/scheduling",
+        "kind": "document"
+      }
+    ],
+    "assumptions": [
+      "Technician availability is not checked at booking time; the scheduling team confirms the slot by phone.",
+      "Open question: the public holiday list for FR-10 has not been provided yet."
+    ],
+    "outline": [
+      {
+        "level": 1,
+        "text": "NHS-003 Book a Home Visit (multi-step form)"
+      },
+      {
+        "level": 1,
+        "text": "1. Document control"
+      },
+      {
+        "level": 1,
+        "text": "2. Overview"
+      },
+      {
+        "level": 1,
+        "text": "3. Scope"
+      },
+      {
+        "level": 2,
+        "text": "In scope"
+      },
+      {
+        "level": 2,
+        "text": "Out of scope"
+      },
+      {
+        "level": 1,
+        "text": "4. Page details"
+      },
+      {
+        "level": 1,
+        "text": "5. Functional requirements"
+      },
+      {
+        "level": 1,
+        "text": "6. Field specification"
+      },
+      {
+        "level": 1,
+        "text": "7. Acceptance criteria"
+      },
+      {
+        "level": 1,
+        "text": "8. Non-functional requirements"
+      },
+      {
+        "level": 1,
+        "text": "9. Links and references"
+      },
+      {
+        "level": 1,
+        "text": "10. Assumptions and open questions"
+      }
+    ]
+  },
+  "testCases": [
+    {
+      "id": "TC_001",
+      "module": "Step 1: Service",
+      "scenario": "Verify the booking page opens on step 1",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the booking page (/booking)"
+      ],
+      "testData": null,
+      "expected": "Step 1 \"Service\" is shown and the progress indicator marks step 1 as current",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-01"
+      ],
+      "row": 6
+    },
+    {
+      "id": "TC_002",
+      "module": "Step 1: Service",
+      "scenario": "Verify step 1 required errors",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Click Next without entering data"
+      ],
+      "testData": null,
+      "expected": "Errors are shown for Service, Preferred Date and Time Slot; the form stays on step 1",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-02",
+        "AC-01"
+      ],
+      "row": 7
+    },
+    {
+      "id": "TC_003",
+      "module": "Step 1: Service",
+      "scenario": "Verify a past date is rejected",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Choose a service and time slot",
+        "Enter yesterday's date",
+        "Click Next"
+      ],
+      "testData": "Date: yesterday",
+      "expected": "\"Please choose a date between tomorrow and 60 days from today.\" is displayed",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-04",
+        "AC-02"
+      ],
+      "row": 8
+    },
+    {
+      "id": "TC_004",
+      "module": "Step 1: Service",
+      "scenario": "Verify a date more than 60 days ahead is rejected",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter a date 61 days from today",
+        "Click Next"
+      ],
+      "testData": "Date: today + 61 days",
+      "expected": "The date range error is displayed",
+      "priority": "medium",
+      "type": "Negative",
+      "refs": [
+        "FR-04"
+      ],
+      "row": 9
+    },
+    {
+      "id": "TC_005",
+      "module": "Step 1: Service",
+      "scenario": "Verify time slot options",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Look at the Time Slot options"
+      ],
+      "testData": null,
+      "expected": "Morning (9 am to 12 pm), Afternoon (12 pm to 4 pm) and Evening (4 pm to 7 pm) are offered",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-05"
+      ],
+      "row": 10
+    },
+    {
+      "id": "TC_006",
+      "module": "Step 1: Service",
+      "scenario": "Verify moving to step 2 with valid data",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Choose Service \"Home battery storage\"",
+        "Enter a date 5 days ahead",
+        "Choose \"Afternoon\"",
+        "Click Next"
+      ],
+      "testData": null,
+      "expected": "Step 2 \"Address\" is shown",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-01",
+        "FR-02"
+      ],
+      "row": 11
+    },
+    {
+      "id": "TC_007",
+      "module": "Step 2: Address",
+      "scenario": "Verify Back keeps step 1 values",
+      "description": null,
+      "preconditions": [
+        "Step 2 is shown"
+      ],
+      "steps": [
+        "Click Back"
+      ],
+      "testData": null,
+      "expected": "Step 1 is shown with the previously chosen service, date and time slot",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-03",
+        "AC-03"
+      ],
+      "row": 12
+    },
+    {
+      "id": "TC_008",
+      "module": "Step 2: Address",
+      "scenario": "Verify step 2 required errors",
+      "description": null,
+      "preconditions": [
+        "Step 2 is shown"
+      ],
+      "steps": [
+        "Click Next without entering data"
+      ],
+      "testData": null,
+      "expected": "Errors are shown for Address Line 1, PIN Code and Property Type",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-02"
+      ],
+      "row": 13
+    },
+    {
+      "id": "TC_009",
+      "module": "Step 2: Address",
+      "scenario": "Verify a 5-digit PIN code is rejected",
+      "description": null,
+      "preconditions": [
+        "Step 2 is shown"
+      ],
+      "steps": [
+        "Enter the test data in PIN Code",
+        "Click Next"
+      ],
+      "testData": "PIN: 12345",
+      "expected": "\"Please enter a valid PIN code.\" is displayed",
+      "priority": "medium",
+      "type": "Negative",
+      "refs": [
+        "FR-06",
+        "AC-04"
+      ],
+      "row": 14
+    },
+    {
+      "id": "TC_010",
+      "module": "Step 2: Address",
+      "scenario": "Verify a PIN code starting with 0 is rejected",
+      "description": null,
+      "preconditions": [
+        "Step 2 is shown"
+      ],
+      "steps": [
+        "Enter the test data in PIN Code",
+        "Click Next"
+      ],
+      "testData": "PIN: 012345",
+      "expected": "The PIN code error is displayed",
+      "priority": "low",
+      "type": "Negative",
+      "refs": [
+        "FR-06"
+      ],
+      "row": 15
+    },
+    {
+      "id": "TC_011",
+      "module": "Step 2: Address",
+      "scenario": "Verify Address Line 2 is optional",
+      "description": null,
+      "preconditions": [
+        "Step 2 is shown"
+      ],
+      "steps": [
+        "Fill Address Line 1, PIN Code and Property Type",
+        "Leave Address Line 2 empty",
+        "Click Next"
+      ],
+      "testData": null,
+      "expected": "Step 3 is shown",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-02"
+      ],
+      "row": 16
+    },
+    {
+      "id": "TC_012",
+      "module": "Step 3: Contact and review",
+      "scenario": "Verify the booking summary",
+      "description": null,
+      "preconditions": [
+        "Steps 1 and 2 completed"
+      ],
+      "steps": [
+        "Look at the summary on step 3"
+      ],
+      "testData": null,
+      "expected": "The summary shows the chosen service, date, time slot, address and property type",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-07",
+        "AC-05"
+      ],
+      "row": 17
+    },
+    {
+      "id": "TC_013",
+      "module": "Step 3: Contact and review",
+      "scenario": "Verify step 3 required errors",
+      "description": null,
+      "preconditions": [
+        "Step 3 is shown"
+      ],
+      "steps": [
+        "Click Confirm booking without entering data"
+      ],
+      "testData": null,
+      "expected": "Errors are shown for Full Name, Email ID, Mobile Number and Confirmation",
+      "priority": "high",
+      "type": "Negative",
+      "refs": [
+        "FR-02"
+      ],
+      "row": 18
+    },
+    {
+      "id": "TC_014",
+      "module": "Step 3: Contact and review",
+      "scenario": "Verify technician notes are limited to 300 characters",
+      "description": null,
+      "preconditions": [
+        "Step 3 is shown"
+      ],
+      "steps": [
+        "Type 301 characters into Notes"
+      ],
+      "testData": "Notes: 301 characters",
+      "expected": "No more than 300 characters can be entered",
+      "priority": "low",
+      "type": "Negative",
+      "refs": [
+        "FR-02"
+      ],
+      "row": 19
+    },
+    {
+      "id": "TC_015",
+      "module": "Step 3: Contact and review",
+      "scenario": "Verify a successful booking",
+      "description": null,
+      "preconditions": [
+        "Steps 1 and 2 completed"
+      ],
+      "steps": [
+        "Fill Full Name, Email ID and Mobile Number",
+        "Tick the confirmation checkbox",
+        "Click Confirm booking"
+      ],
+      "testData": "Full Name: Meera Shah\nEmail: meera@example.com\nMobile: 9988776655",
+      "expected": "\"Your visit is booked\" is shown with a booking reference",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-08",
+        "AC-06"
+      ],
+      "row": 20
+    },
+    {
+      "id": "TC_016",
+      "module": "Progress indicator",
+      "scenario": "Verify the progress indicator follows the steps",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Move from step 1 to step 3 and back"
+      ],
+      "testData": null,
+      "expected": "The current step is highlighted and completed steps are marked",
+      "priority": "medium",
+      "type": "UI",
+      "refs": [
+        "FR-01"
+      ],
+      "row": 21
+    },
+    {
+      "id": "TC_017",
+      "module": "Integration",
+      "scenario": "Verify the booking reaches the scheduling system",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Complete a booking",
+        "Search for it in the scheduling system",
+        "Check the technician's phone"
+      ],
+      "testData": null,
+      "expected": "The booking exists and the technician receives an SMS",
+      "priority": "medium",
+      "type": "Integration",
+      "refs": [
+        "FR-09"
+      ],
+      "row": 22
+    },
+    {
+      "id": "TC_018",
+      "module": "Step 1: Service",
+      "scenario": "Verify a public holiday cannot be booked",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Enter the next 26 January within 60 days as Preferred Date",
+        "Click Next"
+      ],
+      "testData": "Date: 26 January",
+      "expected": "An error says bookings are not available on public holidays",
+      "priority": "low",
+      "type": "Negative",
+      "refs": [
+        "FR-10"
+      ],
+      "row": 23
+    },
+    {
+      "id": "TC_019",
+      "module": "Accessibility",
+      "scenario": "Verify the booking can be completed with the keyboard only",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Complete all three steps using only Tab, Space, Enter and arrow keys"
+      ],
+      "testData": null,
+      "expected": "The booking is confirmed without using a mouse",
+      "priority": "medium",
+      "type": "Accessibility",
+      "refs": [
+        "AC-07",
+        "NFR-01"
+      ],
+      "row": 24
+    },
+    {
+      "id": "TC_020",
+      "module": "UI",
+      "scenario": "Verify the mobile layout matches Figma",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open each step at 375 px",
+        "Compare with the Figma design"
+      ],
+      "testData": null,
+      "expected": "Layout and spacing match the design",
+      "priority": "low",
+      "type": "UI",
+      "refs": [],
+      "row": 25
+    }
+  ],
+  "dataEvents": [],
+  "regressionUrls": [
+    {
+      "page": "Booking",
+      "url": "https://uat.nimbus-home.example/booking",
+      "path": "/booking",
+      "notes": "Accessibility, SEO metadata, broken links, console errors",
+      "row": 2
+    },
+    {
+      "page": "Home",
+      "url": "https://uat.nimbus-home.example/",
+      "path": "/",
+      "notes": "Navigation link \"Book a visit\" opens the booking page",
+      "row": 3
+    }
+  ],
+  "sheets": [
+    {
+      "name": "Instructions",
+      "usedAs": "ignored"
+    },
+    {
+      "name": "Testcase Execution",
+      "usedAs": "testCases"
+    },
+    {
+      "name": "Mandatory Validation",
+      "usedAs": "regressionUrls"
+    }
+  ],
+  "stats": {
+    "requirements": 10,
+    "acceptanceCriteria": 7,
+    "fields": 12,
+    "testCases": 20,
+    "testCasesWithRefs": 19
+  },
+  "warnings": [],
+  "contentHash": "a849a6117551ff110c130135941cc4b8e1df039e8423de3711a10de2d5b25295"
+}

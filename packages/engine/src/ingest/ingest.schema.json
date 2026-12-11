@@ -1,0 +1,220 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qa-studio.local/schemas/ingest.schema.json",
+  "title": "QA Studio ingest result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "itemId", "ticket", "title", "kind", "page", "source", "brd", "testCases", "dataEvents", "regressionUrls", "sheets", "stats", "warnings", "contentHash"],
+  "definitions": {
+    "nullableString": { "type": ["string", "null"] },
+    "priority": { "enum": ["high", "medium", "low", null] },
+    "refId": { "type": "string", "pattern": "^(FR|NFR|AC|REQ|BR)-\\d{2,4}(\\.\\d{1,3})*$" },
+    "stringMap": { "type": "object", "additionalProperties": { "type": "string" } },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "priority", "section"],
+      "properties": {
+        "id": { "$ref": "#/definitions/refId" },
+        "text": { "type": "string", "minLength": 1 },
+        "priority": { "$ref": "#/definitions/priority" },
+        "section": { "type": "string" }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "sha256"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "itemId": { "type": "string", "minLength": 1 },
+    "ticket": { "$ref": "#/definitions/nullableString" },
+    "title": { "$ref": "#/definitions/nullableString" },
+    "kind": { "enum": ["form", "page"] },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "url"],
+      "properties": {
+        "path": { "type": ["string", "null"], "pattern": "^/" },
+        "url": { "$ref": "#/definitions/nullableString" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["brd", "sheet"],
+      "properties": { "brd": { "$ref": "#/definitions/file" }, "sheet": { "$ref": "#/definitions/file" } }
+    },
+    "brd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "documentControl", "pageDetails", "overview", "scope", "requirements", "nonFunctional", "acceptanceCriteria", "fields", "components", "analytics", "links", "assumptions", "outline"],
+      "properties": {
+        "title": { "$ref": "#/definitions/nullableString" },
+        "documentControl": { "$ref": "#/definitions/stringMap" },
+        "pageDetails": { "$ref": "#/definitions/stringMap" },
+        "overview": { "type": "array", "items": { "type": "string" } },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["in", "out"],
+          "properties": {
+            "in": { "type": "array", "items": { "type": "string" } },
+            "out": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "requirements": { "type": "array", "items": { "$ref": "#/definitions/requirement" } },
+        "nonFunctional": { "type": "array", "items": { "$ref": "#/definitions/requirement" } },
+        "acceptanceCriteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text", "given", "when", "then"],
+            "properties": {
+              "id": { "$ref": "#/definitions/refId" },
+              "text": { "type": "string", "minLength": 1 },
+              "given": { "$ref": "#/definitions/nullableString" },
+              "when": { "$ref": "#/definitions/nullableString" },
+              "then": { "$ref": "#/definitions/nullableString" }
+            }
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "type", "mandatory", "validation", "messages", "extra"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "type": { "$ref": "#/definitions/nullableString" },
+              "mandatory": { "enum": [true, false, "conditional", null] },
+              "validation": { "$ref": "#/definitions/nullableString" },
+              "messages": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["required", "invalid"],
+                "properties": {
+                  "required": { "$ref": "#/definitions/nullableString" },
+                  "invalid": { "$ref": "#/definitions/nullableString" }
+                }
+              },
+              "extra": { "$ref": "#/definitions/stringMap" }
+            }
+          }
+        },
+        "components": { "type": "array", "items": { "$ref": "#/definitions/stringMap" } },
+        "analytics": { "type": "array", "items": { "$ref": "#/definitions/stringMap" } },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "href", "kind"],
+            "properties": {
+              "text": { "type": "string" },
+              "href": { "type": "string", "minLength": 1 },
+              "kind": { "enum": ["page", "design", "document", "other"] }
+            }
+          }
+        },
+        "assumptions": { "type": "array", "items": { "type": "string" } },
+        "outline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["level", "text"],
+            "properties": { "level": { "type": "integer", "minimum": 1, "maximum": 6 }, "text": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "testCases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "module", "scenario", "description", "preconditions", "steps", "testData", "expected", "priority", "type", "refs", "row"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "module": { "$ref": "#/definitions/nullableString" },
+          "scenario": { "$ref": "#/definitions/nullableString" },
+          "description": { "$ref": "#/definitions/nullableString" },
+          "preconditions": { "type": "array", "items": { "type": "string" } },
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "testData": { "$ref": "#/definitions/nullableString" },
+          "expected": { "$ref": "#/definitions/nullableString" },
+          "priority": { "$ref": "#/definitions/priority" },
+          "type": { "$ref": "#/definitions/nullableString" },
+          "refs": { "type": "array", "items": { "$ref": "#/definitions/refId" } },
+          "row": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "dataEvents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["event", "trigger", "parameters", "notes", "row"],
+        "properties": {
+          "event": { "type": "string", "minLength": 1 },
+          "trigger": { "$ref": "#/definitions/nullableString" },
+          "parameters": { "$ref": "#/definitions/stringMap" },
+          "notes": { "$ref": "#/definitions/nullableString" },
+          "row": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "regressionUrls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page", "url", "path", "notes", "row"],
+        "properties": {
+          "page": { "$ref": "#/definitions/nullableString" },
+          "url": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "pattern": "^/" },
+          "notes": { "$ref": "#/definitions/nullableString" },
+          "row": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "sheets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "usedAs"],
+        "properties": {
+          "name": { "type": "string" },
+          "usedAs": { "enum": ["testCases", "dataEvents", "regressionUrls", "ignored"] }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirements", "acceptanceCriteria", "fields", "testCases", "testCasesWithRefs"],
+      "properties": {
+        "requirements": { "type": "integer", "minimum": 0 },
+        "acceptanceCriteria": { "type": "integer", "minimum": 0 },
+        "fields": { "type": "integer", "minimum": 0 },
+        "testCases": { "type": "integer", "minimum": 0 },
+        "testCasesWithRefs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "contentHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

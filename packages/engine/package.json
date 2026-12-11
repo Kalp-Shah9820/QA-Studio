@@ -1,7 +1,30 @@
 {
   "name": "@qa-studio/engine",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "QA Studio engine: parsers, MCP discovery, contract builder, codegen, suites, reporter. Built in Milestones 2-6."
+  "description": "QA Studio engine: parsers, MCP discovery, contract builder, codegen, suites, reporter.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "samples": "tsx samples/generate.ts",
+    "ingest": "tsx src/cli/ingest.ts",
+    "ingest:samples": "tsx src/cli/ingest.ts --samples",
+    "test": "tsx --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "mammoth": "^1.13.1",
+    "node-html-parser": "^9.0.17",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "docx": "^9.16.2",
+    "jszip": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
 }

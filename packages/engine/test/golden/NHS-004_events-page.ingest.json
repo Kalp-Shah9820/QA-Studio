@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "itemId": "NHS-004_events-page",
+  "ticket": "NHS-004",
+  "title": "Events Page",
+  "kind": "page",
+  "page": {
+    "path": "/events",
+    "url": "https://www.nimbus-home.example/events"
+  },
+  "source": {
+    "brd": {
+      "file": "NHS-004_events-page.brd.docx",
+      "sha256": "7b5c0e343512d9e6156c7736a8b73c3c2890b6f8e4b1b3ae75b3d3d6c6be9b1d"
+    },
+    "sheet": {
+      "file": "NHS-004_events-page.testcases.xlsx",
+      "sha256": "fe14a1db3deadf0c7024df89a4e4e479c43049ce544e5f70379869b0ee9008a9"
+    }
+  },
+  "brd": {
+    "title": "NHS-004 Events Page",
+    "documentControl": {
+      "Document": "Business Requirements Document",
+      "Ticket": "NHS-004",
+      "Title": "Events Page",
+      "Version": "1.0",
+      "Status": "Approved",
+      "Date": "2026-11-02",
+      "Prepared by": "Business Analysis, Nimbus Digital",
+      "Approved by": "Product Owner, Nimbus Digital"
+    },
+    "pageDetails": {
+      "Page name": "Events",
+      "Page URL": "https://www.nimbus-home.example/events",
+      "Page type": "Content page",
+      "Themes": "classic, modern (same content, different markup)",
+      "Devices": "Desktop 1440 px, tablet 768 px, mobile 375 px"
+    },
+    "overview": [
+      "The Events page promotes free workshops, webinars, open houses and community days to grow awareness of rooftop solar.",
+      "It combines a featured-events carousel, a month calendar and a list of all events that can be filtered by category."
+    ],
+    "scope": {
+      "in": [
+        "Featured events carousel",
+        "Event calendar for the current and next two months",
+        "Category filter and event list"
+      ],
+      "out": [
+        "Event registration and ticketing",
+        "Adding events to a personal calendar",
+        "Event search"
+      ]
+    },
+    "requirements": [
+      {
+        "id": "FR-01",
+        "text": "The Events page shall show a featured-events carousel, an event calendar and a filterable list of all events.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-02",
+        "text": "The carousel shall show one featured event at a time with Previous and Next controls and slide indicators.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-03",
+        "text": "The carousel shall advance automatically and provide a control to pause it.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-04",
+        "text": "The calendar shall show the current month first and allow navigation to the next two months only.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-05",
+        "text": "Days with events shall list the event titles, linking to the event details in the list.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-06",
+        "text": "The category filter shall show only events of the chosen category and state how many are shown.",
+        "priority": "high",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-07",
+        "text": "Each event card shall show category, title, date, time, location and a short summary.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-08",
+        "text": "Content authors shall be able to add, edit and unpublish events in the CMS.",
+        "priority": "medium",
+        "section": "Functional requirements"
+      },
+      {
+        "id": "FR-09",
+        "text": "Event images shall follow the brand illustration guidelines.",
+        "priority": "low",
+        "section": "Functional requirements"
+      }
+    ],
+    "nonFunctional": [
+      {
+        "id": "NFR-01",
+        "text": "The page shall meet WCAG 2.1 AA; carousel and filter state changes shall be announced.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-02",
+        "text": "Largest Contentful Paint shall be under 2.5 seconds on a typical 4G connection.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-03",
+        "text": "The page shall load without JavaScript console errors.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-04",
+        "text": "The page shall have a unique title and a meta description.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      },
+      {
+        "id": "NFR-05",
+        "text": "The page shall be usable at 375 px, 768 px and 1440 px widths.",
+        "priority": null,
+        "section": "Non-functional requirements"
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-01",
+        "text": "Given the first featured event is shown, when the user clicks Next, then the second featured event is shown and the first is hidden.",
+        "given": "the first featured event is shown",
+        "when": "the user clicks Next",
+        "then": "the second featured event is shown and the first is hidden"
+      },
+      {
+        "id": "AC-02",
+        "text": "Given the carousel is auto-advancing, when the user clicks the pause control, then the slides stop changing and the control offers to play again.",
+        "given": "the carousel is auto-advancing",
+        "when": "the user clicks the pause control",
+        "then": "the slides stop changing and the control offers to play again"
+      },
+      {
+        "id": "AC-03",
+        "text": "Given the Events page is open, when the user looks at the calendar, then the current month is shown and Previous month is disabled.",
+        "given": "the Events page is open",
+        "when": "the user looks at the calendar",
+        "then": "the current month is shown and Previous month is disabled"
+      },
+      {
+        "id": "AC-04",
+        "text": "Given all events are listed, when the user filters by Workshops, then only workshop events are shown and the page says \"Showing 2 of 9 events: Workshops.\".",
+        "given": "all events are listed",
+        "when": "the user filters by Workshops",
+        "then": "only workshop events are shown and the page says \"Showing 2 of 9 events: Workshops.\""
+      },
+      {
+        "id": "AC-05",
+        "text": "Given any event card, when the user reads it, then category, title, date, time and location are visible.",
+        "given": "any event card",
+        "when": "the user reads it",
+        "then": "category, title, date, time and location are visible"
+      },
+      {
+        "id": "AC-06",
+        "text": "Given the Events page is open, when the browser console is checked, then there are no errors.",
+        "given": "the Events page is open",
+        "when": "the browser console is checked",
+        "then": "there are no errors"
+      }
+    ],
+    "fields": [],
+    "components": [
+      {
+        "Component": "Featured carousel",
+        "Behaviour": "Shows up to 4 featured events; advances every 6 seconds; Previous, Next, slide dots and a pause control",
+        "Notes": "Stops auto-advancing after the user uses a control"
+      },
+      {
+        "Component": "Event calendar",
+        "Behaviour": "Month grid starting on Monday; event titles on their dates; Previous and Next month buttons",
+        "Notes": "Current month and the next two months"
+      },
+      {
+        "Component": "Category filter",
+        "Behaviour": "All events, Workshops, Webinars, Open house, Community; announces \"Showing N of M events\"",
+        "Notes": "Theme-specific control: buttons or dropdown"
+      },
+      {
+        "Component": "Event list",
+        "Behaviour": "One card per event with category, title, date, time, location and summary",
+        "Notes": "–"
+      }
+    ],
+    "analytics": [],
+    "links": [
+      {
+        "text": "Events page design (Figma)",
+        "href": "https://design.nimbus-home.example/files/events-page-v1",
+        "kind": "design"
+      },
+      {
+        "text": "Events",
+        "href": "https://www.nimbus-home.example/events",
+        "kind": "page"
+      },
+      {
+        "text": "Brand illustration guidelines",
+        "href": "https://docs.nimbus-home.example/brand/illustrations",
+        "kind": "document"
+      }
+    ],
+    "assumptions": [
+      "Event data comes from the CMS; the sample events in UAT are fixed relative to the current month."
+    ],
+    "outline": [
+      {
+        "level": 1,
+        "text": "NHS-004 Events Page"
+      },
+      {
+        "level": 1,
+        "text": "1. Document control"
+      },
+      {
+        "level": 1,
+        "text": "2. Overview"
+      },
+      {
+        "level": 1,
+        "text": "3. Scope"
+      },
+      {
+        "level": 2,
+        "text": "In scope"
+      },
+      {
+        "level": 2,
+        "text": "Out of scope"
+      },
+      {
+        "level": 1,
+        "text": "4. Page details"
+      },
+      {
+        "level": 1,
+        "text": "5. Functional requirements"
+      },
+      {
+        "level": 1,
+        "text": "6. Component behaviour"
+      },
+      {
+        "level": 1,
+        "text": "7. Acceptance criteria"
+      },
+      {
+        "level": 1,
+        "text": "8. Non-functional requirements"
+      },
+      {
+        "level": 1,
+        "text": "9. Links and references"
+      },
+      {
+        "level": 1,
+        "text": "10. Assumptions and open questions"
+      }
+    ]
+  },
+  "testCases": [
+    {
+      "id": "TC_001",
+      "module": "Page",
+      "scenario": "Verify the Events page shows its three sections",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the Events page (/events)"
+      ],
+      "testData": null,
+      "expected": "Featured events, Event calendar and All events sections are displayed",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-01"
+      ],
+      "row": 2
+    },
+    {
+      "id": "TC_002",
+      "module": "Carousel",
+      "scenario": "Verify the carousel shows the first featured event",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the Events page",
+        "Look at the carousel"
+      ],
+      "testData": null,
+      "expected": "Slide 1 of 4 is shown with an image, title, date and a details link",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-02"
+      ],
+      "row": 3
+    },
+    {
+      "id": "TC_003",
+      "module": "Carousel",
+      "scenario": "Verify Next shows the next featured event",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Click Next on the carousel"
+      ],
+      "testData": null,
+      "expected": "Slide 2 of 4 is shown and slide 1 is hidden",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-02",
+        "AC-01"
+      ],
+      "row": 4
+    },
+    {
+      "id": "TC_004",
+      "module": "Carousel",
+      "scenario": "Verify Previous on the first slide wraps to the last",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Click Previous on slide 1"
+      ],
+      "testData": null,
+      "expected": "Slide 4 of 4 is shown",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-02"
+      ],
+      "row": 5
+    },
+    {
+      "id": "TC_005",
+      "module": "Carousel",
+      "scenario": "Verify slide indicators",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Click the third slide indicator"
+      ],
+      "testData": null,
+      "expected": "Slide 3 of 4 is shown and the third indicator is marked current",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-02"
+      ],
+      "row": 6
+    },
+    {
+      "id": "TC_006",
+      "module": "Carousel",
+      "scenario": "Verify the carousel can be paused",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Click \"Pause slide show\""
+      ],
+      "testData": null,
+      "expected": "Slides stop changing and the button reads \"Play slide show\"",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-03",
+        "AC-02"
+      ],
+      "row": 7
+    },
+    {
+      "id": "TC_007",
+      "module": "Carousel",
+      "scenario": "Verify the carousel advances automatically",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the page without touching the carousel",
+        "Wait 6 seconds"
+      ],
+      "testData": null,
+      "expected": "The carousel moves to slide 2",
+      "priority": "low",
+      "type": "Functional",
+      "refs": [
+        "FR-03"
+      ],
+      "row": 8
+    },
+    {
+      "id": "TC_008",
+      "module": "Calendar",
+      "scenario": "Verify the calendar opens on the current month",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Look at the event calendar"
+      ],
+      "testData": null,
+      "expected": "The current month is shown and \"Previous month\" is disabled",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-04",
+        "AC-03"
+      ],
+      "row": 9
+    },
+    {
+      "id": "TC_009",
+      "module": "Calendar",
+      "scenario": "Verify navigation is limited to two months ahead",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Click \"Next month\" twice",
+        "Look at the Next month button"
+      ],
+      "testData": null,
+      "expected": "The month two months ahead is shown and \"Next month\" is disabled",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-04"
+      ],
+      "row": 10
+    },
+    {
+      "id": "TC_010",
+      "module": "Calendar",
+      "scenario": "Verify calendar event links",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Click an event title in the calendar"
+      ],
+      "testData": null,
+      "expected": "The page scrolls to that event in the list",
+      "priority": "low",
+      "type": "Functional",
+      "refs": [
+        "FR-05"
+      ],
+      "row": 11
+    },
+    {
+      "id": "TC_011",
+      "module": "Filter",
+      "scenario": "Verify filtering by Workshops",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Choose the Workshops category"
+      ],
+      "testData": null,
+      "expected": "Only workshop events are listed and the page says \"Showing 2 of 9 events: Workshops.\"",
+      "priority": "high",
+      "type": "Functional",
+      "refs": [
+        "FR-06",
+        "AC-04"
+      ],
+      "row": 12
+    },
+    {
+      "id": "TC_012",
+      "module": "Filter",
+      "scenario": "Verify \"All events\" resets the filter",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Choose Webinars",
+        "Choose All events"
+      ],
+      "testData": null,
+      "expected": "All 9 events are listed again",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-06"
+      ],
+      "row": 13
+    },
+    {
+      "id": "TC_013",
+      "module": "Event list",
+      "scenario": "Verify event card details",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Look at the first event card"
+      ],
+      "testData": null,
+      "expected": "Category, title, date, time, location and summary are shown",
+      "priority": "medium",
+      "type": "UI",
+      "refs": [
+        "FR-07",
+        "AC-05"
+      ],
+      "row": 14
+    },
+    {
+      "id": "TC_014",
+      "module": "Quality",
+      "scenario": "Verify there are no console errors",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the page with the browser console open"
+      ],
+      "testData": null,
+      "expected": "No errors are logged",
+      "priority": "medium",
+      "type": "Technical",
+      "refs": [
+        "NFR-03",
+        "AC-06"
+      ],
+      "row": 15
+    },
+    {
+      "id": "TC_015",
+      "module": "Quality",
+      "scenario": "Verify all links on the page work",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Check every link on the page"
+      ],
+      "testData": null,
+      "expected": "No link returns an error page",
+      "priority": "medium",
+      "type": "Technical",
+      "refs": [
+        "FR-01"
+      ],
+      "row": 16
+    },
+    {
+      "id": "TC_016",
+      "module": "Responsive",
+      "scenario": "Verify the layout at 375, 768 and 1440 px",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Open the page at each width"
+      ],
+      "testData": null,
+      "expected": "No horizontal scrolling; all controls are usable",
+      "priority": "medium",
+      "type": "UI",
+      "refs": [
+        "NFR-05"
+      ],
+      "row": 17
+    },
+    {
+      "id": "TC_017",
+      "module": "CMS",
+      "scenario": "Verify an author can publish a new event",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Log in to the CMS as an author",
+        "Create and publish a new event",
+        "Open the Events page"
+      ],
+      "testData": null,
+      "expected": "The new event appears in the list and on its calendar date",
+      "priority": "medium",
+      "type": "Functional",
+      "refs": [
+        "FR-08"
+      ],
+      "row": 18
+    },
+    {
+      "id": "TC_018",
+      "module": "Content",
+      "scenario": "Verify event images follow the brand guidelines",
+      "description": null,
+      "preconditions": [],
+      "steps": [
+        "Review each event image against the brand illustration guidelines"
+      ],
+      "testData": null,
+      "expected": "All images are approved brand illustrations",
+      "priority": "low",
+      "type": "UI",
+      "refs": [
+        "FR-09"
+      ],
+      "row": 19
+    }
+  ],
+  "dataEvents": [],
+  "regressionUrls": [
+    {
+      "page": "Events",
+      "url": "https://uat.nimbus-home.example/events",
+      "path": "/events",
+      "notes": "Accessibility, SEO metadata, broken links, console errors, performance budget",
+      "row": 2
+    },
+    {
+      "page": "About",
+      "url": "https://uat.nimbus-home.example/about",
+      "path": "/about",
+      "notes": "Footer link to Events works",
+      "row": 3
+    }
+  ],
+  "sheets": [
+    {
+      "name": "Instructions",
+      "usedAs": "ignored"
+    },
+    {
+      "name": "Testcase Execution",
+      "usedAs": "testCases"
+    },
+    {
+      "name": "Mandatory Validation",
+      "usedAs": "regressionUrls"
+    }
+  ],
+  "stats": {
+    "requirements": 9,
+    "acceptanceCriteria": 6,
+    "fields": 0,
+    "testCases": 18,
+    "testCasesWithRefs": 18
+  },
+  "warnings": [],
+  "contentHash": "d4ba2e0701b0547564bc81b7901eb555b6dd329e7148e7b3a6a50aa8ec1b8ecf"
+}
