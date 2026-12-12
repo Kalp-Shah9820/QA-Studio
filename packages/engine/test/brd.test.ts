@@ -282,6 +282,50 @@ describe('BRD parser: layout variants', () => {
     ]);
   });
 
+  test('an id cell with text left of the text column gives the row its id', () => {
+    const doc = parseBrdHtml(`
+      <h1>Functional requirements</h1>
+      <table><tr><th>Requirement</th><th>Details</th></tr><tr><td>FR-01: Show form</td><td>Shown on load</td></tr></table>`);
+    assert.deepEqual(doc.requirements.map((r) => [r.id, r.text]), [['FR-01', 'Shown on load']]);
+    assert.ok(!doc.warnings.some((w) => w.includes('assigned')));
+  });
+
+  test('an id in a notes cell right of the text never becomes the row id', () => {
+    const doc = parseBrdHtml(`
+      <h1>Functional requirements</h1>
+      <table><tr><th>Details</th><th>Notes</th></tr><tr><td>Show form</td><td>FR-09 was merged here</td></tr></table>`);
+    assert.equal(doc.requirements.length, 1);
+    assert.notEqual(doc.requirements[0]?.id, 'FR-09');
+    assert.equal(doc.requirements[0]?.text, 'Show form');
+  });
+
+  test('Given/When/Then rows keep the id in their scenario cell; a "Requirement" id column right of the text counts', () => {
+    const doc = parseBrdHtml(`
+      <h1>Functional requirements</h1>
+      <table><tr><th>Description</th><th>Requirement</th></tr><tr><td>Show form</td><td>FR-07</td></tr></table>
+      <table><tr><th>Description</th><th>Origin</th></tr><tr><td>Validate</td><td>FR-01</td></tr></table>
+      <h1>Acceptance criteria</h1>
+      <table><tr><th>Scenario</th><th>Given</th><th>When</th><th>Then</th></tr>
+      <tr><td>AC-01: Login</td><td>a form</td><td>I submit</td><td>errors show</td></tr></table>`);
+    assert.equal(doc.requirements.find((r) => r.text === 'Show form')?.id, 'FR-07');
+    assert.notEqual(doc.requirements.find((r) => r.text === 'Validate')?.id, 'FR-01');
+    assert.deepEqual(doc.acceptanceCriteria.map((a) => [a.id, a.given, a.when, a.then]), [['AC-01', 'a form', 'I submit', 'errors show']]);
+  });
+
+  test('a description header with other words is the text column', () => {
+    const doc = parseBrdHtml(`
+      <h1>Functional requirements</h1>
+      <table><tr><th>ID</th><th>Feature Description</th><th>Owner</th></tr><tr><td>FR-01</td><td>Show form</td><td>QA</td></tr></table>
+      <table><tr><th>ID</th><th>Descriptions</th><th>Status</th></tr><tr><td>FR-02</td><td>Validate email</td><td>Open</td></tr></table>
+      <h1>Acceptance criteria</h1>
+      <table><tr><th>AC ID</th><th>Expected Behaviour Description</th><th>Tester</th></tr><tr><td>AC-01</td><td>Errors show inline</td><td>QA</td></tr></table>`);
+    assert.deepEqual(doc.requirements.map((r) => [r.id, r.text]), [
+      ['FR-01', 'Show form'],
+      ['FR-02', 'Validate email'],
+    ]);
+    assert.deepEqual(doc.acceptanceCriteria.map((a) => [a.id, a.text]), [['AC-01', 'Errors show inline']]);
+  });
+
   test('a serial-number column before the id column does not hide the real ids', () => {
     const doc = parseBrdHtml(`
       <h1>Functional requirements</h1>
@@ -311,6 +355,88 @@ describe('BRD parser: layout variants', () => {
     assert.deepEqual(doc.requirements.map((r) => [r.id, r.text]), [['FR-02', '- x']]);
     assert.deepEqual(doc.acceptanceCriteria.map((a) => [a.id, a.text]), [['AC-02', '- under each field']]);
     assert.ok(!doc.warnings.some((w) => w.includes('assigned')));
+  });
+
+  test('text column is chosen by whole header words: "Business Context" never wins over "Requirement"', () => {
+    const doc = parseBrdHtml(`
+      <h1>Functional requirements</h1>
+      <table><tr><th>ID</th><th>Requirement</th><th>Business Context</th></tr><tr><td>FR-01</td><td>Show the form</td><td>Marketing campaign</td></tr></table>
+      <table><tr><th>ID</th><th>Requirement</th><th>Design Details</th></tr><tr><td>FR-02</td><td>Validate email</td><td>See mock-up</td></tr></table>
+      <table><tr><th>ID</th><th>Requirement Description</th><th>Requirement Owner</th></tr><tr><td>FR-03</td><td>Submit</td><td>QA</td></tr></table>
+      <h1>Acceptance criteria</h1>
+      <table><tr><th>ID</th><th>Context</th><th>Criterion</th></tr><tr><td>AC-01</td><td>Campaign</td><td>Errors show</td></tr></table>`);
+    assert.deepEqual(doc.requirements.map((r) => [r.id, r.text]), [
+      ['FR-01', 'Show the form'],
+      ['FR-02', 'Validate email'],
+      ['FR-03', 'Submit'],
+    ]);
+    assert.deepEqual(doc.acceptanceCriteria.map((a) => [a.id, a.text]), [['AC-01', 'Errors show']]);
+  });
+
+  test('a row without an id never takes one from a notes cell', () => {
+    const doc = parseBrdHtml(`
+      <h1>Functional requirements</h1>
+      <table><tr><th>ID</th><th>Requirement</th><th>Notes</th></tr>
+      <tr><td>FR-01</td><td>Show the form</td><td></td></tr>
+      <tr><td></td><td>Show a banner</td><td>FR-01 must ship first</td></tr>
+      <tr><td></td><td>Show a map</td><td>FR-05 shares the API</td></tr>
+      <tr><td>FR-05</td><td>Real five</td><td></td></tr></table>`);
+    assert.deepEqual(doc.requirements.map((r) => [r.id, r.text]), [
+      ['FR-01', 'Show the form'],
+      ['FR-02', 'Show a banner'],
+      ['FR-03', 'Show a map'],
+      ['FR-05', 'Real five'],
+    ]);
+    assert.ok(!doc.warnings.some((w) => w.startsWith('Duplicate')));
+  });
+
+  test('a merged title row is skipped; the next row is the header (or data)', () => {
+    const doc = parseBrdHtml(`
+      <h1>Functional requirements</h1>
+      <table><tr><td colspan="2">Functional Requirements</td></tr><tr><td>FR-01</td><td>Show the form</td></tr></table>
+      <table><tr><td colspan="2">Validation</td></tr><tr><th>ID</th><th>Description</th></tr><tr><td>FR-02</td><td>Validate</td></tr></table>`);
+    assert.deepEqual(doc.requirements.map((r) => [r.id, r.text]), [['FR-01', 'Show the form'], ['FR-02', 'Validate']]);
+  });
+
+  test('a headerless table keeps its priority column out of the text', () => {
+    const doc = parseBrdHtml(`
+      <h1>Functional requirements</h1>
+      <table><tr><td>FR-01</td><td>Show form</td><td>High</td></tr><tr><td>FR-02</td><td>Validate email</td><td></td></tr></table>`);
+    assert.deepEqual(doc.requirements.map((r) => [r.id, r.text, r.priority]), [
+      ['FR-01', 'Show form', 'high'],
+      ['FR-02', 'Validate email', null],
+    ]);
+  });
+
+  test('a list right after an id paragraph is that item\'s details', () => {
+    const doc = parseBrdHtml(`
+      <h1>Functional requirements</h1>
+      <p>FR-03: The form collects:</p><ul><li>Name</li><li>Email</li></ul>
+      <p>FR-04:</p><ol><li>Shows a map</li></ol>
+      <p>FR-06: A</p><ul><li>FR-07: B</li></ul>
+      <p>Notes for the reader.</p><ul><li>FR-08: C</li></ul>`);
+    assert.deepEqual(doc.requirements.map((r) => [r.id, r.text]), [
+      ['FR-03', 'The form collects:\n- Name\n- Email'],
+      ['FR-04', '- Shows a map'],
+      ['FR-06', 'A'],
+      ['FR-07', 'B'],
+      ['FR-08', 'C'],
+    ]);
+    assert.ok(!doc.warnings.some((w) => w.includes('assigned')));
+  });
+
+  test('Given/When/Then written as sub-bullets fills the parts', () => {
+    const doc = parseBrdHtml(`
+      <h1>Acceptance criteria</h1>
+      <ol><li>AC-01: Submit<ul><li>Given the form is open</li><li>When I submit empty</li><li>Then errors show.</li></ul></li></ol>
+      <p>AC-02: Resend</p><ul><li>Given an OTP was sent</li><li>When I wait 30 s</li><li>Then Resend is enabled</li></ul>`);
+    assert.deepEqual(
+      doc.acceptanceCriteria.map((a) => [a.id, a.given, a.when, a.then]),
+      [
+        ['AC-01', 'the form is open', 'I submit empty', 'errors show'],
+        ['AC-02', 'an OTP was sent', 'I wait 30 s', 'Resend is enabled'],
+      ],
+    );
   });
 
   test('an empty Given/When/Then row is ignored without a misleading warning', () => {

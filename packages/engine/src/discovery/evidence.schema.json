@@ -1,0 +1,488 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qa-studio.local/schemas/evidence.schema.json",
+  "title": "QA Studio discovery evidence (evidence.<theme>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "itemId", "kind", "theme", "baseUrl", "path", "url", "generatedAt", "durationMs", "mode",
+    "tool", "site", "page", "form", "components", "screenshots", "session", "warnings"
+  ],
+  "definitions": {
+    "nullableString": { "type": ["string", "null"] },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "playwright", "count", "unique"],
+      "properties": {
+        "strategy": { "enum": ["role", "label", "name", "data", "css"] },
+        "playwright": { "type": "string", "pattern": "^(getByRole|getByLabel|locator)\\(" },
+        "role": { "type": "string" },
+        "name": { "type": "string" },
+        "selector": { "type": "string", "not": { "pattern": "nth-|data-qa-ref" } },
+        "count": { "type": "integer", "minimum": 1 },
+        "unique": { "type": "boolean" }
+      }
+    },
+    "locators": { "type": "array", "items": { "$ref": "#/definitions/locator" } },
+    "best": { "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/locator" }] },
+    "observed": {
+      "type": "object",
+      "required": ["text", "phase", "screenshot"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "phase": { "type": "string" },
+        "screenshot": { "$ref": "#/definitions/nullableString" },
+        "value": { "type": "string" }
+      }
+    },
+    "observedOrNull": { "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/observed" }] },
+    "button": {
+      "type": "object",
+      "required": ["name", "type", "disabled", "visible", "step", "withinStep", "locators", "best"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "disabled": { "type": "boolean" },
+        "visible": { "type": "boolean" },
+        "step": { "type": ["integer", "null"] },
+        "withinStep": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["locators", "best"],
+              "properties": { "locators": { "$ref": "#/definitions/locators" }, "best": { "$ref": "#/definitions/best" } }
+            }
+          ]
+        },
+        "locators": { "$ref": "#/definitions/locators" },
+        "best": { "$ref": "#/definitions/best" }
+      }
+    },
+    "buttonOrNull": { "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/button" }] },
+    "region": {
+      "type": "object",
+      "required": ["locators", "best", "heading", "texts"],
+      "properties": {
+        "locators": { "$ref": "#/definitions/locators" },
+        "best": { "$ref": "#/definitions/best" },
+        "heading": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["text", "level", "locators", "best"],
+              "properties": { "text": { "type": "string" }, "level": { "type": ["integer", "null"] } }
+            }
+          ]
+        },
+        "texts": {
+          "type": "array",
+          "items": { "type": "object", "required": ["text", "locators", "best"], "properties": { "text": { "type": "string" } } }
+        }
+      }
+    },
+    "success": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["kind", "ms", "url", "path", "title", "h1", "region", "errors", "alerts", "screenshot"],
+          "properties": {
+            "kind": { "enum": ["redirect", "inline", "otp", "error", "none"] },
+            "ms": { "type": "integer", "minimum": 0 },
+            "url": { "type": "string" },
+            "path": { "type": "string" },
+            "region": { "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/region" }] },
+            "errors": {
+              "type": "array",
+              "items": { "type": "object", "required": ["field", "text"], "properties": { "field": { "type": "string" }, "text": { "type": "string" } } }
+            },
+            "alerts": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      ]
+    },
+    "invalidProbe": {
+      "type": "object",
+      "required": ["rule", "value", "message", "outcome"],
+      "properties": {
+        "rule": { "enum": ["pattern", "type", "minLength", "maxLength", "min", "max"] },
+        "value": { "type": "string" },
+        "message": { "$ref": "#/definitions/observedOrNull" },
+        "acceptedLength": { "type": "integer", "minimum": 0 },
+        "outcome": { "enum": ["error", "accepted", "truncated", "not-tested"] },
+        "note": { "type": "string" }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key", "name", "label", "kind", "inputType", "role", "step", "required", "requiredSource", "constraints", "options",
+        "hint", "initial", "conditional", "messageAttributes", "messages", "validValue", "idHashed", "special", "locators", "best"
+      ],
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "name": { "$ref": "#/definitions/nullableString" },
+        "label": { "type": "string" },
+        "kind": { "enum": ["text", "email", "tel", "url", "number", "date", "textarea", "select", "checkbox", "radio", "other"] },
+        "inputType": { "type": "string" },
+        "role": { "$ref": "#/definitions/nullableString" },
+        "step": { "type": ["integer", "null"], "minimum": 0 },
+        "required": { "type": "boolean" },
+        "requiredSource": { "enum": ["attribute", "observed", "attribute+observed", "none"] },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pattern", "minLength", "maxLength", "min", "max", "inputMode", "autocomplete", "placeholder"],
+          "properties": {
+            "pattern": { "$ref": "#/definitions/nullableString" },
+            "minLength": { "type": ["integer", "null"] },
+            "maxLength": { "type": ["integer", "null"] },
+            "min": { "$ref": "#/definitions/nullableString" },
+            "max": { "$ref": "#/definitions/nullableString" },
+            "inputMode": { "$ref": "#/definitions/nullableString" },
+            "autocomplete": { "$ref": "#/definitions/nullableString" },
+            "placeholder": { "$ref": "#/definitions/nullableString" }
+          }
+        },
+        "options": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["value", "label"],
+                "properties": {
+                  "value": { "type": "string" },
+                  "label": { "type": "string" },
+                  "locators": { "$ref": "#/definitions/locators" },
+                  "best": { "$ref": "#/definitions/best" }
+                }
+              }
+            }
+          ]
+        },
+        "hint": { "$ref": "#/definitions/nullableString" },
+        "initial": {
+          "type": "object",
+          "required": ["visible", "enabled"],
+          "properties": { "visible": { "type": "boolean" }, "enabled": { "type": "boolean" } }
+        },
+        "conditional": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["controller", "effect", "when"],
+              "properties": { "controller": { "type": "string" }, "effect": { "type": "string" }, "when": { "type": "string" } }
+            }
+          ]
+        },
+        "messageAttributes": { "type": "object", "additionalProperties": { "type": "string" } },
+        "messages": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "invalid", "server"],
+          "properties": {
+            "required": { "$ref": "#/definitions/observedOrNull" },
+            "invalid": { "type": "array", "items": { "$ref": "#/definitions/invalidProbe" } },
+            "server": {
+              "type": "array",
+              "items": { "allOf": [{ "$ref": "#/definitions/observed" }, { "type": "object", "required": ["value"] }] }
+            }
+          }
+        },
+        "validValue": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["value", "source", "fits"],
+              "properties": { "value": { "type": "string" }, "source": { "type": "string" }, "fits": { "type": "boolean" } }
+            }
+          ]
+        },
+        "idHashed": { "type": "boolean" },
+        "special": { "enum": ["captcha", "otp", null] },
+        "locators": { "$ref": "#/definitions/locators" },
+        "best": { "$ref": "#/definitions/best" }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "itemId": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["form", "page"] },
+    "theme": { "enum": ["classic", "modern"] },
+    "baseUrl": { "type": "string" },
+    "path": { "type": "string" },
+    "url": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "durationMs": { "type": "integer", "minimum": 0 },
+    "mode": { "const": "deterministic" },
+    "tool": {
+      "type": "object",
+      "required": ["mcp", "browser", "headless", "viewport"],
+      "properties": {
+        "mcp": {
+          "type": "object",
+          "required": ["package", "version"],
+          "properties": { "package": { "const": "@playwright/mcp" }, "version": { "type": "string" } }
+        },
+        "browser": { "const": "chromium" },
+        "headless": { "type": "boolean" },
+        "viewport": {
+          "type": "object",
+          "required": ["width", "height"],
+          "properties": { "width": { "type": "integer" }, "height": { "type": "integer" } }
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "required": ["bugsOn"],
+      "properties": { "bugsOn": { "oneOf": [{ "type": "null" }, { "type": "array", "items": { "type": "string" } }] } }
+    },
+    "page": {
+      "type": "object",
+      "required": [
+        "url", "title", "lang", "meta", "headings", "landmarks", "skipLink", "links", "images", "media", "console",
+        "failedRequests", "performance", "responsive"
+      ],
+      "properties": {
+        "url": { "type": "string" },
+        "title": { "type": "string" },
+        "lang": { "$ref": "#/definitions/nullableString" },
+        "meta": {
+          "type": "object",
+          "required": ["description", "viewport", "robots", "charset", "canonical", "favicon", "social"]
+        },
+        "headings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["level", "text", "visible", "landmark"],
+            "properties": { "level": { "type": "integer", "minimum": 1, "maximum": 6 }, "text": { "type": "string" } }
+          }
+        },
+        "landmarks": { "type": "array", "items": { "type": "object", "required": ["role", "name"] } },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "href", "url", "internal", "landmark", "count", "status", "ok", "hashTargetFound"],
+            "properties": {
+              "internal": { "type": "boolean" },
+              "count": { "type": "integer", "minimum": 1 },
+              "status": { "type": ["integer", "null"] },
+              "ok": { "type": ["boolean", "null"] }
+            }
+          }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["src", "alt", "decorative", "width", "height", "loading", "landmark", "status", "loaded"]
+          }
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tag", "src", "sources", "poster", "attributes", "state", "tracks", "locators", "best"]
+          }
+        },
+        "console": {
+          "type": "array",
+          "items": { "type": "object", "required": ["level", "text"], "properties": { "level": { "type": "string" }, "text": { "type": "string" } } }
+        },
+        "failedRequests": { "type": "array", "items": { "type": "object", "required": ["method", "url", "status"] } },
+        "responsive": {
+          "type": "array",
+          "items": { "type": "object", "required": ["width", "height", "screenshot", "horizontalScroll"] }
+        }
+      }
+    },
+    "form": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name", "id", "multiStep", "steps", "fields", "submit", "buttons", "errorDisplay", "dependencies", "success",
+            "otp", "reset", "locators", "best"
+          ],
+          "properties": {
+            "name": { "type": "string" },
+            "id": { "$ref": "#/definitions/nullableString" },
+            "multiStep": { "type": "boolean" },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["index", "title", "fields", "next", "back", "advanced", "locators", "best"],
+                "properties": {
+                  "index": { "type": "integer", "minimum": 0 },
+                  "fields": { "type": "array", "items": { "type": "string" } },
+                  "next": { "$ref": "#/definitions/buttonOrNull" },
+                  "back": { "$ref": "#/definitions/buttonOrNull" },
+                  "advanced": { "type": ["boolean", "null"] }
+                }
+              }
+            },
+            "fields": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/field" } },
+            "submit": { "$ref": "#/definitions/buttonOrNull" },
+            "buttons": { "type": "array", "items": { "$ref": "#/definitions/button" } },
+            "errorDisplay": {
+              "type": "object",
+              "required": ["ariaInvalid", "describedBy", "wrapperErrorClass", "messageClass", "alert"],
+              "properties": {
+                "ariaInvalid": { "type": "boolean" },
+                "describedBy": { "type": "boolean" },
+                "wrapperErrorClass": { "$ref": "#/definitions/nullableString" },
+                "messageClass": { "$ref": "#/definitions/nullableString" },
+                "alert": {
+                  "oneOf": [
+                    { "type": "null" },
+                    {
+                      "type": "object",
+                      "required": ["locators", "best", "messages"],
+                      "properties": { "messages": { "type": "array", "items": { "$ref": "#/definitions/observed" } } }
+                    }
+                  ]
+                }
+              }
+            },
+            "dependencies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["controller", "action", "declaredBy", "effects", "reverts"],
+                "properties": {
+                  "controller": { "type": "string" },
+                  "action": {
+                    "type": "object",
+                    "required": ["kind", "value"],
+                    "properties": { "kind": { "enum": ["select", "check", "radio"] }, "value": { "type": "string" } }
+                  },
+                  "effects": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["field", "change", "before", "after", "ms"],
+                      "properties": { "change": { "enum": ["shown", "hidden", "enabled", "disabled", "options"] } }
+                    }
+                  },
+                  "reverts": { "type": ["boolean", "null"] }
+                }
+              }
+            },
+            "success": { "$ref": "#/definitions/success" },
+            "otp": {
+              "oneOf": [
+                { "type": "null" },
+                {
+                  "type": "object",
+                  "required": ["panel", "form", "field", "verify", "sentMessage", "resend", "probes", "success"],
+                  "properties": {
+                    "panel": { "$ref": "#/definitions/region" },
+                    "field": { "$ref": "#/definitions/field" },
+                    "verify": { "$ref": "#/definitions/buttonOrNull" },
+                    "sentMessage": { "$ref": "#/definitions/observedOrNull" },
+                    "resend": {
+                      "type": "object",
+                      "required": [
+                        "button", "initiallyDisabled", "initialLabel", "cooldownSeconds", "probed", "enabledAfterMs", "message",
+                        "labelAfterResend"
+                      ],
+                      "properties": {
+                        "button": { "$ref": "#/definitions/buttonOrNull" },
+                        "probed": { "type": "boolean" },
+                        "message": { "$ref": "#/definitions/observedOrNull" }
+                      }
+                    },
+                    "probes": {
+                      "type": "object",
+                      "required": ["required", "invalidFormat", "wrongCode", "correctCode"],
+                      "properties": { "required": { "$ref": "#/definitions/observedOrNull" } }
+                    },
+                    "success": { "$ref": "#/definitions/success" }
+                  }
+                }
+              ]
+            },
+            "reset": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["method", "url", "formFound", "filledAfter"],
+                "properties": {
+                  "method": { "enum": ["back", "reload"] },
+                  "formFound": { "type": "boolean" },
+                  "filledAfter": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            },
+            "locators": { "$ref": "#/definitions/locators" },
+            "best": { "$ref": "#/definitions/best" }
+          }
+        }
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind", "name", "heading", "sectionHeading", "role", "roleDescription", "describedBy", "focusable", "controls",
+          "liveRegions", "counts", "slides", "tables", "screenshot", "locators", "best"
+        ],
+        "properties": {
+          "kind": { "type": "string" },
+          "controls": {
+            "type": "array",
+            "items": { "type": "object", "required": ["tag", "role", "name", "visible", "disabled", "href", "aria", "options", "locators", "best"] }
+          },
+          "locators": { "$ref": "#/definitions/locators" },
+          "best": { "$ref": "#/definitions/best" }
+        }
+      }
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "label", "phase", "fullPage"],
+        "properties": {
+          "file": { "type": "string", "pattern": "\\.png$" },
+          "label": { "type": "string" },
+          "phase": { "type": "string" },
+          "fullPage": { "type": "boolean" }
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dir", "calls", "failedCalls", "callLog", "mcpLog", "traces", "snapshots"],
+      "properties": {
+        "dir": { "type": "string" },
+        "calls": { "type": "integer", "minimum": 1 },
+        "failedCalls": { "type": "integer", "minimum": 0 },
+        "callLog": { "type": "string" },
+        "mcpLog": { "$ref": "#/definitions/nullableString" },
+        "traces": { "type": "array", "items": { "type": "string" } },
+        "snapshots": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -16,6 +16,10 @@
     "samples": "npm run samples -w @qa-studio/engine",
     "ingest": "npm run ingest -w @qa-studio/engine --",
     "ingest:samples": "npm run ingest:samples -w @qa-studio/engine",
+    "discover": "npm run discover -w @qa-studio/engine --",
+    "discover:samples": "npm run discover:samples -w @qa-studio/engine --",
+    "mcp:browser": "npm run mcp:browser -w @qa-studio/engine",
+    "evidence:check": "npm run evidence:check -w @qa-studio/engine",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },

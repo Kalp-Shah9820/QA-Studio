@@ -11,10 +11,16 @@
     "samples": "tsx samples/generate.ts",
     "ingest": "tsx src/cli/ingest.ts",
     "ingest:samples": "tsx src/cli/ingest.ts --samples",
+    "discover": "tsx src/cli/discover.ts",
+    "discover:samples": "tsx src/cli/discover.ts --samples",
+    "mcp:browser": "node scripts/install-mcp-browser.mjs",
+    "evidence:check": "tsx src/cli/check-evidence.ts",
     "test": "tsx --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@playwright/mcp": "0.0.87",
     "ajv": "^8.20.0",
     "mammoth": "^1.13.1",
     "node-html-parser": "^9.0.17",

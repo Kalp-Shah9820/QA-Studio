@@ -68,14 +68,42 @@ export function splitLines(value: unknown): string[] {
   if (!text.includes('\n') && /(^|\s)\d+[.)]\s/.test(text)) {
     text = text.replace(/\s+(?=\d+[.)]\s)/g, '\n');
   }
-  // Strip list numbering only: "1. ", "1.Open", "2)Click", "3: ", "4 - Open", "5- Open", "Step 6:Check",
-  // and a bare "1." on its own line. Never "3-digit", "10:00", "1.5 kg", "2024-12-01", "Step 2 is shown"
-  // (a step about the form's step 2) or a range such as "8 - 20 characters": after ".", ")" or ":" a
-  // space, a letter or the end of the line must follow; after a dash, a space and then a letter.
-  const numbering = /^\s*(?:step\s*\d+\s*[:.)\-–]\s*|\d{1,3}\s*[.):](?=\s|\p{L}|$)\s*|\d{1,3}\s*[-–]\s+(?=\p{L}))/iu;
-  return text
-    .split('\n')
-    .map((line) => line.replace(numbering, '').replace(/^\s*[-•*]\s+/, '').trim())
+  // Strip list numbering only: "1. ", "1.Open", "2)Click", "3: ", "4 - Open", "5- Open", "6 -Open",
+  // "7-Open", "Step 8:Check", and a bare "1." on its own line. Never "3-digit", "2-step", "10:00",
+  // "1.5 kg", "2024-12-01", "Step 2 is shown" (a step about the form's step 2) or a range such as
+  // "8 - 20 characters":
+  //  - after ".", ")" or ":": a space, a letter or the end of the line;
+  //  - after a dash with a space on either side: a letter;
+  //  - after a tight dash ("7-Open"): a capital letter (a lower-case word is a compound like "3-digit"),
+  //    and only in a run of such lines ("1-Open\n2-Click"): a lone "2-Factor code is sent" or
+  //    "3-D Secure page opens" is step text, not numbering.
+  // No `i` flag: \p{Lu} must stay case-sensitive.
+  const numbering =
+    /^\s*(?:[Ss][Tt][Ee][Pp]\s*\d+\s*[:.)\-–]\s*|\d{1,3}\s*[.):](?=\s|\p{L}|$)\s*|\d{1,3}(?:\s+[-–]\s*|[-–]\s+)(?=\p{L}))/u;
+  const tight = /^\s*(\d{1,3})[-–](?=\p{Lu})/u;
+  const lines = text.split('\n');
+  const tightNums = lines.map((line) => {
+    const m = tight.exec(line);
+    return m ? Number(m[1]) : null;
+  });
+  /** A tight-dash line is numbered when the line before or after it continues the count the same way. */
+  const tightNumbered = (i: number) => {
+    const n = tightNums[i];
+    if (n == null) return false;
+    const near = (j: number, want: number) => {
+      for (let k = j; k >= 0 && k < lines.length; k += j < i ? -1 : 1) {
+        if (tightNums[k] != null) return tightNums[k] === want;
+        if (numbering.test(lines[k] ?? '')) return false;
+      }
+      return false;
+    };
+    return near(i - 1, n - 1) || near(i + 1, n + 1);
+  };
+  return lines
+    .map((line, i) => {
+      const stripped = tightNumbered(i) ? line.replace(tight, '') : line.replace(numbering, '');
+      return stripped.replace(/^\s*[-•*]\s+/, '').trim();
+    })
     .filter(Boolean);
 }
 
