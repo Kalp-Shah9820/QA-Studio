@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QA Studio agent evidence (agent.<theme>.json)",
+  "type": "object",
+  "required": [
+    "schemaVersion", "itemId", "theme", "baseUrl", "url", "generatedAt", "durationMs", "mode", "llm", "limits",
+    "tools", "session", "evidenceFile", "results", "summary", "warnings"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "nullableString": { "type": ["string", "null"] },
+    "answer": {
+      "type": "object",
+      "required": ["tcId", "status", "observed", "selectorsUsed", "screenshot", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "tcId": { "type": "string" },
+        "status": { "enum": ["pass", "fail", "unverified"] },
+        "observed": { "type": "array", "items": { "type": "string" } },
+        "selectorsUsed": { "type": "array", "items": { "type": "string" } },
+        "screenshot": { "$ref": "#/definitions/nullableString" },
+        "reason": { "type": "string" }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["n", "tool", "args", "ok", "ms", "summary", "screenshot"],
+      "additionalProperties": false,
+      "properties": {
+        "n": { "type": "integer", "minimum": 1 },
+        "tool": { "type": "string" },
+        "args": { "type": "object" },
+        "ok": { "type": "boolean" },
+        "ms": { "type": "number", "minimum": 0 },
+        "summary": { "type": "string" },
+        "screenshot": { "$ref": "#/definitions/nullableString" }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "tcId", "title", "status", "reason", "source", "observed", "selectorsUsed", "screenshot", "checks",
+        "rejectedAnswer", "steps", "toolCalls", "llm", "ms", "transcript"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tcId": { "type": "string", "minLength": 1 },
+        "title": { "$ref": "#/definitions/nullableString" },
+        "status": { "enum": ["pass", "fail", "unverified", "manual"] },
+        "reason": { "type": "string", "minLength": 1 },
+        "source": { "enum": ["agent", "rule", "no-llm"] },
+        "observed": { "type": "array", "items": { "type": "string" } },
+        "selectorsUsed": { "type": "array", "items": { "type": "string" } },
+        "screenshot": { "$ref": "#/definitions/nullableString" },
+        "checks": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["schemaValid", "retried", "unseen"],
+              "additionalProperties": false,
+              "properties": {
+                "schemaValid": { "type": "boolean" },
+                "retried": { "type": "boolean" },
+                "unseen": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          ]
+        },
+        "rejectedAnswer": { "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/answer" }] },
+        "steps": { "type": "array", "items": { "$ref": "#/definitions/step" } },
+        "toolCalls": { "type": "integer", "minimum": 0 },
+        "llm": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["calls", "promptTokens", "completionTokens", "ms", "cachedCalls"],
+              "additionalProperties": false,
+              "properties": {
+                "calls": { "type": "integer", "minimum": 0 },
+                "promptTokens": { "type": "integer", "minimum": 0 },
+                "completionTokens": { "type": "integer", "minimum": 0 },
+                "ms": { "type": "number", "minimum": 0 },
+                "cachedCalls": { "type": "integer", "minimum": 0 }
+              }
+            }
+          ]
+        },
+        "ms": { "type": "number", "minimum": 0 },
+        "transcript": { "$ref": "#/definitions/nullableString" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "pass" } } },
+          "then": { "properties": { "source": { "const": "agent" }, "observed": { "minItems": 1 }, "checks": { "type": "object" } } }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "itemId": { "type": "string" },
+    "theme": { "enum": ["classic", "modern"] },
+    "baseUrl": { "type": "string" },
+    "url": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "durationMs": { "type": "number", "minimum": 0 },
+    "mode": { "enum": ["agent", "no-llm"] },
+    "llm": {
+      "type": "object",
+      "required": ["baseUrl", "model", "configuredModel", "reachable", "error", "note", "temperature"],
+      "additionalProperties": false,
+      "properties": {
+        "baseUrl": { "type": "string" },
+        "model": { "type": "string" },
+        "configuredModel": { "type": "string" },
+        "reachable": { "type": "boolean" },
+        "error": { "$ref": "#/definitions/nullableString" },
+        "note": { "$ref": "#/definitions/nullableString" },
+        "temperature": { "type": "number" }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "required": ["maxSteps", "timeoutMs"],
+      "additionalProperties": false,
+      "properties": { "maxSteps": { "type": "integer", "minimum": 1 }, "timeoutMs": { "type": "number", "minimum": 1 } }
+    },
+    "tools": { "type": "array", "items": { "type": "string" } },
+    "session": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["dir", "calls", "callLog", "traces"],
+          "additionalProperties": false,
+          "properties": {
+            "dir": { "type": "string" },
+            "calls": { "type": "integer", "minimum": 0 },
+            "callLog": { "type": "string" },
+            "traces": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      ]
+    },
+    "evidenceFile": { "$ref": "#/definitions/nullableString" },
+    "results": { "type": "array", "items": { "$ref": "#/definitions/result" } },
+    "summary": {
+      "type": "object",
+      "required": ["pass", "fail", "unverified", "manual"],
+      "additionalProperties": false,
+      "properties": {
+        "pass": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 },
+        "unverified": { "type": "integer", "minimum": 0 },
+        "manual": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "no-llm" } } },
+      "then": { "properties": { "results": { "items": { "properties": { "source": { "enum": ["rule", "no-llm"] } } } } } }
+    }
+  ]
+}

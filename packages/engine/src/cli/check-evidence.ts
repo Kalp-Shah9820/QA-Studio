@@ -1,11 +1,14 @@
 /**
- * Check the discovery output in workspace/items: schema, screenshots on disk, and the M3 must-haves.
+ * Check the discovery output in workspace/items: schema, screenshots on disk, and the M3 must-haves;
+ * and the agent output (agent.<theme>.json, M4) where present: schema and files on disk.
  *   npm run evidence:check
  * Exit code 1 when any check fails. Read-only.
  */
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { validateAgentEvidence } from '../agent/run.js';
+import type { AgentRunEvidence } from '../agent/types.js';
 import { validateEvidence } from '../discovery/discover.js';
 import { THEMES } from '../discovery/types.js';
 import type { Evidence } from '../discovery/types.js';
@@ -76,7 +79,44 @@ async function main() {
     }
   }
   if (!seen) throw new Error(`No evidence files in ${path.relative(REPO_ROOT, ITEMS_DIR)}. Run \`npm run discover:samples\`.`);
+
+  // Agent output (M4), where present.
+  for (const id of items) {
+    const itemDir = path.join(ITEMS_DIR, id);
+    for (const theme of THEMES) {
+      const file = path.join(itemDir, `agent.${theme}.json`);
+      if (!existsSync(file)) continue;
+      let problems: string[] = [];
+      let a: AgentRunEvidence | null = null;
+      try {
+        const data: unknown = JSON.parse(await readFile(file, 'utf8'));
+        validateAgentEvidence(data);
+        a = data;
+        problems = agentChecks(a, itemDir);
+      } catch (err) {
+        problems = [(err as Error).message.split('\n')[0] ?? 'invalid'];
+      }
+      if (problems.length) bad += 1;
+      const s = a?.summary;
+      console.log(
+        `${problems.length ? '✘' : '✔'} ${id} [${theme}] agent ${a?.mode ?? ''}  ${s ? `${s.pass} pass, ${s.fail} fail, ${s.unverified} unverified, ${s.manual} manual` : ''}`,
+      );
+      for (const p of problems) console.log(`    - ${p}`);
+    }
+  }
   if (bad) process.exit(1);
+}
+
+function agentChecks(a: AgentRunEvidence, itemDir: string): string[] {
+  const problems: string[] = [];
+  for (const r of a.results) {
+    for (const f of [r.screenshot, r.transcript, ...r.steps.map((s) => s.screenshot)]) {
+      if (f && !existsSync(path.join(itemDir, f))) problems.push(`${r.tcId}: missing file ${f}`);
+    }
+    if (r.status === 'pass' && (r.checks?.unseen.length ?? 0) > 0) problems.push(`${r.tcId}: pass with unseen facts`);
+  }
+  if (a.session && !existsSync(path.join(itemDir, a.session.callLog))) problems.push(`missing ${a.session.callLog}`);
+  return problems;
 }
 
 main().catch((err) => {

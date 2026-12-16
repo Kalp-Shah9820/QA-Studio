@@ -51,6 +51,8 @@ export interface McpSessionOptions {
   timeouts?: { action?: number; navigation?: number };
   /** Record a Playwright trace (browser_start_tracing / browser_stop_tracing). Default true. */
   trace?: boolean;
+  /** Origins the browser may request (e.g. the demo site only). Default: all. */
+  allowedOrigins?: string[];
   onEvent?: (e: SessionEvent) => void;
   clientName?: string;
 }
@@ -63,6 +65,12 @@ export class McpToolError extends Error {
     super(`${tool} failed: ${truncate(parseToolText(text).error ?? text, 600)}`);
     this.name = 'McpToolError';
   }
+}
+
+export interface McpToolInfo {
+  name: string;
+  description: string;
+  inputSchema: Record<string, unknown>;
 }
 
 export interface ToolText {
@@ -117,6 +125,7 @@ export class McpSession {
         action: options.timeouts?.action ?? 5000,
         navigation: options.timeouts?.navigation ?? 30000,
       },
+      ...(options.allowedOrigins?.length ? { network: { allowedOrigins: options.allowedOrigins } } : {}),
     };
     const configFile = path.join(options.outputDir, 'mcp.config.json');
     await writeFile(configFile, `${JSON.stringify(config, null, 2)}\n`);
@@ -192,6 +201,20 @@ export class McpSession {
   saw(text: string): boolean {
     const escaped = JSON.stringify(text).slice(1, -1);
     return this.corpus.some((c) => c.includes(text) || c.includes(escaped));
+  }
+
+  /** The server's tool definitions (name, description, JSON Schema of the arguments). */
+  async listTools(): Promise<McpToolInfo[]> {
+    const out: McpToolInfo[] = [];
+    let cursor: string | undefined;
+    do {
+      const res = await this.client.listTools(cursor ? { cursor } : {});
+      for (const t of res.tools) {
+        out.push({ name: t.name, description: t.description ?? '', inputSchema: t.inputSchema as Record<string, unknown> });
+      }
+      cursor = res.nextCursor;
+    } while (cursor);
+    return out;
   }
 
   /** Run a function in the page (browser_evaluate) and return its JSON result. */

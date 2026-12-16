@@ -15,7 +15,10 @@
     "discover:samples": "tsx src/cli/discover.ts --samples",
     "mcp:browser": "node scripts/install-mcp-browser.mjs",
     "evidence:check": "tsx src/cli/check-evidence.ts",
+    "agent": "tsx src/cli/agent.ts",
+    "llm:health": "tsx src/cli/llm-health.ts",
     "test": "tsx --test \"test/**/*.test.ts\"",
+    "test:agent-e2e": "tsx test/e2e/agent-e2e.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
@@ -24,6 +27,7 @@
     "ajv": "^8.20.0",
     "mammoth": "^1.13.1",
     "node-html-parser": "^9.0.17",
+    "openai": "^7.74.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {

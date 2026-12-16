@@ -7,21 +7,16 @@
  * Needs ingest.json (run `npm run ingest:samples` first). If the base URL is a localhost address that is
  * not answering, the demo site is started for the run and stopped afterwards.
  */
-import { spawn, spawnSync } from 'node:child_process';
-import type { ChildProcess } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { discoverItem } from '../discovery/discover.js';
 import { THEMES } from '../discovery/types.js';
 import type { Evidence, Theme } from '../discovery/types.js';
 import type { IngestResult } from '../ingest/types.js';
 import type { SessionEvent } from '../mcp/client.js';
 import { ITEMS_DIR, REPO_ROOT } from '../paths.js';
-
-const require = createRequire(import.meta.url);
+import { ensureSite, stopDemoSite } from './site.js';
 
 function usage(): never {
   console.error(
@@ -46,63 +41,6 @@ async function resolveItems(args: string[], all: boolean): Promise<string[]> {
     }
     return hit;
   });
-}
-
-async function reachable(url: string): Promise<boolean> {
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(2000) });
-    await res.body?.cancel();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Stop the auto-started site. On Windows `child.kill()` ends only that one process, so the whole tree is
- * ended with taskkill in case anything below it outlives it.
- */
-function stopDemoSite(child: ChildProcess): void {
-  if (child.exitCode !== null || child.pid === undefined) return;
-  if (process.platform === 'win32') {
-    spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-  } else {
-    child.kill();
-  }
-}
-
-/**
- * Start the demo site (DEMO_MODE=1) on the base URL's port. It runs as ONE node process with tsx loaded
- * through --import (the tsx CLI would start a second, child node process that is orphaned on Windows).
- */
-async function startDemoSite(baseUrl: string): Promise<ChildProcess> {
-  const u = new URL(baseUrl);
-  const tsxLoader = pathToFileURL(require.resolve('tsx')).href;
-  const siteDir = path.join(REPO_ROOT, 'apps', 'demo-site');
-  const child = spawn(process.execPath, ['--import', tsxLoader, 'src/server.ts'], {
-    cwd: siteDir,
-    env: { ...process.env, DEMO_MODE: '1', PORT: u.port || '80' },
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  let log = '';
-  child.stdout?.on('data', (c: Buffer) => (log += c.toString()));
-  child.stderr?.on('data', (c: Buffer) => (log += c.toString()));
-  const health = new URL('/__health', baseUrl).toString();
-  for (let i = 0; i < 60; i++) {
-    if (child.exitCode !== null) throw new Error(`The demo site exited early:\n${log}`);
-    if (await reachable(health)) return child;
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  stopDemoSite(child);
-  throw new Error(`The demo site did not start on ${baseUrl}:\n${log}`);
-}
-
-function isLocal(url: string): boolean {
-  try {
-    return ['localhost', '127.0.0.1', '[::1]'].includes(new URL(url).hostname);
-  } catch {
-    return false;
-  }
 }
 
 function printer(prefix: string, verbose: boolean): (e: SessionEvent) => void {
@@ -177,12 +115,7 @@ async function main() {
   const items = await resolveItems(args, all);
   if (!items.length) throw new Error('No ingested items found. Run `npm run ingest:samples` first.');
 
-  let site: ChildProcess | null = null;
-  if (!(await reachable(baseUrl))) {
-    if (!isLocal(baseUrl)) throw new Error(`${baseUrl} is not reachable.`);
-    console.log(`${baseUrl} is not answering: starting the demo site for this run…`);
-    site = await startDemoSite(baseUrl);
-  }
+  const site = await ensureSite(baseUrl);
 
   let failed = 0;
   try {

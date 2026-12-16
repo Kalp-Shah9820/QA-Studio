@@ -20,6 +20,9 @@
     "discover:samples": "npm run discover:samples -w @qa-studio/engine --",
     "mcp:browser": "npm run mcp:browser -w @qa-studio/engine",
     "evidence:check": "npm run evidence:check -w @qa-studio/engine",
+    "agent": "npm run agent -w @qa-studio/engine --",
+    "llm:health": "npm run llm:health -w @qa-studio/engine",
+    "test:agent-e2e": "npm run test:agent-e2e -w @qa-studio/engine",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },

@@ -28,8 +28,8 @@ Everything targets a **fictional demo website** that ships in this repo. There i
 | M1 | Monorepo skeleton + demo site (two themes, forms, mock OTP, bug switches) | ✅ Done |
 | M2 | Samples generator + ingest parsers + unit tests | ✅ Done |
 | M3 | MCP client + deterministic discovery | ✅ Done |
-| M4 | LM Studio client + agent loop with guardrails | ⏳ Next |
-| M5 | Contract builder + schema + LLM/rule mapping | |
+| M4 | LM Studio client + agent loop with guardrails | ✅ Done |
+| M5 | Contract builder + schema + LLM/rule mapping | ⏳ Next |
 | M6 | Codegen, generic suites, audits, reporter, coverage gate | |
 | M7 | API server + SQLite + job queue + live streams | |
 | M8 | React UI (live agent view, contract review, run console, reports) | |
@@ -214,13 +214,95 @@ Every message in the evidence was read from the page, with the phase and screens
 consistency check, every reported message and locator name must appear verbatim in the session's MCP results,
 or it becomes a warning. This catches text the engine altered after reading it. It does not prove the text is
 the right one, because the in-page helper's own results are part of those MCP results. The strict "no invented
-facts" check applies to LLM answers (M4). Locators are ranked `getByRole` > `getByLabel` > `[name]` > `data-*` > CSS. Hashed ids
+facts" check applies to LLM answers (see Agent below). Locators are ranked `getByRole` > `getByLabel` > `[name]` > `data-*` > CSS. Hashed ids
 (`form-text-2634404922`), state classes and positional selectors are rejected. Buttons that repeat in every step
 (Next, Back) also get a locator scoped to their step.
 
 If `http://localhost:4000` is not answering, `discover` starts the demo site for the run and stops it afterwards.
 Options: `--theme classic|modern|both`, `--base-url <url>`, `--headed` (watch the browser),
 `--no-resend-wait`, `--verbose` (print every MCP call). If bug switches are on, the evidence gets a warning.
+
+## Agent: one test case at a time with a local LLM → `agent.<theme>.json`
+
+```powershell
+npm run llm:health                                # is LM Studio up, which model will be used
+npm run agent -- NHS-001 --tc TC_004 --headed     # one test case, watch the browser
+npm run agent -- NHS-001 --auto                   # every test case of the item
+npm run agent -- NHS-001 --auto --no-llm          # force no-LLM mode
+npm run test:agent-e2e                            # real MCP + browser + demo site, scripted fake model
+```
+
+**LM Studio setup:** install LM Studio, download an instruct model with tool support (for example
+*Qwen2.5-7B-Instruct*, Q4_K_M), load it, and start the local server (Developer tab, port 1234). Settings come
+from `.env` (see `.env.example`): `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_TEMPERATURE` (default 0),
+`LLM_TIMEOUT_MS`, `LLM_CACHE`. If the configured model is not loaded, `llm:health` names the stand-in it will use.
+
+Each test case is routed first, without the model:
+
+- **Manual**: needs something the browser can't reach (a design file, the CMS, a mailbox, a CRM, a real device or
+  screen reader). Status `manual` with the reason.
+- **Audit**: covered by the generic audits of M6 (accessibility scan, SEO/meta, performance, broken links,
+  analytics). Status `unverified` with the reason, until then.
+- **Agent**: everything else. With `--tc`, the named test cases always go to the agent.
+
+For each agent test case the engine opens the page in a Playwright MCP session, takes a snapshot and gives the
+model the test case, the discovery evidence for the item (fields, steps, useful values such as the OTP) and the
+trimmed snapshot. The model then works through MCP tool calls and ends with a structured answer
+`{tcId, status, observed, selectorsUsed, screenshot, reason}`.
+
+Guardrails (all required, none optional):
+
+- **Tool allowlist**: `browser_navigate`, `browser_snapshot`, `browser_click`, `browser_type`, `browser_fill_form`,
+  `browser_select_option`, `browser_press_key`, `browser_wait_for`, `browser_console_messages`,
+  `browser_take_screenshot`. Arguments are checked with ajv against pruned schemas. Navigation must stay on the site's
+  origin, which the browser also enforces. Waits are capped at 5 s. A blocked call is fed back to the model as an error.
+  `browser_navigate_back` is added only for a test case whose steps press the browser Back button.
+- **Step guard**: a step such as *"Leave the consent checkbox unticked"* or *"Leave Full name empty"* protects that
+  field. The prompt states it, and any call that would change the field (or click its label) is blocked before it
+  reaches the browser. A small model otherwise tends to fill in everything and report a false fail.
+- **Snapshot trimming**: only the form (or the `main` landmark) subtree, with a length cap. Action results are shown
+  as the page diff, not the full page, and older tool results in the history are shortened.
+- **Step limit and timeout**: 15 tool calls and 180 s per test case by default (`--max-steps`, `--timeout`).
+  Either one ends as `unverified`, never `pass`.
+- **Structured answer**: requested with `response_format: json_schema` and validated with ajv, with one retry on
+  invalid JSON. If it is still invalid, the result is `unverified`.
+- **No invented facts**: every observed message and selector must appear in this session's MCP results (what the
+  model was actually shown). If any does not, the answer is rejected and the test case becomes `unverified`, with the
+  quoted text in the reason. A `pass` with nothing observed is rejected too. Matching ignores only snapshot syntax
+  (quotes, `[ref=…]`, the `:` before an element's text); every word and state marker must be there.
+- **Verdict held against the test case** (deterministic, only ever lowers trust): if the agent made fewer page actions
+  than the steps ask for (click, enter, submit, Back, refresh, ...), or said `pass` while a message the expected
+  result quotes never appeared, or said `fail` although that message did appear, the result is `unverified` with the
+  reason. After typing, the model is shown the field as the page holds it (value, selected option), so it can quote it.
+- **Cache**: model answers are cached in `workspace/llm-cache`, keyed by a hash of the model, prompt and inputs.
+  Temperature is 0.
+- **No-LLM mode**: if LM Studio is off (or `--no-llm`), no browser is opened and the run still finishes. Agent test
+  cases become `unverified` with source `no-llm` and the reason; routed ones keep their `manual`/`unverified`
+  result. The run exits 0.
+
+Output, per item:
+
+```
+workspace/items/<id>/
+  agent.<theme>.json            (ajv-validated against agent.schema.json; checked by evidence:check)
+  agent/<theme>/
+    screenshots/<tc>-step-N.png  after each browser action, and <tc>-final.png
+    transcripts/<tc>.json        the full conversation with the model, tool calls and results
+    calls.json                   every MCP call
+    page-*.yml                   snapshots written by the MCP server after actions
+    session-*/session.md         the MCP server's own session log
+    traces/*.trace               Playwright trace of the session
+```
+
+Each result has the status, reason, source (`agent`, `rule` or `no-llm`), what was observed, the selectors used,
+the steps with timings and token counts. A `pass` is only allowed from the agent, with observed text and passed checks;
+the schema rejects anything else. Options: `--theme classic|modern|both`, `--base-url`, `--headed`,
+`--max-steps`, `--timeout <seconds>`, `--verbose`. If the site is not answering and the model is up, the demo site is
+started for the run.
+
+Tried with Qwen2.5-7B-Instruct (Q4_K_M, context 16384) on NHS-001. `npm run test:agent-e2e` checks the same
+loop without LM Studio: a scripted OpenAI-compatible fake model drives the real MCP server, browser and demo site,
+including a rejected invented answer and a blocked step-guard call.
 
 ## Scripts
 
@@ -238,8 +320,11 @@ All scripts run from the repo root and work in PowerShell.
 | `npm run mcp:browser` | Install Chromium for the Playwright build bundled with `@playwright/mcp` (once) |
 | `npm run discover:samples` | Discover every ingested item in both themes → `evidence.<theme>.json` + screenshots |
 | `npm run discover -- <id> [--theme X] [--headed]` | Discover one item (`NHS-002` or the full folder name) |
-| `npm run evidence:check` | Validate all evidence files and list what each one found |
-| `npm test` | Unit tests (parsers, messy-input cases, golden `ingest.json` files, sample reproducibility, discovery helpers) |
+| `npm run evidence:check` | Validate all evidence and agent files and list what each one found |
+| `npm run llm:health` | Check LM Studio: reachable, models, the model that will be used (`--strict` exits 1 when off) |
+| `npm run agent -- <id> (--tc TC_001[,TC_002] \| --auto) [--theme X] [--headed] [--no-llm]` | Run test cases with the LLM agent → `agent.<theme>.json` |
+| `npm run test:agent-e2e` | Agent end to end: real MCP, browser and demo site with a scripted fake model |
+| `npm test` | Unit tests (parsers, messy-input cases, golden `ingest.json` files, sample reproducibility, discovery helpers, LLM client, agent loop and guardrails) |
 | `npm run typecheck` | TypeScript check of every workspace |
 | `npm run media` | Re-generate the banner video and poster with ffmpeg (already committed) |
 
@@ -267,9 +352,11 @@ packages/
     src/ingest/     BRD (.docx) and test-case (.xlsx) parsers, ingest.json schema
     src/mcp/        Playwright MCP client (stdio session, call log, tracing) and result parsing
     src/discovery/  deterministic discovery: in-page helper, form and page flows, values, locators, evidence schema
+    src/llm/        LM Studio client (OpenAI-compatible): config from .env, health check, tool calls, cache
+    src/agent/      per-test-case agent: routing, prompts, tool allowlist, snapshot trimming, loop, answer check, schema
     src/cli/        command-line entry points
     samples/        sample generator: data/ (one file per item), docx and xlsx writers
-    test/           unit tests and golden/ ingest.json files
+    test/           unit tests, golden/ ingest.json files, helpers/ (fake OpenAI server), e2e/ (agent end to end)
 samples/          generated BRDs + test-case sheets (committed)
 workspace/        generated artifacts, git-ignored
 ```
