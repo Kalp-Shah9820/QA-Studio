@@ -7,7 +7,8 @@
  */
 import type { Locator } from '../discovery/locators.js';
 import type { Evidence, FieldEvidence } from '../discovery/types.js';
-import type { Check, CheckKind, ContractComponent, ContractField, ContractForm, Expectation, ExpectSource } from './types.js';
+import { discoveryDay } from '../discovery/values.js';
+import type { Check, CheckAction, CheckKind, ContractComponent, ContractField, ContractForm, Expectation, ExpectSource } from './types.js';
 
 /** An expectation seen during discovery. */
 export const seen = (kind: Expectation['kind'], target: string | null, value: Expectation['value'], seenAt: string | null): Expectation => ({
@@ -84,7 +85,7 @@ const pathOf = (url: string) => {
 };
 
 /** A date the discovery run used, as a date relative to the day it ran ("today+61d"). */
-function relativeTo(day: string, value: string): string | null {
+export function relativeTo(day: string, value: string): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const d0 = Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10));
   const d1 = Date.UTC(+value.slice(0, 4), +value.slice(5, 7) - 1, +value.slice(8, 10));
@@ -110,6 +111,17 @@ export function contractField(f: FieldEvidence, brdName: string | null): Contrac
   };
 }
 
+/** A step's Next / Back button: unique on the page, else unique within its step (steps[].locator). */
+export const stepButton = (b: { best: Locator | null; withinStep?: { best: Locator | null } | null } | null): Locator | null => b?.best ?? b?.withinStep?.best ?? null;
+
+/** A button whose name counts down ("Resend code in 27s"): match its stable start, not the live number. */
+function stableName(l: Locator | null): Locator | null {
+  if (!l?.name || l.strategy !== 'role') return l;
+  const name = l.name.replace(/\s+in\s+\d+\s*s(?:econds?)?$/i, '');
+  if (name === l.name) return l;
+  return { ...l, name, playwright: `getByRole('${l.role}', { name: '${name.replace(/'/g, "\\'")}' })` };
+}
+
 export function contractForm(e: Evidence, brdNames: Map<string, string>): ContractForm | null {
   const f = e.form;
   if (!f) return null;
@@ -118,7 +130,7 @@ export function contractForm(e: Evidence, brdNames: Map<string, string>): Contra
     name: f.name,
     locator: f.best,
     multiStep: f.multiStep,
-    steps: f.steps.map((s) => ({ index: s.index, title: s.title, locator: s.best, next: s.next?.best ?? null, back: s.back?.best ?? null })),
+    steps: f.steps.map((s) => ({ index: s.index, title: s.title, locator: s.best, next: stepButton(s.next), back: stepButton(s.back) })),
     submit: f.submit ? { name: f.submit.name, locator: f.submit.best } : null,
     errorDisplay: {
       ariaInvalid: f.errorDisplay.ariaInvalid,
@@ -141,7 +153,7 @@ export function contractForm(e: Evidence, brdNames: Map<string, string>): Contra
       ? {
           field: { key: otp.field.key, locator: otp.field.best },
           verify: otp.verify?.best ?? null,
-          resend: otp.resend.button?.best ?? null,
+          resend: stableName(otp.resend.button?.best ?? null),
           cooldownSeconds: otp.resend.cooldownSeconds,
           successKind: otp.success?.kind ?? null,
         }
@@ -156,6 +168,14 @@ export function contractComponents(e: Evidence): ContractComponent[] {
     locator: c.best,
     controls: c.controls.map((x) => ({ name: x.name, role: x.role, locator: x.best, disabled: x.disabled, pressed: x.aria.pressed ?? null, href: x.href })),
   }));
+}
+
+/** The action that shows / enables a conditional field: tick its checkbox, or choose the controlling value. */
+export function revealActions(f: NonNullable<Evidence['form']>, x: FieldEvidence): CheckAction[] {
+  if (!x.conditional) return [];
+  const controller = f.fields.find((y) => y.key === x.conditional!.controller);
+  if (!controller) return [];
+  return [{ action: controller.kind === 'select' ? 'select' : 'check', target: controller.key, locator: controller.best, value: x.conditional.when.replace(/^\w+\s+/, '') }];
 }
 
 /** Expectations for a success that was seen: redirect path + heading, or the inline region's heading/text. */
@@ -173,7 +193,7 @@ function successExpect(s: NonNullable<Evidence['form']>['success'], label: strin
 export function buildCatalogue(e: Evidence, ingestPath: string, book: CheckBook): void {
   const page = e.page;
   const h1 = page.headings.find((h) => h.level === 1)?.text ?? null;
-  const day = e.generatedAt.slice(0, 10);
+  const day = discoveryDay(e.generatedAt);
 
   // Page load: the page answers at its path with its title and heading.
   book.add(
@@ -223,7 +243,8 @@ export function buildCatalogue(e: Evidence, ingestPath: string, book: CheckBook)
       const inStep = f.fields.filter((x) => (s === null ? true : x.step === s || (x.step === null && s === steps.length - 1)));
       // Later steps are hidden on load because their step is not shown yet; only conditional fields stay out.
       const shownWithStep = (x: (typeof inStep)[number]) => x.initial.visible || (s !== null && !x.conditional);
-      const msgs = inStep.filter((x) => x.required && shownWithStep(x) && x.messages.required && x.special !== 'otp');
+      // Conditional fields are validated only once shown / enabled: they get their own check below.
+      const msgs = inStep.filter((x) => x.required && !x.conditional && shownWithStep(x) && x.messages.required && x.special !== 'otp');
       if (!msgs.length) continue;
       const alert = f.errorDisplay.alert?.messages.find((m) => s === null || m.phase.includes(`step-${s}`) || m.phase === 'required');
       const button = s !== null && s === steps.length - 1 ? (f.submit?.name ?? 'Submit') : 'Next';
@@ -238,12 +259,26 @@ export function buildCatalogue(e: Evidence, ingestPath: string, book: CheckBook)
       );
     }
 
-    // Invalid values, max length, server-side errors: as discovery probed them.
+    // Conditional required fields: required once shown / enabled.
+    for (const x of f.fields.filter((y) => y.required && y.conditional && y.messages.required && y.special !== 'otp')) {
+      book.add(
+        base('required-field', `${x.label} is required once it is ${x.conditional!.effect === 'shown' ? 'shown' : 'enabled'}`, {
+          field: x.key,
+          step: x.step,
+          actions: revealActions(f, x),
+          expected: [seen('message', x.key, x.messages.required!.text, x.messages.required!.screenshot ?? x.messages.required!.phase)],
+        }),
+      );
+    }
+
+    // Invalid values, max length, server-side errors: as discovery probed them (conditional fields shown first).
     for (const x of f.fields) {
+      const actions = revealActions(f, x);
       for (const p of x.messages.invalid) {
         if (p.outcome === 'error' && p.message) {
           book.add(
             base('invalid-value', `${x.label} rejects "${p.value}" (${p.rule})`, {
+              actions,
               field: x.key,
               step: x.step,
               input: { value: p.value, source: 'evidence', relative: x.kind === 'date' ? relativeTo(day, p.value) : null },
@@ -254,6 +289,7 @@ export function buildCatalogue(e: Evidence, ingestPath: string, book: CheckBook)
         if (p.outcome === 'truncated' && typeof p.acceptedLength === 'number') {
           book.add(
             base('max-length', `${x.label} keeps at most ${p.acceptedLength} characters`, {
+              actions,
               field: x.key,
               step: x.step,
               input: { value: p.value, source: 'evidence', relative: null },
@@ -265,6 +301,7 @@ export function buildCatalogue(e: Evidence, ingestPath: string, book: CheckBook)
       for (const m of x.messages.server) {
         book.add(
           base('server-error', `${x.label}: a wrong value is refused by the server`, {
+              actions,
             field: x.key,
             step: x.step,
             input: { value: m.value, source: 'evidence', relative: null },

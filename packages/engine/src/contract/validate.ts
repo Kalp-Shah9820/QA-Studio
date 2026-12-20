@@ -59,7 +59,7 @@ function locators(v: unknown, where: string, out: { where: string; playwright: s
   }
 }
 
-const BAD_LOCATOR = /nth-child|nth-of-type|:nth\(|\.nth\(|\.first\(\)|\.last\(\)|#\d|\bxpath=|\/\/[a-z]/i;
+export const BAD_LOCATOR = /nth-child|nth-of-type|:nth\(|\.nth\(|\.first\(\)|\.last\(\)|#\d|\bxpath=|\/\/[a-z]/i;
 
 export interface ContractSources {
   ingest: Pick<IngestResult, 'testCases' | 'brd'>;

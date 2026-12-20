@@ -229,6 +229,14 @@ export function localIsoDate(d: Date): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+/**
+ * The day discovery ran, as the page saw it: the local calendar day of the evidence timestamp (which is UTC).
+ * Discovery fills dates with the local day, so relative dates must be counted from it, not from the UTC day.
+ */
+export function discoveryDay(generatedAt: string): string {
+  return localIsoDate(new Date(generatedAt));
+}
+
 export function addDays(iso: string, days: number): string {
   const [y, m, d] = iso.split('-').map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1));

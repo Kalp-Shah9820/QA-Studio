@@ -13,3 +13,8 @@ export const ITEMS_DIR = path.join(WORKSPACE_DIR, 'items');
 export function fromUserCwd(p: string): string {
   return path.resolve(process.env.INIT_CWD ?? process.cwd(), p);
 }
+
+/** Generated suite (M6): data/<id>.<theme>.data.json and tests/<id>.<theme>.spec.ts. */
+export const GENERATED_DIR = path.join(WORKSPACE_DIR, 'generated');
+/** One folder per run: events, results, CSV, Playwright HTML report, traces. */
+export const RUNS_DIR = path.join(WORKSPACE_DIR, 'runs');

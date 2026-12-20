@@ -11,7 +11,7 @@ import { handsOffSteps } from '../agent/guard.js';
 import type { TcAgentResult } from '../agent/types.js';
 import type { Evidence, FieldEvidence } from '../discovery/types.js';
 import type { TestCase } from '../ingest/types.js';
-import { CheckBook, findControl, seen, unseen } from './catalogue.js';
+import { CheckBook, findControl, revealActions, seen, stepButton, unseen } from './catalogue.js';
 import type { NewCheck } from './catalogue.js';
 import { fieldsMentioned, findField, parseTestData, quotedTexts, relativeDate, sameMessage } from './match.js';
 import type { NamedField } from './match.js';
@@ -68,14 +68,6 @@ function listIn(text: string): string[] {
 }
 
 const isPlaceholder = (label: string) => /^(select|choose|pick)\b/i.test(label) || label === '';
-
-/** The action that shows a conditional field (tick its checkbox / choose the controlling value). */
-function revealActions(ctx: MapContext, x: FieldEvidence): Check['actions'] {
-  if (!x.conditional) return [];
-  const controller = ctx.fields.find((y) => y.key === x.conditional!.controller)?.ev;
-  if (!controller) return [];
-  return [{ action: controller.kind === 'select' ? 'select' : 'check', target: controller.key, locator: controller.best, value: x.conditional.when.replace(/^\w+\s+/, '') }];
-}
 
 /** Pick the evidence message a value should produce, by what kind of value it is. */
 function messageFor(f: FieldEvidence, value: string, rel: string | null): { text: string; seenAt: string } | null {
@@ -229,7 +221,7 @@ export function mapByRules(tc: TestCase, ctx: MapContext): RuleMapping {
         const id = tcCheck(ctx, 'required-field', `${x.label} is required${x.conditional ? ' when shown' : ''}`, {
           field: x.key,
           step: x.step,
-          actions: revealActions(ctx, x),
+          actions: revealActions(ctx.e.form!, x),
           expected: [seen('message', x.key, x.messages.required.text, x.messages.required.screenshot ?? x.messages.required.phase)],
         });
         return settle(ctx, tc.id, [id], 'high', compareText(ctx, tc.id, quotes[0], x.messages.required.text));
@@ -313,7 +305,7 @@ export function mapByRules(tc: TestCase, ctx: MapContext): RuleMapping {
       const expected: Expectation[] = msg ? [seen('message', field.key, msg.text, msg.seenAt)] : [unseen('message', field.key, quotes[0] ?? tc.expected ?? '', 'sheet')];
       const id = known
         ? (ofKind(ctx, 'invalid-value', (c) => c.field === field.key && c.input?.value === value)[0]?.id ?? '')
-        : tcCheck(ctx, 'invalid-value', `${field.label} rejects "${value}"`, { field: field.key, step: field.ev.step, input: { value, source: 'test-data', relative: rel }, actions: revealActions(ctx, field.ev), expected });
+        : tcCheck(ctx, 'invalid-value', `${field.label} rejects "${value}"`, { field: field.key, step: field.ev.step, input: { value, source: 'test-data', relative: rel }, actions: revealActions(ctx.e.form!, field.ev), expected });
       return settle(ctx, tc.id, [id].filter(Boolean), 'high', compareText(ctx, tc.id, quotes[0], msg?.text ?? null), msg ? null : `Discovery saw no message for a value like "${raw}" in ${field.label}; the sheet's text is not verified.`);
     }
   }
@@ -350,7 +342,7 @@ export function mapByRules(tc: TestCase, ctx: MapContext): RuleMapping {
       const rest = (tc.expected ?? '').replace(shown[0], '').replace(/^[\s,;.]*(?:and\s+)?/i, '').replace(/[.\s]+$/, '').trim();
       if (rest) expected.push(unseen('state', 'step', rest, 'sheet'));
       const id = back
-        ? tcCheck(ctx, 'step-back', `Back on step ${n + 2} shows step ${n + 1}`, { step: n + 1, actions: [{ action: 'click', target: back.name, locator: back.best, value: null }], expected })
+        ? tcCheck(ctx, 'step-back', `Back on step ${n + 2} shows step ${n + 1}`, { step: n + 1, actions: [{ action: 'click', target: back.name, locator: stepButton(back), value: null }], expected })
         : tcCheck(ctx, 'step-shown', `The page opens on step ${n + 1}`, { step: n, expected });
       return settle(ctx, tc.id, [id], rest ? 'medium' : 'high', null, rest ? `Step ${n + 1} ("${st.title}") was observed, but discovery did not record "${rest}". Run the agent for ${tc.id} (npm run agent -- <item> --tc ${tc.id}) or check it by hand.` : null);
     }

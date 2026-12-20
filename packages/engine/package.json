@@ -5,7 +5,8 @@
   "type": "module",
   "description": "QA Studio engine: parsers, MCP discovery, contract builder, codegen, suites, reporter.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./suites": "./src/suites/index.ts"
   },
   "scripts": {
     "samples": "tsx samples/generate.ts",
@@ -21,13 +22,19 @@
     "contract:samples": "tsx src/cli/contract.ts build --samples",
     "contract:check": "tsx src/cli/contract.ts check --samples",
     "fixtures:evidence": "node scripts/copy-evidence-fixtures.mjs",
+    "codegen": "tsx src/cli/codegen.ts",
+    "codegen:samples": "tsx src/cli/codegen.ts --samples",
+    "suite": "tsx src/cli/suite.ts",
+    "suite:samples": "tsx src/cli/suite.ts --samples",
     "test": "tsx --test \"test/**/*.test.ts\"",
     "test:agent-e2e": "tsx test/e2e/agent-e2e.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@playwright/mcp": "0.0.87",
+    "@playwright/test": "1.65.2",
     "ajv": "^8.20.0",
     "mammoth": "^1.13.1",
     "node-html-parser": "^9.0.17",

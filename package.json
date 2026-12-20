@@ -25,6 +25,10 @@
     "contract": "npm run contract -w @qa-studio/engine --",
     "contract:samples": "npm run contract:samples -w @qa-studio/engine --",
     "contract:check": "npm run contract:check -w @qa-studio/engine",
+    "codegen": "npm run codegen -w @qa-studio/engine --",
+    "codegen:samples": "npm run codegen:samples -w @qa-studio/engine --",
+    "suite": "npm run suite -w @qa-studio/engine --",
+    "suite:samples": "npm run suite:samples -w @qa-studio/engine --",
     "test:agent-e2e": "npm run test:agent-e2e -w @qa-studio/engine",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"

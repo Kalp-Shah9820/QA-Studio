@@ -166,14 +166,14 @@ function carousel(events: SiteEvent[]): string {
   const total = events.length;
   const slides = events
     .map(
-      (e, i) => `<li${cls(`carousel-slide${i === 0 ? ' active' : ''}`, 'slide')} role="group" aria-roledescription="slide" aria-label="${esc(e.title)} (${i + 1} of ${total})"${i === 0 ? '' : ' hidden'}>
+      (e, i) => `<div${cls(`carousel-slide${i === 0 ? ' active' : ''}`, 'slide')} role="group" aria-roledescription="slide" aria-label="${esc(e.title)} (${i + 1} of ${total})"${i === 0 ? '' : ' hidden'}>
       <div class="carousel-slide-image"><picture><img src="${e.image.src}" alt="${esc(e.image.alt)}" width="480" height="270"></picture></div>
       <div class="carousel-slide-content">
         <h3>${esc(e.title)}</h3>
         <p><time datetime="${e.date}">${esc(formatDate(e.date))}</time> · ${esc(e.location)}</p>
         <p class="button-container"><a href="#event-${e.id}" class="button secondary">View ${esc(e.title)}</a></p>
       </div>
-    </li>`,
+    </div>`,
     )
     .join('\n');
   const dots = events
@@ -184,9 +184,9 @@ function carousel(events: SiteEvent[]): string {
     .join('');
   return `<div${cls('carousel block', 'carousel')} role="region" aria-roledescription="carousel" aria-label="Featured events">
   <div class="carousel-slides-container">
-    <ul${cls('carousel-slides', 'carousel-track')} aria-live="off">
+    <div${cls('carousel-slides', 'carousel-track')} aria-live="off">
 ${slides}
-    </ul>
+    </div>
     <div class="carousel-navigation-buttons">
       <button type="button"${cls('slide-prev', 'carousel-prev')} aria-label="Previous slide"></button>
       <button type="button"${cls('slide-next', 'carousel-next')} aria-label="Next slide"></button>

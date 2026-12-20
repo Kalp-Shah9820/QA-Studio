@@ -3,7 +3,7 @@
  *   npm run contract -- build <itemId|--samples> [--theme classic|modern|both] [--no-llm] [--force] [--verbose]
  *   npm run contract -- show <itemId> [--theme classic]
  *   npm run contract -- check <itemId|--samples> [--theme both]
- *   npm run contract -- approve <itemId> [--theme classic] [--by "name"]
+ *   npm run contract -- approve <itemId|--samples> [--theme classic] [--by "name"]
  * Build needs ingest.json and evidence.<theme>.json (run `discover` first); agent.<theme>.json is used
  * when present. With LM Studio off (or --no-llm) the mapping is done by rules only; nothing blocks.
  */
@@ -27,7 +27,7 @@ function usage(): never {
     'Usage: npm run contract -- build <itemId|--samples> [--theme classic|modern|both] [--no-llm] [--force] [--verbose]\n' +
       '       npm run contract -- show <itemId> [--theme classic|modern]\n' +
       '       npm run contract -- check <itemId|--samples> [--theme classic|modern|both]\n' +
-      '       npm run contract -- approve <itemId> [--theme classic|modern|both] [--by "name"]',
+      '       npm run contract -- approve <itemId|--samples> [--theme classic|modern|both] [--by "name"]',
   );
   process.exit(2);
 }
@@ -137,7 +137,7 @@ async function main() {
   const themeArg = opt('--theme') ?? (cmd === 'show' ? 'classic' : 'both');
   if (!cmd || !['build', 'show', 'check', 'approve'].includes(cmd)) usage();
   if (args.some((a) => a.startsWith('--'))) usage();
-  if (samples ? args.length !== 0 || cmd === 'show' || cmd === 'approve' : args.length !== 1) usage();
+  if (samples ? args.length !== 0 || cmd === 'show' : args.length !== 1) usage();
   const themes: Theme[] = themeArg === 'both' ? [...THEMES] : THEMES.includes(themeArg as Theme) ? [themeArg as Theme] : usage();
   if (cmd === 'show' && themes.length > 1) usage();
   const ids = samples ? await itemDirs() : [await resolveItem(args[0] ?? '')];
@@ -156,14 +156,20 @@ async function main() {
     return;
   }
   if (cmd === 'approve') {
-    for (const theme of themes) {
-      try {
-        const { contract, file, warnings } = await approveContract(path.join(ITEMS_DIR, ids[0]!), theme, by);
-        console.log(`✔ ${ids[0]} [${theme}] approved by ${contract.approval?.by}  → ${path.relative(REPO_ROOT, file)}`);
-        for (const w of warnings) console.log(`    ⚠ ${w}`);
-      } catch (err) {
-        failed += 1;
-        console.error(`✘ ${ids[0]} [${theme}]: ${(err as Error).message}`);
+    for (const id of ids) {
+      for (const theme of themes) {
+        if (samples && !existsSync(path.join(ITEMS_DIR, id, `contract.${theme}.json`))) {
+          console.log(`  · ${id} [${theme}] skipped: no contract.${theme}.json`);
+          continue;
+        }
+        try {
+          const { contract, file, warnings } = await approveContract(path.join(ITEMS_DIR, id), theme, by);
+          console.log(`✔ ${id} [${theme}] approved by ${contract.approval?.by}  → ${path.relative(REPO_ROOT, file)}`);
+          for (const w of warnings) console.log(`    ⚠ ${w}`);
+        } catch (err) {
+          failed += 1;
+          console.error(`✘ ${id} [${theme}]: ${(err as Error).message}`);
+        }
       }
     }
     if (failed) process.exit(1);

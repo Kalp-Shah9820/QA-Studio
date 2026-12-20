@@ -30,8 +30,8 @@ Everything targets a **fictional demo website** that ships in this repo. There i
 | M3 | MCP client + deterministic discovery | ✅ Done |
 | M4 | LM Studio client + agent loop with guardrails | ✅ Done |
 | M5 | Contract builder + schema + LLM/rule mapping | ✅ Done |
-| M6 | Codegen, generic suites, audits, reporter, coverage gate | ⏳ Next |
-| M7 | API server + SQLite + job queue + live streams | |
+| M6 | Codegen, generic suites, audits, reporter, coverage gate | ✅ Done |
+| M7 | API server + SQLite + job queue + live streams | ⏳ Next |
 | M8 | React UI (live agent view, contract review, run console, reports) | |
 | M9 | Polish, seed data, CI | |
 
@@ -315,7 +315,7 @@ npm run contract -- approve NHS-001 --by "QA lead"   # approve both themes
 npm run contract:check                            # validate every contract against today's evidence
 ```
 
-The contract is the reviewed plan the generated suite (M6) will follow. It is built from `ingest.json`,
+The contract is the reviewed plan the generated suite follows. It is built from `ingest.json`,
 `evidence.<theme>.json` and, when present, `agent.<theme>.json`, and validated with ajv against
 `contract.schema.json` plus the rules a schema cannot express.
 
@@ -342,11 +342,126 @@ The contract is the reviewed plan the generated suite (M6) will follow. It is bu
 
 **Approval**: `approve` validates the contract again and records who, when, and a sha256 hash of the content.
 Any later change voids it (`contract:check` reports it), and `build` refuses to overwrite an approved contract
-without `--force`: it says "kept: it is approved" and exits 0 (keeping it is not a failure). Codegen (M6) will read approved contracts only.
+without `--force`: it says "kept: it is approved" and exits 0 (keeping it is not a failure). Codegen reads approved contracts only.
+`approve --samples` approves every item that has a contract.
 
 Rules-only result on the samples (classic): NHS-001 16 automated / 1 unverified / 3 manual; NHS-002 23 / 1 / 4;
 NHS-003 13 / 5 / 2; NHS-004 6 / 10 / 2; NHS-005 4 / 9 / 3. Most of the unverified ones are component actions
 (carousel, filter, video controls) waiting for an agent run.
+
+## Codegen: approved contract → data file + thin spec
+
+```powershell
+npm run codegen:samples                           # every item, both themes (items not built or approved yet are skipped)
+npm run codegen -- NHS-001 --theme classic        # one item (or NHS-001,NHS-002)
+```
+
+Templates only, no LLM. For each approved contract it writes into `workspace/generated/`:
+
+- `data/<id>.<theme>.data.json`: every locator, value, option list and expected message of the suite, the
+  traceability (each test case: automated / manual / unverified, its checks, its reason) and the checks that will
+  not run with their reason. The OTP is `{ "env": "OTP", "fallback": "000000" }`, dates are relative to the run day.
+- `tests/<id>.<theme>.spec.ts`: three lines that call `formSuite(dataFile)` or `pageSuite(dataFile)`. The spec has
+  no selector, value or message in it.
+
+Codegen refuses (exit 1) a contract that is not approved, that changed after approval, or that no longer validates.
+With `--samples` it skips items with no contract or an unapproved one, but still fails on the other two:
+their old generated suite would be stale.
+
+### Coverage gate
+
+Codegen writes `workspace/items/<id>/coverage.<theme>.json`, and `npm run suite` recomputes it before every run.
+A failing gate blocks the run. It checks:
+
+1. the data was generated from the approved contract (same hash), and the contract still validates against
+   today's ingest and evidence (rediscovery can change them);
+2. every test case of the sheet appears exactly once in the traceability;
+3. every manual or unverified test case has a reason;
+4. every automated test case is verified by at least one generated test;
+5. lint: no `waitForTimeout` or `setTimeout`, no `nth-child` / `.nth()`, no colour assertion in the spec or the
+   generic suites, and no positional or hashed locator in the data.
+
+### Generic suites (`packages/engine/src/suites`)
+
+`formSuite` runs one Playwright test per contract check: page load, field presence (label, type, required,
+hidden or disabled at first), dropdown options, the required-error matrix (empty submit per step, and each
+conditional field once it is shown), each invalid value and max length, dependent fields (state → city,
+referral checkbox), step navigation, error accessibility, OTP success, OTP failure, OTP resend with its
+cooldown, one happy-path submit, and the form after browser Back and after a reload. `pageSuite` runs the
+component checks (carousel, filters, calendar, video). Both run the audits:
+
+| Audit | Passes when |
+| --- | --- |
+| Accessibility | axe finds no serious or critical violation |
+| SEO | the title matches discovery and the page has a non-empty meta description (the discovered one when known) |
+| Links | every same-origin link answers < 400, every `#hash` target exists |
+| Images | every image has alt text (or is decorative) and loads |
+| Console | no console error, page error or failed response while the page loads |
+| Performance | the page loads within 3000 ms |
+| Responsive | no horizontal scroll at the widths of the BRD (375, 390, 768 and 1440 px on the samples) |
+
+How the suites behave:
+
+- An error is found through `aria-invalid` and the control's accessible description (`aria-describedby`), never colour.
+- A conditional field is checked visible and enabled before it is filled. The action that reveals it (tick a
+  checkbox, choose a state) is done on its step; a field outside every step container belongs to the last step.
+- A submit is resolved by one race: redirect, inline success or OTP panel, or a field marked invalid.
+- No hard waits: only web-first assertions and `expect.poll`.
+- Each test is titled `CHK-xxx <title>` and tagged `@CHK-xxx @TC_xxx @NHS-xxx @classic`. Use `--grep @TC_004` to run one test case.
+
+## Run: the suites → per-test-case results
+
+```powershell
+npm run suite:samples                             # every item, classic theme, Chromium
+npm run suite:samples -- --theme both             # both themes
+npm run suite -- NHS-002 --theme modern --headed  # one item, with a visible browser
+npm run suite -- NHS-001 --grep "@TC_004"         # one test case
+$env:OTP='123456'; npm run suite -- NHS-002       # another OTP (the demo site accepts only 000000)
+```
+
+The run starts the demo site if it is not running and runs the coverage gate. It then runs
+`npx playwright test` with `packages/engine/playwright.config.ts` and a streaming reporter, which prints each
+test as it ends. Options: `--browsers chromium,firefox,webkit` (`npx playwright install firefox` first),
+`--workers 2`, `--headed`, `--grep`, `--base-url`.
+
+Each run writes `workspace/runs/<runId>/`:
+
+- `run.json`: what ran, and which bug switches were on;
+- `events.jsonl`: a JSON line per test start / end;
+- `results.json`;
+- `results.csv` (a cell that starts with `=`, `+`, `-` or `@` is prefixed with `'`, so Excel shows it as text);
+- `playwright-report/` (open it with `npx playwright show-report workspace/runs/<runId>/playwright-report`);
+- `test-results/`: a trace and a screenshot for each failure.
+
+The terminal and the CSV show one row per test case and browser:
+
+| Status | Meaning |
+| --- | --- |
+| Pass | every check of the test case passed |
+| Fail | a check failed; the reason is the first line of its error |
+| Not run | a check did not run (interrupted, filtered out) |
+| Manual | needs a person; the reason comes from the contract |
+| Unverified | discovery did not observe what it needs; the reason says what is missing |
+
+The run exits 1 when a test fails.
+
+Results on the samples (Chromium):
+
+- Clean site: 305/305 tests pass on both themes (153 classic, 152 modern). Per theme, that is 62 test cases pass,
+  14 manual and 26 unverified.
+- With each bug switch on (classic), the run fails where it should:
+
+| Bug switch | Failing tests | Failing test cases |
+| --- | --- | --- |
+| `wrong-error-text` | 5: the invalid-email checks (NHS-001, 002, 003) | NHS-001 TC_005, NHS-002 TC_009 |
+| `email-not-required` | 5: empty-submit matrix and error accessibility | NHS-001 TC_003, TC_014; NHS-002 TC_004; NHS-003 TC_013 |
+| `city-never-enables` | 25: every NHS-002 check that needs a city, including OTP and submit | 17 NHS-002 test cases |
+| `otp-accepts-anything` | 1: the wrong code is accepted | NHS-002 TC_019 |
+| `broken-footer-link` | 5: the links audit on every page | NHS-004 TC_015 |
+| `console-error-on-events` | 1: the console audit on the events page | NHS-004 TC_014 |
+| `slow-api` | 5: the performance budget on every page | none (no sheet test case covers performance; the run still fails) |
+| `missing-meta-description` | 5: the SEO audit on every page | NHS-001 TC_020 |
+| `image-without-alt` | none: the broken image is on the home page, which no sample item covers | none |
 
 ## Scripts
 
@@ -371,8 +486,13 @@ All scripts run from the repo root and work in PowerShell.
 | `npm run contract:samples` | Build `contract.<theme>.json` for every item, both themes (`--no-llm` for rules only) |
 | `npm run contract -- build\|show\|check\|approve <id> [--theme X] [--no-llm] [--force] [--by "name"]` | Build, print, validate or approve one item's contract |
 | `npm run contract:check` | Validate every contract against the current ingest and evidence (approval hash included) |
+| `npm run contract -- approve --samples --by "name"` | Approve every item's contract, both themes |
+| `npm run codegen:samples` | Generate data + spec for every approved item, both themes, and run the coverage gate |
+| `npm run codegen -- <id>[,<id>] [--theme X]` | Generate one item |
+| `npm run suite:samples` | Run every generated suite (classic, Chromium) → per-test-case table, `results.json`, `results.csv` |
+| `npm run suite -- <id>[,<id>] [--theme classic\|modern\|both] [--browsers X] [--headed] [--workers N] [--grep X]` | Run one item's suite |
 | `npm run fixtures:evidence -w @qa-studio/engine` | Copy each sample's classic evidence into the contract test fixtures (after discovery changes) |
-| `npm test` | Unit tests (parsers, messy-input cases, golden `ingest.json` files, sample reproducibility, discovery helpers, LLM client, agent loop and guardrails, contract builder on real evidence) |
+| `npm test` | Unit tests (parsers, messy-input cases, golden `ingest.json` files, sample reproducibility, discovery helpers, LLM client, agent loop and guardrails, contract builder on real evidence, codegen, coverage gate, per-test-case results) |
 | `npm run typecheck` | TypeScript check of every workspace |
 | `npm run media` | Re-generate the banner video and poster with ffmpeg (already committed) |
 
@@ -403,12 +523,18 @@ packages/
     src/llm/        LM Studio client (OpenAI-compatible): config from .env, health check, tool calls, cache
     src/agent/      per-test-case agent: routing, prompts, tool allowlist, snapshot trimming, loop, answer check, schema
     src/contract/   contract builder: check catalogue, rule and LLM mapping, validation, approval, schema
+    src/codegen/    contract → data file + thin spec, coverage gate
+    src/suites/     formSuite / pageSuite (generic Playwright suites), form driver, audits
+    src/runner/     coverage gate + `playwright test` run, run manifest
+    src/reporter/   streaming reporter, per-test-case results and CSV
+    playwright.config.ts  config for the generated suites (browsers, workers, traces)
     src/cli/        command-line entry points
     samples/        sample generator: data/ (one file per item), docx and xlsx writers
     test/           unit tests, golden/ ingest.json files, fixtures/evidence/ (discovery output for the contract
                     tests), helpers/ (fake OpenAI server), e2e/ (agent end to end)
 samples/          generated BRDs + test-case sheets (committed)
-workspace/        generated artifacts, git-ignored
+workspace/        generated artifacts, git-ignored: items/<id>/ (ingest, evidence, contract, coverage),
+                  generated/ (data + specs), runs/<runId>/ (results, report, traces)
 ```
 
 ## Principles the generated tests follow
@@ -416,6 +542,8 @@ workspace/        generated artifacts, git-ignored
 - Specs contain logic only. Selectors, values and messages live in data files generated from reviewed contracts.
 - Expected messages are harvested from the live page, never guessed.
 - Locators: `getByRole` > `getByLabel` > `[name]` > stable `data-*` > CSS. No `nth-child`, hashed classes or `waitForTimeout`.
+- Every form suite has OTP success and OTP failure; the OTP comes from env `OTP` (default `000000`).
+- Nothing is skipped: every test case is Pass, Fail, Not run, Manual or Unverified, with a reason.
 - Error state comes from `aria-invalid` and `aria-describedby`, never colour.
 - LLM output is untrusted: it is schema-validated and rejected if it names a selector or message the browser never showed.
 - Everything works with the LLM switched off.

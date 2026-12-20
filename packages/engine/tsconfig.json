@@ -4,5 +4,5 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "samples/**/*.ts", "test/**/*.ts"]
+  "include": ["src/**/*.ts", "samples/**/*.ts", "test/**/*.ts", "playwright.config.ts"]
 }
