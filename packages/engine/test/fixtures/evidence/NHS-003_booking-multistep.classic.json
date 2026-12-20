@@ -1,0 +1,2975 @@
+{
+  "schemaVersion": 1,
+  "itemId": "NHS-003_booking-multistep",
+  "kind": "form",
+  "theme": "classic",
+  "baseUrl": "http://localhost:4000",
+  "path": "/booking",
+  "url": "http://localhost:4000/booking?theme=classic",
+  "generatedAt": "2026-12-12T04:28:04.706Z",
+  "durationMs": 83477,
+  "mode": "deterministic",
+  "tool": {
+    "mcp": {
+      "package": "@playwright/mcp",
+      "version": "0.0.87"
+    },
+    "browser": "chromium",
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    }
+  },
+  "site": {
+    "bugsOn": []
+  },
+  "page": {
+    "url": "http://localhost:4000/booking?theme=classic",
+    "title": "Book a home visit | Nimbus Home Services",
+    "lang": "en-IN",
+    "meta": {
+      "description": "Book a Nimbus technician for solar, battery, roof, electrical or plumbing work in three steps.",
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "charset": "UTF-8",
+      "canonical": null,
+      "favicon": "http://localhost:4000/img/favicon.svg",
+      "social": {
+        "og:title": "Book a home visit | Nimbus Home Services",
+        "og:type": "website"
+      }
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Book a home visit",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Step 1 of 3: Service",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Step 2 of 3: Address",
+        "visible": false,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Step 3 of 3: Contact and review",
+        "visible": false,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Your booking so far",
+        "visible": false,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Your visit is booked",
+        "visible": false,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Company",
+        "visible": true,
+        "landmark": "contentinfo"
+      },
+      {
+        "level": 2,
+        "text": "Legal",
+        "visible": true,
+        "landmark": "contentinfo"
+      },
+      {
+        "level": 2,
+        "text": "Site theme",
+        "visible": true,
+        "landmark": "contentinfo"
+      }
+    ],
+    "landmarks": [
+      {
+        "role": "banner",
+        "name": null
+      },
+      {
+        "role": "navigation",
+        "name": "Main"
+      },
+      {
+        "role": "main",
+        "name": null
+      },
+      {
+        "role": "form",
+        "name": "Book a home visit"
+      },
+      {
+        "role": "contentinfo",
+        "name": null
+      }
+    ],
+    "skipLink": {
+      "text": "Skip to main content",
+      "href": "#main-content",
+      "targetFound": true,
+      "first": true
+    },
+    "links": [
+      {
+        "text": "Skip to main content",
+        "href": "#main-content",
+        "url": "http://localhost:4000/booking?theme=classic#main-content",
+        "internal": true,
+        "landmark": null,
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Nimbus Home Services",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "banner",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Home",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Get a solar quote",
+        "href": "/service-enquiry",
+        "url": "http://localhost:4000/service-enquiry",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Book a visit",
+        "href": "/booking",
+        "url": "http://localhost:4000/booking",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Events",
+        "href": "/events",
+        "url": "http://localhost:4000/events",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 2,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Contact us",
+        "href": "/contact",
+        "url": "http://localhost:4000/contact",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 2,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Back to the home page",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "About us",
+        "href": "/about",
+        "url": "http://localhost:4000/about",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Our story in 12 seconds",
+        "href": "/video-banner",
+        "url": "http://localhost:4000/video-banner",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Privacy policy",
+        "href": "/privacy",
+        "url": "http://localhost:4000/privacy",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Terms of use",
+        "href": "/terms",
+        "url": "http://localhost:4000/terms",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Classic theme",
+        "href": "?theme=classic",
+        "url": "http://localhost:4000/booking?theme=classic",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Modern theme",
+        "href": "?theme=modern",
+        "url": "http://localhost:4000/booking?theme=modern",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      }
+    ],
+    "images": [],
+    "media": [],
+    "console": [],
+    "failedRequests": [],
+    "performance": {
+      "domContentLoadedMs": 24,
+      "loadMs": 58,
+      "transferKb": 14.6,
+      "resources": 3
+    },
+    "responsive": [
+      {
+        "width": 390,
+        "height": 844,
+        "screenshot": "discovery/classic/screenshots/viewport-390x844.png",
+        "horizontalScroll": false
+      }
+    ]
+  },
+  "form": {
+    "name": "Book a home visit",
+    "id": "booking",
+    "multiStep": true,
+    "steps": [
+      {
+        "index": 0,
+        "title": "Step 1 of 3: Service",
+        "fields": [
+          "service",
+          "visitDate",
+          "timeSlot"
+        ],
+        "next": {
+          "name": "Next",
+          "type": "button",
+          "disabled": false,
+          "visible": true,
+          "step": 0,
+          "withinStep": {
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('button', { name: 'Next', exact: true })",
+                "role": "button",
+                "name": "Next",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('[data-cmp-hook=\"step-next\"]')",
+                "selector": "[data-cmp-hook=\"step-next\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('button[data-cmp-hook=\"step-next\"]')",
+                "selector": "button[data-cmp-hook=\"step-next\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('button.cmp-button')",
+                "selector": "button.cmp-button",
+                "count": 1,
+                "unique": true
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Next', exact: true })",
+              "role": "button",
+              "name": "Next",
+              "count": 1,
+              "unique": true
+            }
+          },
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Next', exact: true })",
+              "role": "button",
+              "name": "Next",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"step-next\"]')",
+              "selector": "[data-cmp-hook=\"step-next\"]",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"step-next\"]')",
+              "selector": "button[data-cmp-hook=\"step-next\"]",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 5,
+              "unique": false
+            }
+          ],
+          "best": null
+        },
+        "back": null,
+        "advanced": true,
+        "locators": [
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-step=\"1\"]')",
+            "selector": "div[data-step=\"1\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-step=\"1\"][data-cmp-hook=\"step\"]')",
+            "selector": "[data-step=\"1\"][data-cmp-hook=\"step\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-step=\"1\"]')",
+            "selector": "[data-step=\"1\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"step\"]')",
+            "selector": "[data-cmp-hook=\"step\"]",
+            "count": 3,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-cmp-hook=\"step\"]')",
+            "selector": "div[data-cmp-hook=\"step\"]",
+            "count": 3,
+            "unique": false
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('div.cmp-form-step')",
+            "selector": "div.cmp-form-step",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "data",
+          "playwright": "locator('div[data-step=\"1\"]')",
+          "selector": "div[data-step=\"1\"]",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "index": 1,
+        "title": "Step 2 of 3: Address",
+        "fields": [
+          "addressLine1",
+          "addressLine2",
+          "pinCode",
+          "propertyType"
+        ],
+        "next": {
+          "name": "Next",
+          "type": "button",
+          "disabled": false,
+          "visible": false,
+          "step": 1,
+          "withinStep": {
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('button', { name: 'Next', exact: true })",
+                "role": "button",
+                "name": "Next",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('[data-cmp-hook=\"step-next\"]')",
+                "selector": "[data-cmp-hook=\"step-next\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('button[data-cmp-hook=\"step-next\"]')",
+                "selector": "button[data-cmp-hook=\"step-next\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('button.cmp-button')",
+                "selector": "button.cmp-button",
+                "count": 2,
+                "unique": false
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Next', exact: true })",
+              "role": "button",
+              "name": "Next",
+              "count": 1,
+              "unique": true
+            }
+          },
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Next', exact: true })",
+              "role": "button",
+              "name": "Next",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"step-next\"]')",
+              "selector": "[data-cmp-hook=\"step-next\"]",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"step-next\"]')",
+              "selector": "button[data-cmp-hook=\"step-next\"]",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 5,
+              "unique": false
+            }
+          ],
+          "best": null
+        },
+        "back": {
+          "name": "Back",
+          "type": "button",
+          "disabled": false,
+          "visible": false,
+          "step": 1,
+          "withinStep": {
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('button', { name: 'Back', exact: true })",
+                "role": "button",
+                "name": "Back",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('[data-cmp-hook=\"step-back\"]')",
+                "selector": "[data-cmp-hook=\"step-back\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('button[data-cmp-hook=\"step-back\"]')",
+                "selector": "button[data-cmp-hook=\"step-back\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('button.cmp-button')",
+                "selector": "button.cmp-button",
+                "count": 2,
+                "unique": false
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Back', exact: true })",
+              "role": "button",
+              "name": "Back",
+              "count": 1,
+              "unique": true
+            }
+          },
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Back', exact: true })",
+              "role": "button",
+              "name": "Back",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"step-back\"]')",
+              "selector": "[data-cmp-hook=\"step-back\"]",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"step-back\"]')",
+              "selector": "button[data-cmp-hook=\"step-back\"]",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 5,
+              "unique": false
+            }
+          ],
+          "best": null
+        },
+        "advanced": true,
+        "locators": [
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-step=\"2\"]')",
+            "selector": "div[data-step=\"2\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-step=\"2\"][data-cmp-hook=\"step\"]')",
+            "selector": "[data-step=\"2\"][data-cmp-hook=\"step\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-step=\"2\"]')",
+            "selector": "[data-step=\"2\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"step\"]')",
+            "selector": "[data-cmp-hook=\"step\"]",
+            "count": 3,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-cmp-hook=\"step\"]')",
+            "selector": "div[data-cmp-hook=\"step\"]",
+            "count": 3,
+            "unique": false
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('div.cmp-form-step')",
+            "selector": "div.cmp-form-step",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "data",
+          "playwright": "locator('div[data-step=\"2\"]')",
+          "selector": "div[data-step=\"2\"]",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "index": 2,
+        "title": "Step 3 of 3: Contact and review",
+        "fields": [
+          "fullName",
+          "email",
+          "mobile",
+          "notes",
+          "consent"
+        ],
+        "next": null,
+        "back": {
+          "name": "Back",
+          "type": "button",
+          "disabled": false,
+          "visible": false,
+          "step": 2,
+          "withinStep": {
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('button', { name: 'Back', exact: true })",
+                "role": "button",
+                "name": "Back",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('[data-cmp-hook=\"step-back\"]')",
+                "selector": "[data-cmp-hook=\"step-back\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('button[data-cmp-hook=\"step-back\"]')",
+                "selector": "button[data-cmp-hook=\"step-back\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('button.cmp-button')",
+                "selector": "button.cmp-button",
+                "count": 2,
+                "unique": false
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Back', exact: true })",
+              "role": "button",
+              "name": "Back",
+              "count": 1,
+              "unique": true
+            }
+          },
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Back', exact: true })",
+              "role": "button",
+              "name": "Back",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"step-back\"]')",
+              "selector": "[data-cmp-hook=\"step-back\"]",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"step-back\"]')",
+              "selector": "button[data-cmp-hook=\"step-back\"]",
+              "count": 2,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 5,
+              "unique": false
+            }
+          ],
+          "best": null
+        },
+        "advanced": null,
+        "locators": [
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-step=\"3\"]')",
+            "selector": "div[data-step=\"3\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-step=\"3\"][data-cmp-hook=\"step\"]')",
+            "selector": "[data-step=\"3\"][data-cmp-hook=\"step\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-step=\"3\"]')",
+            "selector": "[data-step=\"3\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"step\"]')",
+            "selector": "[data-cmp-hook=\"step\"]",
+            "count": 3,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-cmp-hook=\"step\"]')",
+            "selector": "div[data-cmp-hook=\"step\"]",
+            "count": 3,
+            "unique": false
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('div.cmp-form-step')",
+            "selector": "div.cmp-form-step",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "data",
+          "playwright": "locator('div[data-step=\"3\"]')",
+          "selector": "div[data-step=\"3\"]",
+          "count": 1,
+          "unique": true
+        }
+      }
+    ],
+    "fields": [
+      {
+        "key": "service",
+        "name": "./service",
+        "label": "Service",
+        "kind": "select",
+        "inputType": "select",
+        "role": "combobox",
+        "step": 0,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": [
+          {
+            "value": "",
+            "label": "Select a service"
+          },
+          {
+            "value": "solar-install",
+            "label": "Rooftop solar installation"
+          },
+          {
+            "value": "battery",
+            "label": "Home battery storage"
+          },
+          {
+            "value": "solar-cleaning",
+            "label": "Solar panel cleaning"
+          },
+          {
+            "value": "roof-repair",
+            "label": "Roof repair and waterproofing"
+          },
+          {
+            "value": "electrical",
+            "label": "Electrical repairs"
+          },
+          {
+            "value": "plumbing",
+            "label": "Plumbing"
+          }
+        ],
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please choose a service."
+        },
+        "messages": {
+          "required": {
+            "text": "Please choose a service.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-1-required.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "solar-install",
+          "source": "options",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('combobox', { name: 'Service', exact: true })",
+            "role": "combobox",
+            "name": "Service",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Service', { exact: true })",
+            "name": "Service",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('select[name=\"./service\"]')",
+            "selector": "select[name=\"./service\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('select.cmp-form-options__field')",
+            "selector": "select.cmp-form-options__field",
+            "count": 2,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('combobox', { name: 'Service', exact: true })",
+          "role": "combobox",
+          "name": "Service",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "visitDate",
+        "name": "./visitDate",
+        "label": "Preferred date",
+        "kind": "date",
+        "inputType": "date",
+        "role": null,
+        "step": 0,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": "2026-12-13",
+          "max": "2027-02-10",
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": null,
+        "hint": "Any day from tomorrow up to 60 days ahead.",
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please choose a date.",
+          "data-cmp-constraint-message": "Please choose a date between tomorrow and 60 days from today."
+        },
+        "messages": {
+          "required": {
+            "text": "Please choose a date.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-1-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "min",
+              "value": "2026-12-12",
+              "message": {
+                "text": "Please choose a date between tomorrow and 60 days from today.",
+                "phase": "invalid:min",
+                "screenshot": "discovery/classic/screenshots/invalid-visitdate-min.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "max",
+              "value": "2027-02-11",
+              "message": {
+                "text": "Please choose a date between tomorrow and 60 days from today.",
+                "phase": "invalid:max",
+                "screenshot": "discovery/classic/screenshots/invalid-visitdate-max.png"
+              },
+              "outcome": "error"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "2026-12-13",
+          "source": "range",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Preferred date', { exact: true })",
+            "name": "Preferred date",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./visitDate\"]')",
+            "selector": "input[name=\"./visitDate\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "label",
+          "playwright": "getByLabel('Preferred date', { exact: true })",
+          "name": "Preferred date",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "timeSlot",
+        "name": "./timeSlot",
+        "label": "Time slot",
+        "kind": "radio",
+        "inputType": "radio",
+        "role": "group",
+        "step": 0,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": [
+          {
+            "value": "morning",
+            "label": "Morning (9 am to 12 pm)",
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('radio', { name: 'Morning (9 am to 12 pm)', exact: true })",
+                "role": "radio",
+                "name": "Morning (9 am to 12 pm)",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "label",
+                "playwright": "getByLabel('Morning (9 am to 12 pm)', { exact: true })",
+                "name": "Morning (9 am to 12 pm)",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "name",
+                "playwright": "locator('input[name=\"./timeSlot\"][value=\"morning\"]')",
+                "selector": "input[name=\"./timeSlot\"][value=\"morning\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('input.cmp-form-options__field')",
+                "selector": "input.cmp-form-options__field",
+                "count": 4,
+                "unique": false
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('radio', { name: 'Morning (9 am to 12 pm)', exact: true })",
+              "role": "radio",
+              "name": "Morning (9 am to 12 pm)",
+              "count": 1,
+              "unique": true
+            }
+          },
+          {
+            "value": "afternoon",
+            "label": "Afternoon (12 pm to 4 pm)",
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('radio', { name: 'Afternoon (12 pm to 4 pm)', exact: true })",
+                "role": "radio",
+                "name": "Afternoon (12 pm to 4 pm)",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "label",
+                "playwright": "getByLabel('Afternoon (12 pm to 4 pm)', { exact: true })",
+                "name": "Afternoon (12 pm to 4 pm)",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "name",
+                "playwright": "locator('input[name=\"./timeSlot\"][value=\"afternoon\"]')",
+                "selector": "input[name=\"./timeSlot\"][value=\"afternoon\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('input.cmp-form-options__field')",
+                "selector": "input.cmp-form-options__field",
+                "count": 4,
+                "unique": false
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('radio', { name: 'Afternoon (12 pm to 4 pm)', exact: true })",
+              "role": "radio",
+              "name": "Afternoon (12 pm to 4 pm)",
+              "count": 1,
+              "unique": true
+            }
+          },
+          {
+            "value": "evening",
+            "label": "Evening (4 pm to 7 pm)",
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('radio', { name: 'Evening (4 pm to 7 pm)', exact: true })",
+                "role": "radio",
+                "name": "Evening (4 pm to 7 pm)",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "label",
+                "playwright": "getByLabel('Evening (4 pm to 7 pm)', { exact: true })",
+                "name": "Evening (4 pm to 7 pm)",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "name",
+                "playwright": "locator('input[name=\"./timeSlot\"][value=\"evening\"]')",
+                "selector": "input[name=\"./timeSlot\"][value=\"evening\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('input.cmp-form-options__field')",
+                "selector": "input.cmp-form-options__field",
+                "count": 4,
+                "unique": false
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('radio', { name: 'Evening (4 pm to 7 pm)', exact: true })",
+              "role": "radio",
+              "name": "Evening (4 pm to 7 pm)",
+              "count": 1,
+              "unique": true
+            }
+          }
+        ],
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please choose a time slot."
+        },
+        "messages": {
+          "required": {
+            "text": "Please choose a time slot.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-1-required.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "morning",
+          "source": "options",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('group', { name: 'Time slot', exact: true })",
+            "role": "group",
+            "name": "Time slot",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('fieldset.cmp-form-options')",
+            "selector": "fieldset.cmp-form-options",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('fieldset.cmp-form-field')",
+            "selector": "fieldset.cmp-form-field",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('group', { name: 'Time slot', exact: true })",
+          "role": "group",
+          "name": "Time slot",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "addressLine1",
+        "name": "./addressLine1",
+        "label": "Address line 1",
+        "kind": "text",
+        "inputType": "text",
+        "role": "textbox",
+        "step": 1,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": 120,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": "address-line1",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": false,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your address."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your address.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-2-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "maxLength",
+              "value": "12 Lake View Road12 Lake View Road12 Lake View Road12 Lake View Road12 Lake View Road12 Lake View Road12 Lake View Road12 Lak",
+              "message": null,
+              "acceptedLength": 120,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "12 Lake View Road",
+          "source": "address",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Address line 1', exact: true })",
+            "role": "textbox",
+            "name": "Address line 1",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Address line 1', { exact: true })",
+            "name": "Address line 1",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./addressLine1\"]')",
+            "selector": "input[name=\"./addressLine1\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Address line 1', exact: true })",
+          "role": "textbox",
+          "name": "Address line 1",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "addressLine2",
+        "name": "./addressLine2",
+        "label": "Address line 2 (optional)",
+        "kind": "text",
+        "inputType": "text",
+        "role": "textbox",
+        "step": 1,
+        "required": false,
+        "requiredSource": "none",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": 120,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": "address-line2",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": false,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {},
+        "messages": {
+          "required": null,
+          "invalid": [
+            {
+              "rule": "maxLength",
+              "value": "Near City ParkNear City ParkNear City ParkNear City ParkNear City ParkNear City ParkNear City ParkNear City ParkNear City Par",
+              "message": null,
+              "acceptedLength": 120,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "Near City Park",
+          "source": "address-line-2",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Address line 2 (optional)', exact: true })",
+            "role": "textbox",
+            "name": "Address line 2 (optional)",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Address line 2 (optional)', { exact: true })",
+            "name": "Address line 2 (optional)",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./addressLine2\"]')",
+            "selector": "input[name=\"./addressLine2\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Address line 2 (optional)', exact: true })",
+          "role": "textbox",
+          "name": "Address line 2 (optional)",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "pinCode",
+        "name": "./pinCode",
+        "label": "PIN code",
+        "kind": "text",
+        "inputType": "text",
+        "role": "textbox",
+        "step": 1,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[1-9][0-9]{5}",
+          "minLength": null,
+          "maxLength": 6,
+          "min": null,
+          "max": null,
+          "inputMode": "numeric",
+          "autocomplete": "postal-code",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": false,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your PIN code.",
+          "data-cmp-constraint-message": "Please enter a valid 6-digit PIN code."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your PIN code.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-2-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "123",
+              "message": {
+                "text": "Please enter a valid 6-digit PIN code.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-pincode-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "56000156000",
+              "message": null,
+              "acceptedLength": 6,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "560001",
+          "source": "postal-code",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'PIN code', exact: true })",
+            "role": "textbox",
+            "name": "PIN code",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('PIN code', { exact: true })",
+            "name": "PIN code",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./pinCode\"]')",
+            "selector": "input[name=\"./pinCode\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'PIN code', exact: true })",
+          "role": "textbox",
+          "name": "PIN code",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "propertyType",
+        "name": "./propertyType",
+        "label": "Property type",
+        "kind": "select",
+        "inputType": "select",
+        "role": "combobox",
+        "step": 1,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": [
+          {
+            "value": "",
+            "label": "Select a property type"
+          },
+          {
+            "value": "house",
+            "label": "Independent house"
+          },
+          {
+            "value": "apartment",
+            "label": "Apartment"
+          },
+          {
+            "value": "commercial",
+            "label": "Commercial building"
+          }
+        ],
+        "hint": null,
+        "initial": {
+          "visible": false,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please choose a property type."
+        },
+        "messages": {
+          "required": {
+            "text": "Please choose a property type.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-2-required.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "house",
+          "source": "options",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('combobox', { name: 'Property type', exact: true })",
+            "role": "combobox",
+            "name": "Property type",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Property type', { exact: true })",
+            "name": "Property type",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('select[name=\"./propertyType\"]')",
+            "selector": "select[name=\"./propertyType\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('select.cmp-form-options__field')",
+            "selector": "select.cmp-form-options__field",
+            "count": 2,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('combobox', { name: 'Property type', exact: true })",
+          "role": "combobox",
+          "name": "Property type",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "fullName",
+        "name": "./fullName",
+        "label": "Full name",
+        "kind": "text",
+        "inputType": "text",
+        "role": "textbox",
+        "step": 2,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[A-Za-z][A-Za-z .'\\-]*",
+          "minLength": 2,
+          "maxLength": 80,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": "name",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": false,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your full name.",
+          "data-cmp-constraint-message": "Please enter a name using letters only."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your full name.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-3-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "123",
+              "message": {
+                "text": "Please enter a name using letters only.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-fullname-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "minLength",
+              "value": "A",
+              "message": {
+                "text": "Please enter a name using letters only.",
+                "phase": "invalid:minLength",
+                "screenshot": "discovery/classic/screenshots/invalid-fullname-minlength.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "Asha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha ",
+              "message": null,
+              "acceptedLength": 80,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "Asha Patel",
+          "source": "name",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Full name', exact: true })",
+            "role": "textbox",
+            "name": "Full name",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Full name', { exact: true })",
+            "name": "Full name",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./fullName\"]')",
+            "selector": "input[name=\"./fullName\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Full name', exact: true })",
+          "role": "textbox",
+          "name": "Full name",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "email",
+        "name": "./email",
+        "label": "Email address",
+        "kind": "email",
+        "inputType": "email",
+        "role": "textbox",
+        "step": 2,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}",
+          "minLength": null,
+          "maxLength": 120,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": "email",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": false,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your email address.",
+          "data-cmp-constraint-message": "Please enter a valid email address."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your email address.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-3-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "qa.discovery@",
+              "message": {
+                "text": "Please enter a valid email address.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-email-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "qa.discovery@example.comqa.discovery@example.comqa.discovery@example.comqa.discovery@example.comqa.discovery@example.comqa.di",
+              "message": null,
+              "acceptedLength": 120,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "qa.discovery@example.com",
+          "source": "email",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Email address', exact: true })",
+            "role": "textbox",
+            "name": "Email address",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Email address', { exact: true })",
+            "name": "Email address",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./email\"]')",
+            "selector": "input[name=\"./email\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Email address', exact: true })",
+          "role": "textbox",
+          "name": "Email address",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "mobile",
+        "name": "./mobile",
+        "label": "Mobile number",
+        "kind": "tel",
+        "inputType": "tel",
+        "role": "textbox",
+        "step": 2,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[6-9][0-9]{9}",
+          "minLength": null,
+          "maxLength": 10,
+          "min": null,
+          "max": null,
+          "inputMode": "numeric",
+          "autocomplete": "tel-national",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": "10-digit mobile number, without +91.",
+        "initial": {
+          "visible": false,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your mobile number.",
+          "data-cmp-constraint-message": "Please enter a valid 10-digit mobile number."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your mobile number.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-3-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "12345",
+              "message": {
+                "text": "Please enter a valid 10-digit mobile number.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-mobile-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "987654321098765",
+              "message": null,
+              "acceptedLength": 10,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "9876543210",
+          "source": "phone",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Mobile number', exact: true })",
+            "role": "textbox",
+            "name": "Mobile number",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Mobile number', { exact: true })",
+            "name": "Mobile number",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./mobile\"]')",
+            "selector": "input[name=\"./mobile\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Mobile number', exact: true })",
+          "role": "textbox",
+          "name": "Mobile number",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "notes",
+        "name": "./notes",
+        "label": "Notes for the technician (optional)",
+        "kind": "textarea",
+        "inputType": "textarea",
+        "role": "textbox",
+        "step": 2,
+        "required": false,
+        "requiredSource": "none",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": 300,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": false,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-constraint-message": "Notes must be 300 characters or fewer."
+        },
+        "messages": {
+          "required": null,
+          "invalid": [
+            {
+              "rule": "maxLength",
+              "value": "This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore thi",
+              "message": null,
+              "acceptedLength": 300,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "This is a QA Studio discovery test. Please ignore this message.",
+          "source": "message",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Notes for the technician (optional)', exact: true })",
+            "role": "textbox",
+            "name": "Notes for the technician (optional)",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Notes for the technician (optional)', { exact: true })",
+            "name": "Notes for the technician (optional)",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('textarea[name=\"./notes\"]')",
+            "selector": "textarea[name=\"./notes\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('textarea.cmp-form-text__textarea')",
+            "selector": "textarea.cmp-form-text__textarea",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Notes for the technician (optional)', exact: true })",
+          "role": "textbox",
+          "name": "Notes for the technician (optional)",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "consent",
+        "name": "./consent",
+        "label": "I confirm these details are correct.",
+        "kind": "checkbox",
+        "inputType": "checkbox",
+        "role": "checkbox",
+        "step": 2,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": false,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please confirm your details."
+        },
+        "messages": {
+          "required": {
+            "text": "Please confirm your details.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-3-required.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "checked",
+          "source": "checkbox",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('checkbox', { name: 'I confirm these details are correct.', exact: true })",
+            "role": "checkbox",
+            "name": "I confirm these details are correct.",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('I confirm these details are correct.', { exact: true })",
+            "name": "I confirm these details are correct.",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./consent\"]')",
+            "selector": "input[name=\"./consent\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-options__field')",
+            "selector": "input.cmp-form-options__field",
+            "count": 4,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('checkbox', { name: 'I confirm these details are correct.', exact: true })",
+          "role": "checkbox",
+          "name": "I confirm these details are correct.",
+          "count": 1,
+          "unique": true
+        }
+      }
+    ],
+    "submit": {
+      "name": "Confirm booking",
+      "type": "submit",
+      "disabled": false,
+      "visible": false,
+      "step": 2,
+      "withinStep": {
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Confirm booking', exact: true })",
+            "role": "button",
+            "name": "Confirm booking",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('button.cmp-button')",
+            "selector": "button.cmp-button",
+            "count": 2,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('button', { name: 'Confirm booking', exact: true })",
+          "role": "button",
+          "name": "Confirm booking",
+          "count": 1,
+          "unique": true
+        }
+      },
+      "locators": [
+        {
+          "strategy": "role",
+          "playwright": "getByRole('button', { name: 'Confirm booking', exact: true })",
+          "role": "button",
+          "name": "Confirm booking",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "css",
+          "playwright": "locator('button.cmp-button')",
+          "selector": "button.cmp-button",
+          "count": 5,
+          "unique": false
+        }
+      ],
+      "best": {
+        "strategy": "role",
+        "playwright": "getByRole('button', { name: 'Confirm booking', exact: true })",
+        "role": "button",
+        "name": "Confirm booking",
+        "count": 1,
+        "unique": true
+      }
+    },
+    "buttons": [
+      {
+        "name": "Next",
+        "type": "button",
+        "disabled": false,
+        "visible": true,
+        "step": 0,
+        "withinStep": {
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Next', exact: true })",
+              "role": "button",
+              "name": "Next",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"step-next\"]')",
+              "selector": "[data-cmp-hook=\"step-next\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"step-next\"]')",
+              "selector": "button[data-cmp-hook=\"step-next\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Next', exact: true })",
+            "role": "button",
+            "name": "Next",
+            "count": 1,
+            "unique": true
+          }
+        },
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Next', exact: true })",
+            "role": "button",
+            "name": "Next",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"step-next\"]')",
+            "selector": "[data-cmp-hook=\"step-next\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('button[data-cmp-hook=\"step-next\"]')",
+            "selector": "button[data-cmp-hook=\"step-next\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('button.cmp-button')",
+            "selector": "button.cmp-button",
+            "count": 5,
+            "unique": false
+          }
+        ],
+        "best": null
+      },
+      {
+        "name": "Back",
+        "type": "button",
+        "disabled": false,
+        "visible": false,
+        "step": 1,
+        "withinStep": {
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Back', exact: true })",
+              "role": "button",
+              "name": "Back",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"step-back\"]')",
+              "selector": "[data-cmp-hook=\"step-back\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"step-back\"]')",
+              "selector": "button[data-cmp-hook=\"step-back\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 2,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Back', exact: true })",
+            "role": "button",
+            "name": "Back",
+            "count": 1,
+            "unique": true
+          }
+        },
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Back', exact: true })",
+            "role": "button",
+            "name": "Back",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"step-back\"]')",
+            "selector": "[data-cmp-hook=\"step-back\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('button[data-cmp-hook=\"step-back\"]')",
+            "selector": "button[data-cmp-hook=\"step-back\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('button.cmp-button')",
+            "selector": "button.cmp-button",
+            "count": 5,
+            "unique": false
+          }
+        ],
+        "best": null
+      },
+      {
+        "name": "Next",
+        "type": "button",
+        "disabled": false,
+        "visible": false,
+        "step": 1,
+        "withinStep": {
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Next', exact: true })",
+              "role": "button",
+              "name": "Next",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"step-next\"]')",
+              "selector": "[data-cmp-hook=\"step-next\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"step-next\"]')",
+              "selector": "button[data-cmp-hook=\"step-next\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 2,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Next', exact: true })",
+            "role": "button",
+            "name": "Next",
+            "count": 1,
+            "unique": true
+          }
+        },
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Next', exact: true })",
+            "role": "button",
+            "name": "Next",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"step-next\"]')",
+            "selector": "[data-cmp-hook=\"step-next\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('button[data-cmp-hook=\"step-next\"]')",
+            "selector": "button[data-cmp-hook=\"step-next\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('button.cmp-button')",
+            "selector": "button.cmp-button",
+            "count": 5,
+            "unique": false
+          }
+        ],
+        "best": null
+      },
+      {
+        "name": "Back",
+        "type": "button",
+        "disabled": false,
+        "visible": false,
+        "step": 2,
+        "withinStep": {
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Back', exact: true })",
+              "role": "button",
+              "name": "Back",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"step-back\"]')",
+              "selector": "[data-cmp-hook=\"step-back\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"step-back\"]')",
+              "selector": "button[data-cmp-hook=\"step-back\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 2,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Back', exact: true })",
+            "role": "button",
+            "name": "Back",
+            "count": 1,
+            "unique": true
+          }
+        },
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Back', exact: true })",
+            "role": "button",
+            "name": "Back",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"step-back\"]')",
+            "selector": "[data-cmp-hook=\"step-back\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('button[data-cmp-hook=\"step-back\"]')",
+            "selector": "button[data-cmp-hook=\"step-back\"]",
+            "count": 2,
+            "unique": false
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('button.cmp-button')",
+            "selector": "button.cmp-button",
+            "count": 5,
+            "unique": false
+          }
+        ],
+        "best": null
+      },
+      {
+        "name": "Confirm booking",
+        "type": "submit",
+        "disabled": false,
+        "visible": false,
+        "step": 2,
+        "withinStep": {
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Confirm booking', exact: true })",
+              "role": "button",
+              "name": "Confirm booking",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 2,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Confirm booking', exact: true })",
+            "role": "button",
+            "name": "Confirm booking",
+            "count": 1,
+            "unique": true
+          }
+        },
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Confirm booking', exact: true })",
+            "role": "button",
+            "name": "Confirm booking",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('button.cmp-button')",
+            "selector": "button.cmp-button",
+            "count": 5,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('button', { name: 'Confirm booking', exact: true })",
+          "role": "button",
+          "name": "Confirm booking",
+          "count": 1,
+          "unique": true
+        }
+      }
+    ],
+    "errorDisplay": {
+      "ariaInvalid": true,
+      "describedBy": true,
+      "wrapperErrorClass": "cmp-form-field--error",
+      "messageClass": "cmp-form-field__error",
+      "alert": {
+        "locators": [
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"form-alert\"]')",
+            "selector": "[data-cmp-hook=\"form-alert\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-cmp-hook=\"form-alert\"]')",
+            "selector": "div[data-cmp-hook=\"form-alert\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('div.cmp-form__alert')",
+            "selector": "div.cmp-form__alert",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"form-alert\"]')",
+          "selector": "[data-cmp-hook=\"form-alert\"]",
+          "count": 1,
+          "unique": true
+        },
+        "messages": [
+          {
+            "text": "Please correct the 3 highlighted fields.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-1-required.png"
+          },
+          {
+            "text": "Please correct the 2 highlighted fields.",
+            "phase": "invalid:min",
+            "screenshot": "discovery/classic/screenshots/invalid-visitdate-min.png"
+          },
+          {
+            "text": "Please correct the 4 highlighted fields.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/step-3-required.png"
+          }
+        ]
+      }
+    },
+    "dependencies": [],
+    "success": {
+      "kind": "inline",
+      "ms": 547,
+      "url": "http://localhost:4000/booking?theme=classic",
+      "path": "/booking?theme=classic",
+      "title": "Book a home visit | Nimbus Home Services",
+      "h1": "Book a home visit",
+      "region": {
+        "locators": [
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"success-panel\"]')",
+            "selector": "[data-cmp-hook=\"success-panel\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-cmp-hook=\"success-panel\"]')",
+            "selector": "div[data-cmp-hook=\"success-panel\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('div.cmp-panel')",
+            "selector": "div.cmp-panel",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"success-panel\"]')",
+          "selector": "[data-cmp-hook=\"success-panel\"]",
+          "count": 1,
+          "unique": true
+        },
+        "heading": {
+          "text": "Your visit is booked",
+          "level": 2,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('heading', { name: 'Your visit is booked', exact: true })",
+              "role": "heading",
+              "name": "Your visit is booked",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('h2.cmp-panel__title')",
+              "selector": "h2.cmp-panel__title",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('heading', { name: 'Your visit is booked', exact: true })",
+            "role": "heading",
+            "name": "Your visit is booked",
+            "count": 1,
+            "unique": true
+          }
+        },
+        "texts": [
+          {
+            "text": "Booking confirmed. Your reference is NHS-BK-5001. We will send a reminder the day before your visit.",
+            "locators": [
+              {
+                "strategy": "data",
+                "playwright": "locator('[data-cmp-hook=\"success-text\"]')",
+                "selector": "[data-cmp-hook=\"success-text\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('p[data-cmp-hook=\"success-text\"]')",
+                "selector": "p[data-cmp-hook=\"success-text\"]",
+                "count": 1,
+                "unique": true
+              }
+            ],
+            "best": {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"success-text\"]')",
+              "selector": "[data-cmp-hook=\"success-text\"]",
+              "count": 1,
+              "unique": true
+            }
+          },
+          {
+            "text": "Back to the home page",
+            "locators": [],
+            "best": null
+          }
+        ]
+      },
+      "errors": [],
+      "alerts": [],
+      "screenshot": "discovery/classic/screenshots/submit-inline.png"
+    },
+    "otp": null,
+    "reset": [
+      {
+        "method": "reload",
+        "url": "http://localhost:4000/booking?theme=classic",
+        "formFound": true,
+        "filledAfter": []
+      }
+    ],
+    "locators": [
+      {
+        "strategy": "role",
+        "playwright": "getByRole('form', { name: 'Book a home visit', exact: true })",
+        "role": "form",
+        "name": "Book a home visit",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "data",
+        "playwright": "locator('[data-cmp-hook=\"booking-form\"]')",
+        "selector": "[data-cmp-hook=\"booking-form\"]",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "data",
+        "playwright": "locator('form[data-cmp-hook=\"booking-form\"]')",
+        "selector": "form[data-cmp-hook=\"booking-form\"]",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "css",
+        "playwright": "locator('#booking')",
+        "selector": "#booking",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "css",
+        "playwright": "locator('form.cmp-form')",
+        "selector": "form.cmp-form",
+        "count": 1,
+        "unique": true
+      }
+    ],
+    "best": {
+      "strategy": "role",
+      "playwright": "getByRole('form', { name: 'Book a home visit', exact: true })",
+      "role": "form",
+      "name": "Book a home visit",
+      "count": 1,
+      "unique": true
+    }
+  },
+  "components": [
+    {
+      "kind": "list",
+      "name": "Booking progress",
+      "heading": null,
+      "sectionHeading": "Step 1 of 3: Service",
+      "role": "list",
+      "roleDescription": null,
+      "describedBy": null,
+      "focusable": false,
+      "controls": [],
+      "liveRegions": [],
+      "counts": {
+        "slides": 0,
+        "visibleSlides": 0,
+        "listItems": 3,
+        "tables": 0,
+        "visibleTables": 0,
+        "images": 0,
+        "videos": 0,
+        "links": 0
+      },
+      "slides": [],
+      "tables": [],
+      "screenshot": null,
+      "locators": [
+        {
+          "strategy": "role",
+          "playwright": "getByRole('list', { name: 'Booking progress', exact: true })",
+          "role": "list",
+          "name": "Booking progress",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"stepper\"]')",
+          "selector": "[data-cmp-hook=\"stepper\"]",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "data",
+          "playwright": "locator('ol[data-cmp-hook=\"stepper\"]')",
+          "selector": "ol[data-cmp-hook=\"stepper\"]",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "css",
+          "playwright": "locator('ol.cmp-progress-bar')",
+          "selector": "ol.cmp-progress-bar",
+          "count": 1,
+          "unique": true
+        }
+      ],
+      "best": {
+        "strategy": "role",
+        "playwright": "getByRole('list', { name: 'Booking progress', exact: true })",
+        "role": "list",
+        "name": "Booking progress",
+        "count": 1,
+        "unique": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "discovery/classic/screenshots/page.png",
+      "label": "Full page",
+      "phase": "page",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/viewport-390x844.png",
+      "label": "Viewport 390×844",
+      "phase": "responsive",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/form-initial.png",
+      "label": "Form as loaded",
+      "phase": "inventory",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/step-1-required.png",
+      "label": "Errors after an empty submit (step 1)",
+      "phase": "required",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-visitdate-min.png",
+      "label": "Preferred date: min (2026-12-12)",
+      "phase": "invalid:min",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-visitdate-max.png",
+      "label": "Preferred date: max (2027-02-11)",
+      "phase": "invalid:max",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/step-2.png",
+      "label": "Step 2 after Next",
+      "phase": "steps",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/step-2-required.png",
+      "label": "Errors after an empty submit (step 2)",
+      "phase": "required",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-pincode-pattern.png",
+      "label": "PIN code: pattern (123)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/step-3.png",
+      "label": "Step 3 after Next",
+      "phase": "steps",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/step-3-required.png",
+      "label": "Errors after an empty submit (step 3)",
+      "phase": "required",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-fullname-pattern.png",
+      "label": "Full name: pattern (123)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-fullname-minlength.png",
+      "label": "Full name: minLength (A)",
+      "phase": "invalid:minLength",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-email-pattern.png",
+      "label": "Email address: pattern (qa.discovery@)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-mobile-pattern.png",
+      "label": "Mobile number: pattern (12345)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/submit-inline.png",
+      "label": "Inline message after submit",
+      "phase": "success",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/after-reload.png",
+      "label": "Form after reload",
+      "phase": "reset",
+      "fullPage": true
+    }
+  ],
+  "session": {
+    "dir": "discovery/classic/",
+    "calls": 209,
+    "failedCalls": 0,
+    "callLog": "discovery/classic/calls.json",
+    "mcpLog": "discovery/classic/session-1797049604203/session.md",
+    "traces": [
+      "discovery/classic/traces/trace-1797049604208.trace",
+      "discovery/classic/traces/trace-1797049604208.network"
+    ],
+    "snapshots": [
+      "discovery/classic/snapshots/page.yml",
+      "discovery/classic/snapshots/form-initial.yml"
+    ]
+  },
+  "warnings": []
+}

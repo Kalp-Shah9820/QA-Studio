@@ -1,0 +1,2414 @@
+{
+  "schemaVersion": 1,
+  "itemId": "NHS-004_events-page",
+  "kind": "page",
+  "theme": "classic",
+  "baseUrl": "http://localhost:4000",
+  "path": "/events",
+  "url": "http://localhost:4000/events?theme=classic",
+  "generatedAt": "2026-12-12T04:29:36.508Z",
+  "durationMs": 6912,
+  "mode": "deterministic",
+  "tool": {
+    "mcp": {
+      "package": "@playwright/mcp",
+      "version": "0.0.87"
+    },
+    "browser": "chromium",
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    }
+  },
+  "site": {
+    "bugsOn": []
+  },
+  "page": {
+    "url": "http://localhost:4000/events?theme=classic",
+    "title": "Events | Nimbus Home Services",
+    "lang": "en-IN",
+    "meta": {
+      "description": "Free solar workshops, webinars, open houses and community days from Nimbus Home Services.",
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "charset": "UTF-8",
+      "canonical": null,
+      "favicon": "http://localhost:4000/img/favicon.svg",
+      "social": {
+        "og:title": "Events | Nimbus Home Services",
+        "og:type": "website"
+      }
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Events",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Featured events",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Rooftop Solar 101",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Experience Centre Open House",
+        "visible": false,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Community Solar Clean-up Day",
+        "visible": false,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Neighbourhood Energy Fair",
+        "visible": false,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Event calendar",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "December 2026",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "All events",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Rooftop Solar 101",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Ask an Installer: Live Q&A",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Battery Storage Explained",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Experience Centre Open House",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Community Solar Clean-up Day",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Monsoon-proofing Your Roof",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Net Metering Made Simple",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Neighbourhood Energy Fair",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 3,
+        "text": "Open House: Home Repairs",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Company",
+        "visible": true,
+        "landmark": "contentinfo"
+      },
+      {
+        "level": 2,
+        "text": "Legal",
+        "visible": true,
+        "landmark": "contentinfo"
+      },
+      {
+        "level": 2,
+        "text": "Site theme",
+        "visible": true,
+        "landmark": "contentinfo"
+      }
+    ],
+    "landmarks": [
+      {
+        "role": "banner",
+        "name": null
+      },
+      {
+        "role": "navigation",
+        "name": "Main"
+      },
+      {
+        "role": "main",
+        "name": null
+      },
+      {
+        "role": "region",
+        "name": "Featured events"
+      },
+      {
+        "role": "contentinfo",
+        "name": null
+      }
+    ],
+    "skipLink": {
+      "text": "Skip to main content",
+      "href": "#main-content",
+      "targetFound": true,
+      "first": true
+    },
+    "links": [
+      {
+        "text": "Skip to main content",
+        "href": "#main-content",
+        "url": "http://localhost:4000/events?theme=classic#main-content",
+        "internal": true,
+        "landmark": null,
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Nimbus Home Services",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "banner",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Home",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Get a solar quote",
+        "href": "/service-enquiry",
+        "url": "http://localhost:4000/service-enquiry",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Book a visit",
+        "href": "/booking",
+        "url": "http://localhost:4000/booking",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Events",
+        "href": "/events",
+        "url": "http://localhost:4000/events",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 2,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Contact us",
+        "href": "/contact",
+        "url": "http://localhost:4000/contact",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 2,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Details for Rooftop Solar 101",
+        "href": "#event-solar-101",
+        "url": "http://localhost:4000/events?theme=classic#event-solar-101",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Details for Experience Centre Open House",
+        "href": "#event-open-house-solar",
+        "url": "http://localhost:4000/events?theme=classic#event-open-house-solar",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Details for Community Solar Clean-up Day",
+        "href": "#event-cleanup-day",
+        "url": "http://localhost:4000/events?theme=classic#event-cleanup-day",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Details for Neighbourhood Energy Fair",
+        "href": "#event-energy-fair",
+        "url": "http://localhost:4000/events?theme=classic#event-energy-fair",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Rooftop Solar 101",
+        "href": "#event-solar-101",
+        "url": "http://localhost:4000/events?theme=classic#event-solar-101",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Ask an Installer: Live Q&A",
+        "href": "#event-installer-qa",
+        "url": "http://localhost:4000/events?theme=classic#event-installer-qa",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Battery Storage Explained",
+        "href": "#event-battery-explained",
+        "url": "http://localhost:4000/events?theme=classic#event-battery-explained",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Experience Centre Open House",
+        "href": "#event-open-house-solar",
+        "url": "http://localhost:4000/events?theme=classic#event-open-house-solar",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Community Solar Clean-up Day",
+        "href": "#event-cleanup-day",
+        "url": "http://localhost:4000/events?theme=classic#event-cleanup-day",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Monsoon-proofing Your Roof",
+        "href": "#event-monsoon-roof",
+        "url": "http://localhost:4000/events?theme=classic#event-monsoon-roof",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Net Metering Made Simple",
+        "href": "#event-net-metering",
+        "url": "http://localhost:4000/events?theme=classic#event-net-metering",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Neighbourhood Energy Fair",
+        "href": "#event-energy-fair",
+        "url": "http://localhost:4000/events?theme=classic#event-energy-fair",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Open House: Home Repairs",
+        "href": "#event-open-house-repairs",
+        "url": "http://localhost:4000/events?theme=classic#event-open-house-repairs",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "About us",
+        "href": "/about",
+        "url": "http://localhost:4000/about",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Our story in 12 seconds",
+        "href": "/video-banner",
+        "url": "http://localhost:4000/video-banner",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Privacy policy",
+        "href": "/privacy",
+        "url": "http://localhost:4000/privacy",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Terms of use",
+        "href": "/terms",
+        "url": "http://localhost:4000/terms",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Classic theme",
+        "href": "?theme=classic",
+        "url": "http://localhost:4000/events?theme=classic",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Modern theme",
+        "href": "?theme=modern",
+        "url": "http://localhost:4000/events?theme=modern",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:4000/img/solar-roof.svg",
+        "alt": "Illustration of solar panels on a sloped roof under a bright sun",
+        "decorative": false,
+        "width": "480",
+        "height": "270",
+        "loading": null,
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/community.svg",
+        "alt": "Illustration of a group of neighbours in front of a community hall",
+        "decorative": false,
+        "width": "480",
+        "height": "270",
+        "loading": null,
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/community.svg",
+        "alt": "Illustration of a group of neighbours in front of a community hall",
+        "decorative": false,
+        "width": "480",
+        "height": "270",
+        "loading": null,
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/community.svg",
+        "alt": "Illustration of a group of neighbours in front of a community hall",
+        "decorative": false,
+        "width": "480",
+        "height": "270",
+        "loading": null,
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/solar-roof.svg",
+        "alt": "Illustration of solar panels on a sloped roof under a bright sun",
+        "decorative": false,
+        "width": "320",
+        "height": "180",
+        "loading": "lazy",
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/technician.svg",
+        "alt": "Illustration of a technician with a toolbox next to a house",
+        "decorative": false,
+        "width": "320",
+        "height": "180",
+        "loading": "lazy",
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/technician.svg",
+        "alt": "Illustration of a technician with a toolbox next to a house",
+        "decorative": false,
+        "width": "320",
+        "height": "180",
+        "loading": "lazy",
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/community.svg",
+        "alt": "Illustration of a group of neighbours in front of a community hall",
+        "decorative": false,
+        "width": "320",
+        "height": "180",
+        "loading": "lazy",
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/community.svg",
+        "alt": "Illustration of a group of neighbours in front of a community hall",
+        "decorative": false,
+        "width": "320",
+        "height": "180",
+        "loading": "lazy",
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/solar-roof.svg",
+        "alt": "Illustration of solar panels on a sloped roof under a bright sun",
+        "decorative": false,
+        "width": "320",
+        "height": "180",
+        "loading": "lazy",
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/technician.svg",
+        "alt": "Illustration of a technician with a toolbox next to a house",
+        "decorative": false,
+        "width": "320",
+        "height": "180",
+        "loading": "lazy",
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/community.svg",
+        "alt": "Illustration of a group of neighbours in front of a community hall",
+        "decorative": false,
+        "width": "320",
+        "height": "180",
+        "loading": "lazy",
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      },
+      {
+        "src": "http://localhost:4000/img/technician.svg",
+        "alt": "Illustration of a technician with a toolbox next to a house",
+        "decorative": false,
+        "width": "320",
+        "height": "180",
+        "loading": "lazy",
+        "landmark": "main",
+        "status": 200,
+        "loaded": true
+      }
+    ],
+    "media": [],
+    "console": [],
+    "failedRequests": [],
+    "performance": {
+      "domContentLoadedMs": 44,
+      "loadMs": 52,
+      "transferKb": 27.2,
+      "resources": 5
+    },
+    "responsive": [
+      {
+        "width": 390,
+        "height": 844,
+        "screenshot": "discovery/classic/screenshots/viewport-390x844.png",
+        "horizontalScroll": false
+      }
+    ]
+  },
+  "form": null,
+  "components": [
+    {
+      "kind": "carousel",
+      "name": "Featured events",
+      "heading": "Rooftop Solar 101",
+      "sectionHeading": "Featured events",
+      "role": "region",
+      "roleDescription": "carousel",
+      "describedBy": null,
+      "focusable": false,
+      "controls": [
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Details for Rooftop Solar 101",
+          "visible": true,
+          "disabled": false,
+          "href": "#event-solar-101",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Details for Rooftop Solar 101', exact: true })",
+              "role": "link",
+              "name": "Details for Rooftop Solar 101",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('a.cmp-teaser__action-link')",
+              "selector": "a.cmp-teaser__action-link",
+              "count": 4,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Details for Rooftop Solar 101', exact: true })",
+            "role": "link",
+            "name": "Details for Rooftop Solar 101",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Details for Experience Centre Open House",
+          "visible": false,
+          "disabled": false,
+          "href": "#event-open-house-solar",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Details for Experience Centre Open House', exact: true })",
+              "role": "link",
+              "name": "Details for Experience Centre Open House",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('a.cmp-teaser__action-link')",
+              "selector": "a.cmp-teaser__action-link",
+              "count": 4,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Details for Experience Centre Open House', exact: true })",
+            "role": "link",
+            "name": "Details for Experience Centre Open House",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Details for Community Solar Clean-up Day",
+          "visible": false,
+          "disabled": false,
+          "href": "#event-cleanup-day",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Details for Community Solar Clean-up Day', exact: true })",
+              "role": "link",
+              "name": "Details for Community Solar Clean-up Day",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('a.cmp-teaser__action-link')",
+              "selector": "a.cmp-teaser__action-link",
+              "count": 4,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Details for Community Solar Clean-up Day', exact: true })",
+            "role": "link",
+            "name": "Details for Community Solar Clean-up Day",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Details for Neighbourhood Energy Fair",
+          "visible": false,
+          "disabled": false,
+          "href": "#event-energy-fair",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Details for Neighbourhood Energy Fair', exact: true })",
+              "role": "link",
+              "name": "Details for Neighbourhood Energy Fair",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('a.cmp-teaser__action-link')",
+              "selector": "a.cmp-teaser__action-link",
+              "count": 4,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Details for Neighbourhood Energy Fair', exact: true })",
+            "role": "link",
+            "name": "Details for Neighbourhood Energy Fair",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Previous",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Previous', exact: true })",
+              "role": "button",
+              "name": "Previous",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"carousel-prev\"]')",
+              "selector": "[data-cmp-hook=\"carousel-prev\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"carousel-prev\"]')",
+              "selector": "button[data-cmp-hook=\"carousel-prev\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-carousel__action')",
+              "selector": "button.cmp-carousel__action",
+              "count": 3,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Previous', exact: true })",
+            "role": "button",
+            "name": "Previous",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Pause slide show",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Pause slide show', exact: true })",
+              "role": "button",
+              "name": "Pause slide show",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"carousel-toggle\"]')",
+              "selector": "[data-cmp-hook=\"carousel-toggle\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"carousel-toggle\"]')",
+              "selector": "button[data-cmp-hook=\"carousel-toggle\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-carousel__action')",
+              "selector": "button.cmp-carousel__action",
+              "count": 3,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Pause slide show', exact: true })",
+            "role": "button",
+            "name": "Pause slide show",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Next",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Next', exact: true })",
+              "role": "button",
+              "name": "Next",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"carousel-next\"]')",
+              "selector": "[data-cmp-hook=\"carousel-next\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"carousel-next\"]')",
+              "selector": "button[data-cmp-hook=\"carousel-next\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-carousel__action')",
+              "selector": "button.cmp-carousel__action",
+              "count": 3,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Next', exact: true })",
+            "role": "button",
+            "name": "Next",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Show slide 1 of 4: Rooftop Solar 101",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": "true",
+            "expanded": null,
+            "controls": null,
+            "label": "Show slide 1 of 4: Rooftop Solar 101"
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Show slide 1 of 4: Rooftop Solar 101', exact: true })",
+              "role": "button",
+              "name": "Show slide 1 of 4: Rooftop Solar 101",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"carousel-dot\"]')",
+              "selector": "[data-cmp-hook=\"carousel-dot\"]",
+              "count": 4,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"carousel-dot\"]')",
+              "selector": "button[data-cmp-hook=\"carousel-dot\"]",
+              "count": 4,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-carousel__indicator')",
+              "selector": "button.cmp-carousel__indicator",
+              "count": 4,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Show slide 1 of 4: Rooftop Solar 101', exact: true })",
+            "role": "button",
+            "name": "Show slide 1 of 4: Rooftop Solar 101",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Show slide 2 of 4: Experience Centre Open House",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": "Show slide 2 of 4: Experience Centre Open House"
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Show slide 2 of 4: Experience Centre Open House', exact: true })",
+              "role": "button",
+              "name": "Show slide 2 of 4: Experience Centre Open House",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"carousel-dot\"]')",
+              "selector": "[data-cmp-hook=\"carousel-dot\"]",
+              "count": 4,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"carousel-dot\"]')",
+              "selector": "button[data-cmp-hook=\"carousel-dot\"]",
+              "count": 4,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-carousel__indicator')",
+              "selector": "button.cmp-carousel__indicator",
+              "count": 4,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Show slide 2 of 4: Experience Centre Open House', exact: true })",
+            "role": "button",
+            "name": "Show slide 2 of 4: Experience Centre Open House",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Show slide 3 of 4: Community Solar Clean-up Day",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": "Show slide 3 of 4: Community Solar Clean-up Day"
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Show slide 3 of 4: Community Solar Clean-up Day', exact: true })",
+              "role": "button",
+              "name": "Show slide 3 of 4: Community Solar Clean-up Day",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"carousel-dot\"]')",
+              "selector": "[data-cmp-hook=\"carousel-dot\"]",
+              "count": 4,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"carousel-dot\"]')",
+              "selector": "button[data-cmp-hook=\"carousel-dot\"]",
+              "count": 4,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-carousel__indicator')",
+              "selector": "button.cmp-carousel__indicator",
+              "count": 4,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Show slide 3 of 4: Community Solar Clean-up Day', exact: true })",
+            "role": "button",
+            "name": "Show slide 3 of 4: Community Solar Clean-up Day",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Show slide 4 of 4: Neighbourhood Energy Fair",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": "Show slide 4 of 4: Neighbourhood Energy Fair"
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Show slide 4 of 4: Neighbourhood Energy Fair', exact: true })",
+              "role": "button",
+              "name": "Show slide 4 of 4: Neighbourhood Energy Fair",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"carousel-dot\"]')",
+              "selector": "[data-cmp-hook=\"carousel-dot\"]",
+              "count": 4,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"carousel-dot\"]')",
+              "selector": "button[data-cmp-hook=\"carousel-dot\"]",
+              "count": 4,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-carousel__indicator')",
+              "selector": "button.cmp-carousel__indicator",
+              "count": 4,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Show slide 4 of 4: Neighbourhood Energy Fair', exact: true })",
+            "role": "button",
+            "name": "Show slide 4 of 4: Neighbourhood Energy Fair",
+            "count": 1,
+            "unique": true
+          }
+        }
+      ],
+      "liveRegions": [],
+      "counts": {
+        "slides": 4,
+        "visibleSlides": 1,
+        "listItems": 0,
+        "tables": 0,
+        "visibleTables": 0,
+        "images": 4,
+        "videos": 0,
+        "links": 4
+      },
+      "slides": [
+        {
+          "name": "1 of 4",
+          "visible": true
+        },
+        {
+          "name": "2 of 4",
+          "visible": false
+        },
+        {
+          "name": "3 of 4",
+          "visible": false
+        },
+        {
+          "name": "4 of 4",
+          "visible": false
+        }
+      ],
+      "tables": [],
+      "screenshot": "discovery/classic/screenshots/component-carousel.png",
+      "locators": [
+        {
+          "strategy": "role",
+          "playwright": "getByRole('region', { name: 'Featured events', exact: true })",
+          "role": "region",
+          "name": "Featured events",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"carousel\"]')",
+          "selector": "[data-cmp-hook=\"carousel\"]",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "data",
+          "playwright": "locator('section[data-cmp-hook=\"carousel\"]')",
+          "selector": "section[data-cmp-hook=\"carousel\"]",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "css",
+          "playwright": "locator('section.cmp-carousel')",
+          "selector": "section.cmp-carousel",
+          "count": 1,
+          "unique": true
+        }
+      ],
+      "best": {
+        "strategy": "role",
+        "playwright": "getByRole('region', { name: 'Featured events', exact: true })",
+        "role": "region",
+        "name": "Featured events",
+        "count": 1,
+        "unique": true
+      }
+    },
+    {
+      "kind": "calendar",
+      "name": null,
+      "heading": "December 2026",
+      "sectionHeading": "Event calendar",
+      "role": null,
+      "roleDescription": null,
+      "describedBy": null,
+      "focusable": false,
+      "controls": [
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Previous month",
+          "visible": true,
+          "disabled": true,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Previous month', exact: true })",
+              "role": "button",
+              "name": "Previous month",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"calendar-prev\"]')",
+              "selector": "[data-cmp-hook=\"calendar-prev\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"calendar-prev\"]')",
+              "selector": "button[data-cmp-hook=\"calendar-prev\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 2,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Previous month', exact: true })",
+            "role": "button",
+            "name": "Previous month",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Next month",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Next month', exact: true })",
+              "role": "button",
+              "name": "Next month",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"calendar-next\"]')",
+              "selector": "[data-cmp-hook=\"calendar-next\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"calendar-next\"]')",
+              "selector": "button[data-cmp-hook=\"calendar-next\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 2,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Next month', exact: true })",
+            "role": "button",
+            "name": "Next month",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Rooftop Solar 101",
+          "visible": true,
+          "disabled": false,
+          "href": "#event-solar-101",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Rooftop Solar 101', exact: true })",
+              "role": "link",
+              "name": "Rooftop Solar 101",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Rooftop Solar 101', exact: true })",
+            "role": "link",
+            "name": "Rooftop Solar 101",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Ask an Installer: Live Q&A",
+          "visible": true,
+          "disabled": false,
+          "href": "#event-installer-qa",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Ask an Installer: Live Q&A', exact: true })",
+              "role": "link",
+              "name": "Ask an Installer: Live Q&A",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Ask an Installer: Live Q&A', exact: true })",
+            "role": "link",
+            "name": "Ask an Installer: Live Q&A",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Battery Storage Explained",
+          "visible": true,
+          "disabled": false,
+          "href": "#event-battery-explained",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Battery Storage Explained', exact: true })",
+              "role": "link",
+              "name": "Battery Storage Explained",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Battery Storage Explained', exact: true })",
+            "role": "link",
+            "name": "Battery Storage Explained",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Experience Centre Open House",
+          "visible": true,
+          "disabled": false,
+          "href": "#event-open-house-solar",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Experience Centre Open House', exact: true })",
+              "role": "link",
+              "name": "Experience Centre Open House",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Experience Centre Open House', exact: true })",
+            "role": "link",
+            "name": "Experience Centre Open House",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Community Solar Clean-up Day",
+          "visible": false,
+          "disabled": false,
+          "href": "#event-cleanup-day",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Community Solar Clean-up Day', exact: true })",
+              "role": "link",
+              "name": "Community Solar Clean-up Day",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Community Solar Clean-up Day', exact: true })",
+            "role": "link",
+            "name": "Community Solar Clean-up Day",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Monsoon-proofing Your Roof",
+          "visible": false,
+          "disabled": false,
+          "href": "#event-monsoon-roof",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Monsoon-proofing Your Roof', exact: true })",
+              "role": "link",
+              "name": "Monsoon-proofing Your Roof",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Monsoon-proofing Your Roof', exact: true })",
+            "role": "link",
+            "name": "Monsoon-proofing Your Roof",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Net Metering Made Simple",
+          "visible": false,
+          "disabled": false,
+          "href": "#event-net-metering",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Net Metering Made Simple', exact: true })",
+              "role": "link",
+              "name": "Net Metering Made Simple",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Net Metering Made Simple', exact: true })",
+            "role": "link",
+            "name": "Net Metering Made Simple",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Neighbourhood Energy Fair",
+          "visible": false,
+          "disabled": false,
+          "href": "#event-energy-fair",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Neighbourhood Energy Fair', exact: true })",
+              "role": "link",
+              "name": "Neighbourhood Energy Fair",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Neighbourhood Energy Fair', exact: true })",
+            "role": "link",
+            "name": "Neighbourhood Energy Fair",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Open House: Home Repairs",
+          "visible": false,
+          "disabled": false,
+          "href": "#event-open-house-repairs",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Open House: Home Repairs', exact: true })",
+              "role": "link",
+              "name": "Open House: Home Repairs",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Open House: Home Repairs', exact: true })",
+            "role": "link",
+            "name": "Open House: Home Repairs",
+            "count": 1,
+            "unique": true
+          }
+        }
+      ],
+      "liveRegions": [
+        {
+          "role": null,
+          "ariaLive": "polite",
+          "text": "December 2026",
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('heading', { name: 'December 2026', exact: true })",
+              "role": "heading",
+              "name": "December 2026",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"calendar-label\"]')",
+              "selector": "[data-cmp-hook=\"calendar-label\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('h3[data-cmp-hook=\"calendar-label\"]')",
+              "selector": "h3[data-cmp-hook=\"calendar-label\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('h3.cmp-calendar__title')",
+              "selector": "h3.cmp-calendar__title",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('heading', { name: 'December 2026', exact: true })",
+            "role": "heading",
+            "name": "December 2026",
+            "count": 1,
+            "unique": true
+          }
+        }
+      ],
+      "counts": {
+        "slides": 0,
+        "visibleSlides": 0,
+        "listItems": 9,
+        "tables": 3,
+        "visibleTables": 1,
+        "images": 0,
+        "videos": 0,
+        "links": 9
+      },
+      "slides": [],
+      "tables": [
+        {
+          "caption": "December 2026",
+          "visible": true,
+          "columns": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "caption": "January 2027",
+          "visible": false,
+          "columns": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "caption": "February 2027",
+          "visible": false,
+          "columns": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        }
+      ],
+      "screenshot": "discovery/classic/screenshots/component-calendar.png",
+      "locators": [
+        {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"calendar\"]')",
+          "selector": "[data-cmp-hook=\"calendar\"]",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "data",
+          "playwright": "locator('div[data-cmp-hook=\"calendar\"]')",
+          "selector": "div[data-cmp-hook=\"calendar\"]",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "css",
+          "playwright": "locator('div.cmp-calendar')",
+          "selector": "div.cmp-calendar",
+          "count": 1,
+          "unique": true
+        }
+      ],
+      "best": {
+        "strategy": "data",
+        "playwright": "locator('[data-cmp-hook=\"calendar\"]')",
+        "selector": "[data-cmp-hook=\"calendar\"]",
+        "count": 1,
+        "unique": true
+      }
+    },
+    {
+      "kind": "filter",
+      "name": null,
+      "heading": null,
+      "sectionHeading": "All events",
+      "role": null,
+      "roleDescription": null,
+      "describedBy": null,
+      "focusable": false,
+      "controls": [
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "All events",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'All events', exact: true })",
+              "role": "button",
+              "name": "All events",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-category=\"all\"]')",
+              "selector": "[data-category=\"all\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-category=\"all\"]')",
+              "selector": "button[data-category=\"all\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-category=\"all\"][data-cmp-hook=\"filter-button\"]')",
+              "selector": "[data-category=\"all\"][data-cmp-hook=\"filter-button\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"filter-button\"]')",
+              "selector": "[data-cmp-hook=\"filter-button\"]",
+              "count": 5,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"filter-button\"]')",
+              "selector": "button[data-cmp-hook=\"filter-button\"]",
+              "count": 5,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-filter__button')",
+              "selector": "button.cmp-filter__button",
+              "count": 5,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'All events', exact: true })",
+            "role": "button",
+            "name": "All events",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Workshops",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Workshops', exact: true })",
+              "role": "button",
+              "name": "Workshops",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-category=\"workshop\"]')",
+              "selector": "button[data-category=\"workshop\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-category=\"workshop\"][data-cmp-hook=\"filter-button\"]')",
+              "selector": "[data-category=\"workshop\"][data-cmp-hook=\"filter-button\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-category=\"workshop\"]')",
+              "selector": "[data-category=\"workshop\"]",
+              "count": 3,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"filter-button\"]')",
+              "selector": "[data-cmp-hook=\"filter-button\"]",
+              "count": 5,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"filter-button\"]')",
+              "selector": "button[data-cmp-hook=\"filter-button\"]",
+              "count": 5,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-filter__button')",
+              "selector": "button.cmp-filter__button",
+              "count": 5,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Workshops', exact: true })",
+            "role": "button",
+            "name": "Workshops",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Webinars",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Webinars', exact: true })",
+              "role": "button",
+              "name": "Webinars",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-category=\"webinar\"]')",
+              "selector": "button[data-category=\"webinar\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-category=\"webinar\"][data-cmp-hook=\"filter-button\"]')",
+              "selector": "[data-category=\"webinar\"][data-cmp-hook=\"filter-button\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-category=\"webinar\"]')",
+              "selector": "[data-category=\"webinar\"]",
+              "count": 4,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"filter-button\"]')",
+              "selector": "[data-cmp-hook=\"filter-button\"]",
+              "count": 5,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"filter-button\"]')",
+              "selector": "button[data-cmp-hook=\"filter-button\"]",
+              "count": 5,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-filter__button')",
+              "selector": "button.cmp-filter__button",
+              "count": 5,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Webinars', exact: true })",
+            "role": "button",
+            "name": "Webinars",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Open house",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Open house', exact: true })",
+              "role": "button",
+              "name": "Open house",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-category=\"open-house\"]')",
+              "selector": "button[data-category=\"open-house\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-category=\"open-house\"][data-cmp-hook=\"filter-button\"]')",
+              "selector": "[data-category=\"open-house\"][data-cmp-hook=\"filter-button\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-category=\"open-house\"]')",
+              "selector": "[data-category=\"open-house\"]",
+              "count": 3,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"filter-button\"]')",
+              "selector": "[data-cmp-hook=\"filter-button\"]",
+              "count": 5,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"filter-button\"]')",
+              "selector": "button[data-cmp-hook=\"filter-button\"]",
+              "count": 5,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-filter__button')",
+              "selector": "button.cmp-filter__button",
+              "count": 5,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Open house', exact: true })",
+            "role": "button",
+            "name": "Open house",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Community",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Community', exact: true })",
+              "role": "button",
+              "name": "Community",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-category=\"community\"]')",
+              "selector": "button[data-category=\"community\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-category=\"community\"][data-cmp-hook=\"filter-button\"]')",
+              "selector": "[data-category=\"community\"][data-cmp-hook=\"filter-button\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-category=\"community\"]')",
+              "selector": "[data-category=\"community\"]",
+              "count": 3,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"filter-button\"]')",
+              "selector": "[data-cmp-hook=\"filter-button\"]",
+              "count": 5,
+              "unique": false
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"filter-button\"]')",
+              "selector": "button[data-cmp-hook=\"filter-button\"]",
+              "count": 5,
+              "unique": false
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-filter__button')",
+              "selector": "button.cmp-filter__button",
+              "count": 5,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Community', exact: true })",
+            "role": "button",
+            "name": "Community",
+            "count": 1,
+            "unique": true
+          }
+        }
+      ],
+      "liveRegions": [
+        {
+          "role": "status",
+          "ariaLive": null,
+          "text": "Showing all 9 events.",
+          "locators": [
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"filter-status\"]')",
+              "selector": "[data-cmp-hook=\"filter-status\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('p[data-cmp-hook=\"filter-status\"]')",
+              "selector": "p[data-cmp-hook=\"filter-status\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('p.cmp-filter__status')",
+              "selector": "p.cmp-filter__status",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"filter-status\"]')",
+            "selector": "[data-cmp-hook=\"filter-status\"]",
+            "count": 1,
+            "unique": true
+          }
+        }
+      ],
+      "counts": {
+        "slides": 0,
+        "visibleSlides": 0,
+        "listItems": 0,
+        "tables": 0,
+        "visibleTables": 0,
+        "images": 0,
+        "videos": 0,
+        "links": 0
+      },
+      "slides": [],
+      "tables": [],
+      "screenshot": "discovery/classic/screenshots/component-filter.png",
+      "locators": [
+        {
+          "strategy": "css",
+          "playwright": "locator('div.cmp-filter')",
+          "selector": "div.cmp-filter",
+          "count": 1,
+          "unique": true
+        }
+      ],
+      "best": {
+        "strategy": "css",
+        "playwright": "locator('div.cmp-filter')",
+        "selector": "div.cmp-filter",
+        "count": 1,
+        "unique": true
+      }
+    },
+    {
+      "kind": "list",
+      "name": null,
+      "heading": "Rooftop Solar 101",
+      "sectionHeading": "All events",
+      "role": "list",
+      "roleDescription": null,
+      "describedBy": null,
+      "focusable": false,
+      "controls": [],
+      "liveRegions": [],
+      "counts": {
+        "slides": 0,
+        "visibleSlides": 0,
+        "listItems": 9,
+        "tables": 0,
+        "visibleTables": 0,
+        "images": 9,
+        "videos": 0,
+        "links": 0
+      },
+      "slides": [],
+      "tables": [],
+      "screenshot": "discovery/classic/screenshots/component-list.png",
+      "locators": [
+        {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"event-list\"]')",
+          "selector": "[data-cmp-hook=\"event-list\"]",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "data",
+          "playwright": "locator('ul[data-cmp-hook=\"event-list\"]')",
+          "selector": "ul[data-cmp-hook=\"event-list\"]",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "css",
+          "playwright": "locator('ul.cmp-list')",
+          "selector": "ul.cmp-list",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "css",
+          "playwright": "locator('ul.cmp-event-list')",
+          "selector": "ul.cmp-event-list",
+          "count": 1,
+          "unique": true
+        }
+      ],
+      "best": {
+        "strategy": "data",
+        "playwright": "locator('[data-cmp-hook=\"event-list\"]')",
+        "selector": "[data-cmp-hook=\"event-list\"]",
+        "count": 1,
+        "unique": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "discovery/classic/screenshots/page.png",
+      "label": "Full page",
+      "phase": "page",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/component-carousel.png",
+      "label": "Component: Featured events",
+      "phase": "components",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/component-calendar.png",
+      "label": "Component: December 2026",
+      "phase": "components",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/component-filter.png",
+      "label": "Component: filter",
+      "phase": "components",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/component-list.png",
+      "label": "Component: Rooftop Solar 101",
+      "phase": "components",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/viewport-390x844.png",
+      "label": "Viewport 390×844",
+      "phase": "responsive",
+      "fullPage": true
+    }
+  ],
+  "session": {
+    "dir": "discovery/classic/",
+    "calls": 22,
+    "failedCalls": 0,
+    "callLog": "discovery/classic/calls.json",
+    "mcpLog": "discovery/classic/session-1797049771007/session.md",
+    "traces": [
+      "discovery/classic/traces/trace-1797049771014.trace",
+      "discovery/classic/traces/trace-1797049771014.network"
+    ],
+    "snapshots": [
+      "discovery/classic/snapshots/page.yml"
+    ]
+  },
+  "warnings": []
+}

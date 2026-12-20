@@ -29,8 +29,8 @@ Everything targets a **fictional demo website** that ships in this repo. There i
 | M2 | Samples generator + ingest parsers + unit tests | ✅ Done |
 | M3 | MCP client + deterministic discovery | ✅ Done |
 | M4 | LM Studio client + agent loop with guardrails | ✅ Done |
-| M5 | Contract builder + schema + LLM/rule mapping | ⏳ Next |
-| M6 | Codegen, generic suites, audits, reporter, coverage gate | |
+| M5 | Contract builder + schema + LLM/rule mapping | ✅ Done |
+| M6 | Codegen, generic suites, audits, reporter, coverage gate | ⏳ Next |
 | M7 | API server + SQLite + job queue + live streams | |
 | M8 | React UI (live agent view, contract review, run console, reports) | |
 | M9 | Polish, seed data, CI | |
@@ -240,7 +240,8 @@ from `.env` (see `.env.example`): `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `L
 Each test case is routed first, without the model:
 
 - **Manual**: needs something the browser can't reach (a design file, the CMS, a mailbox, a CRM, a real device or
-  screen reader). Status `manual` with the reason.
+  screen reader) or a person's judgement (brand guidelines, a storyboard, captions against the voice-over). Status
+  `manual` with the reason.
 - **Audit**: covered by the generic audits of M6 (accessibility scan, SEO/meta, performance, broken links,
   analytics). Status `unverified` with the reason, until then.
 - **Agent**: everything else. With `--tc`, the named test cases always go to the agent.
@@ -304,6 +305,49 @@ Tried with Qwen2.5-7B-Instruct (Q4_K_M, context 16384) on NHS-001. `npm run test
 loop without LM Studio: a scripted OpenAI-compatible fake model drives the real MCP server, browser and demo site,
 including a rejected invented answer and a blocked step-guard call.
 
+## Contract: evidence + test cases → `contract.<theme>.json`
+
+```powershell
+npm run contract:samples                          # build every item, both themes (rules + LM Studio if it is up)
+npm run contract -- build NHS-001 --no-llm        # one item, rules only
+npm run contract -- show NHS-001                  # checks, test-case mapping, review items (classic)
+npm run contract -- approve NHS-001 --by "QA lead"   # approve both themes
+npm run contract:check                            # validate every contract against today's evidence
+```
+
+The contract is the reviewed plan the generated suite (M6) will follow. It is built from `ingest.json`,
+`evidence.<theme>.json` and, when present, `agent.<theme>.json`, and validated with ajv against
+`contract.schema.json` plus the rules a schema cannot express.
+
+1. **Check catalogue, from evidence only**: page load, field presence, hidden/disabled fields, dropdown options,
+   the required-error matrix (per step for multi-step forms), each invalid-value probe with the message it showed,
+   max lengths, dependencies, step navigation, success, the OTP cases, error accessibility, reset after Back/reload,
+   component state, and the page audits. Every expectation carries `verified` and its `source` (`evidence`,
+   `agent`, `sheet`, `brd`). A check is verified only when every expectation in it was seen on the page.
+2. **Each test case is mapped** to checks, or to `manual` / `unverified` with a reason. Nothing is dropped:
+   every test case of the sheet appears exactly once. A test case is `automated` only through verified checks.
+   When it needs something discovery did not observe (a city list for another state, the carousel after Next, focus),
+   it gets a check with the expectation marked unverified, and the reason names what is missing and how to get it
+   (usually: run the agent for that test case).
+3. **Rules first, the model second**. Rules map test cases deterministically, which is the whole mapping when
+   LM Studio is off. With LM Studio up, the model proposes a mapping per test case under `response_format:
+   json_schema`, where the check ids are an enum of the real ids, so it cannot name a check that does not exist.
+   Answers are validated with ajv, with one retry. A confident rule mapping is kept and any disagreement is
+   listed for review; where no rule matched, the model's proposal is used, but still only through verified checks.
+4. **Agent results count only when they were checked**: a `pass` from the agent with no rejected answer and no
+   unseen text can verify a component action (source `agent`, listed for review).
+5. **Review items** for the person approving: the sheet's text differs from the page's (the contract uses the
+   page's text, never the sheet's), options differ, something was not observed, a BRD field is not on the page,
+   the model disagrees, the agent failed, discovery ran with bug switches on.
+
+**Approval**: `approve` validates the contract again and records who, when, and a sha256 hash of the content.
+Any later change voids it (`contract:check` reports it), and `build` refuses to overwrite an approved contract
+without `--force`: it says "kept: it is approved" and exits 0 (keeping it is not a failure). Codegen (M6) will read approved contracts only.
+
+Rules-only result on the samples (classic): NHS-001 16 automated / 1 unverified / 3 manual; NHS-002 23 / 1 / 4;
+NHS-003 13 / 5 / 2; NHS-004 6 / 10 / 2; NHS-005 4 / 9 / 3. Most of the unverified ones are component actions
+(carousel, filter, video controls) waiting for an agent run.
+
 ## Scripts
 
 All scripts run from the repo root and work in PowerShell.
@@ -324,7 +368,11 @@ All scripts run from the repo root and work in PowerShell.
 | `npm run llm:health` | Check LM Studio: reachable, models, the model that will be used (`--strict` exits 1 when off) |
 | `npm run agent -- <id> (--tc TC_001[,TC_002] \| --auto) [--theme X] [--headed] [--no-llm]` | Run test cases with the LLM agent → `agent.<theme>.json` |
 | `npm run test:agent-e2e` | Agent end to end: real MCP, browser and demo site with a scripted fake model |
-| `npm test` | Unit tests (parsers, messy-input cases, golden `ingest.json` files, sample reproducibility, discovery helpers, LLM client, agent loop and guardrails) |
+| `npm run contract:samples` | Build `contract.<theme>.json` for every item, both themes (`--no-llm` for rules only) |
+| `npm run contract -- build\|show\|check\|approve <id> [--theme X] [--no-llm] [--force] [--by "name"]` | Build, print, validate or approve one item's contract |
+| `npm run contract:check` | Validate every contract against the current ingest and evidence (approval hash included) |
+| `npm run fixtures:evidence -w @qa-studio/engine` | Copy each sample's classic evidence into the contract test fixtures (after discovery changes) |
+| `npm test` | Unit tests (parsers, messy-input cases, golden `ingest.json` files, sample reproducibility, discovery helpers, LLM client, agent loop and guardrails, contract builder on real evidence) |
 | `npm run typecheck` | TypeScript check of every workspace |
 | `npm run media` | Re-generate the banner video and poster with ffmpeg (already committed) |
 
@@ -354,9 +402,11 @@ packages/
     src/discovery/  deterministic discovery: in-page helper, form and page flows, values, locators, evidence schema
     src/llm/        LM Studio client (OpenAI-compatible): config from .env, health check, tool calls, cache
     src/agent/      per-test-case agent: routing, prompts, tool allowlist, snapshot trimming, loop, answer check, schema
+    src/contract/   contract builder: check catalogue, rule and LLM mapping, validation, approval, schema
     src/cli/        command-line entry points
     samples/        sample generator: data/ (one file per item), docx and xlsx writers
-    test/           unit tests, golden/ ingest.json files, helpers/ (fake OpenAI server), e2e/ (agent end to end)
+    test/           unit tests, golden/ ingest.json files, fixtures/evidence/ (discovery output for the contract
+                    tests), helpers/ (fake OpenAI server), e2e/ (agent end to end)
 samples/          generated BRDs + test-case sheets (committed)
 workspace/        generated artifacts, git-ignored
 ```

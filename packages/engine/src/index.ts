@@ -20,3 +20,7 @@ export { runAgent, validateAgentEvidence } from './agent/run.js';
 export type { AgentRunEvent, AgentRunOptions } from './agent/run.js';
 export { routeTestCase } from './agent/prompt.js';
 export type * from './agent/types.js';
+export { approveContract, buildContract, ContractApprovedError, loadSources } from './contract/build.js';
+export type { BuildOptions, ContractEvent } from './contract/build.js';
+export { checkContract, contractHash, ContractSchemaError, schemaErrors, validateContractSchema } from './contract/validate.js';
+export type * from './contract/types.js';

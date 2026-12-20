@@ -1,0 +1,2655 @@
+{
+  "schemaVersion": 1,
+  "itemId": "NHS-002_service-enquiry",
+  "kind": "form",
+  "theme": "classic",
+  "baseUrl": "http://localhost:4000",
+  "path": "/service-enquiry",
+  "url": "http://localhost:4000/service-enquiry?theme=classic",
+  "generatedAt": "2026-12-12T04:24:36.978Z",
+  "durationMs": 124906,
+  "mode": "deterministic",
+  "tool": {
+    "mcp": {
+      "package": "@playwright/mcp",
+      "version": "0.0.87"
+    },
+    "browser": "chromium",
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    }
+  },
+  "site": {
+    "bugsOn": []
+  },
+  "page": {
+    "url": "http://localhost:4000/service-enquiry?theme=classic",
+    "title": "Get a free solar quote | Nimbus Home Services",
+    "lang": "en-IN",
+    "meta": {
+      "description": "Request a free rooftop solar quote. Tell us about your home and bill and we will call you back.",
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "charset": "UTF-8",
+      "canonical": null,
+      "favicon": "http://localhost:4000/img/favicon.svg",
+      "social": {
+        "og:title": "Get a free solar quote | Nimbus Home Services",
+        "og:type": "website"
+      }
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Get a free solar quote",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Verify your mobile number",
+        "visible": false,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Thank you! Your enquiry is confirmed.",
+        "visible": false,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Company",
+        "visible": true,
+        "landmark": "contentinfo"
+      },
+      {
+        "level": 2,
+        "text": "Legal",
+        "visible": true,
+        "landmark": "contentinfo"
+      },
+      {
+        "level": 2,
+        "text": "Site theme",
+        "visible": true,
+        "landmark": "contentinfo"
+      }
+    ],
+    "landmarks": [
+      {
+        "role": "banner",
+        "name": null
+      },
+      {
+        "role": "navigation",
+        "name": "Main"
+      },
+      {
+        "role": "main",
+        "name": null
+      },
+      {
+        "role": "form",
+        "name": "Solar quote enquiry"
+      },
+      {
+        "role": "form",
+        "name": "Verify your mobile number"
+      },
+      {
+        "role": "contentinfo",
+        "name": null
+      }
+    ],
+    "skipLink": {
+      "text": "Skip to main content",
+      "href": "#main-content",
+      "targetFound": true,
+      "first": true
+    },
+    "links": [
+      {
+        "text": "Skip to main content",
+        "href": "#main-content",
+        "url": "http://localhost:4000/service-enquiry?theme=classic#main-content",
+        "internal": true,
+        "landmark": null,
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Nimbus Home Services",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "banner",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Home",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Get a solar quote",
+        "href": "/service-enquiry",
+        "url": "http://localhost:4000/service-enquiry",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Book a visit",
+        "href": "/booking",
+        "url": "http://localhost:4000/booking",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Events",
+        "href": "/events",
+        "url": "http://localhost:4000/events",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 2,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Contact us",
+        "href": "/contact",
+        "url": "http://localhost:4000/contact",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 2,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Back to the home page",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "About us",
+        "href": "/about",
+        "url": "http://localhost:4000/about",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Our story in 12 seconds",
+        "href": "/video-banner",
+        "url": "http://localhost:4000/video-banner",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Privacy policy",
+        "href": "/privacy",
+        "url": "http://localhost:4000/privacy",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Terms of use",
+        "href": "/terms",
+        "url": "http://localhost:4000/terms",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Classic theme",
+        "href": "?theme=classic",
+        "url": "http://localhost:4000/service-enquiry?theme=classic",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Modern theme",
+        "href": "?theme=modern",
+        "url": "http://localhost:4000/service-enquiry?theme=modern",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      }
+    ],
+    "images": [],
+    "media": [],
+    "console": [],
+    "failedRequests": [],
+    "performance": {
+      "domContentLoadedMs": 19,
+      "loadMs": 55,
+      "transferKb": 15,
+      "resources": 3
+    },
+    "responsive": [
+      {
+        "width": 390,
+        "height": 844,
+        "screenshot": "discovery/classic/screenshots/viewport-390x844.png",
+        "horizontalScroll": false
+      }
+    ]
+  },
+  "form": {
+    "name": "Solar quote enquiry",
+    "id": "enquiry",
+    "multiStep": false,
+    "steps": [
+      {
+        "index": 0,
+        "title": "",
+        "fields": [
+          "customerType",
+          "fullName",
+          "email",
+          "mobile",
+          "state",
+          "city",
+          "service",
+          "monthlyBill",
+          "hasReferral",
+          "referralCode",
+          "captcha",
+          "consent"
+        ],
+        "next": null,
+        "back": null,
+        "advanced": null,
+        "locators": [],
+        "best": null
+      }
+    ],
+    "fields": [
+      {
+        "key": "customerType",
+        "name": "./customerType",
+        "label": "I am a",
+        "kind": "radio",
+        "inputType": "radio",
+        "role": "group",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": [
+          {
+            "value": "homeowner",
+            "label": "Homeowner",
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('radio', { name: 'Homeowner', exact: true })",
+                "role": "radio",
+                "name": "Homeowner",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "label",
+                "playwright": "getByLabel('Homeowner', { exact: true })",
+                "name": "Homeowner",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "name",
+                "playwright": "locator('input[name=\"./customerType\"][value=\"homeowner\"]')",
+                "selector": "input[name=\"./customerType\"][value=\"homeowner\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('input.cmp-form-options__field')",
+                "selector": "input.cmp-form-options__field",
+                "count": 5,
+                "unique": false
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('radio', { name: 'Homeowner', exact: true })",
+              "role": "radio",
+              "name": "Homeowner",
+              "count": 1,
+              "unique": true
+            }
+          },
+          {
+            "value": "business",
+            "label": "Business",
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('radio', { name: 'Business', exact: true })",
+                "role": "radio",
+                "name": "Business",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "label",
+                "playwright": "getByLabel('Business', { exact: true })",
+                "name": "Business",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "name",
+                "playwright": "locator('input[name=\"./customerType\"][value=\"business\"]')",
+                "selector": "input[name=\"./customerType\"][value=\"business\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('input.cmp-form-options__field')",
+                "selector": "input.cmp-form-options__field",
+                "count": 5,
+                "unique": false
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('radio', { name: 'Business', exact: true })",
+              "role": "radio",
+              "name": "Business",
+              "count": 1,
+              "unique": true
+            }
+          },
+          {
+            "value": "society",
+            "label": "Housing society",
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('radio', { name: 'Housing society', exact: true })",
+                "role": "radio",
+                "name": "Housing society",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "label",
+                "playwright": "getByLabel('Housing society', { exact: true })",
+                "name": "Housing society",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "name",
+                "playwright": "locator('input[name=\"./customerType\"][value=\"society\"]')",
+                "selector": "input[name=\"./customerType\"][value=\"society\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('input.cmp-form-options__field')",
+                "selector": "input.cmp-form-options__field",
+                "count": 5,
+                "unique": false
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('radio', { name: 'Housing society', exact: true })",
+              "role": "radio",
+              "name": "Housing society",
+              "count": 1,
+              "unique": true
+            }
+          }
+        ],
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please select a customer type."
+        },
+        "messages": {
+          "required": {
+            "text": "Please select a customer type.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "homeowner",
+          "source": "options",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('group', { name: 'I am a', exact: true })",
+            "role": "group",
+            "name": "I am a",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('fieldset.cmp-form-options')",
+            "selector": "fieldset.cmp-form-options",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('fieldset.cmp-form-field')",
+            "selector": "fieldset.cmp-form-field",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('group', { name: 'I am a', exact: true })",
+          "role": "group",
+          "name": "I am a",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "fullName",
+        "name": "./fullName",
+        "label": "Full name",
+        "kind": "text",
+        "inputType": "text",
+        "role": "textbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[A-Za-z][A-Za-z .'\\-]*",
+          "minLength": 2,
+          "maxLength": 80,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": "name",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your full name.",
+          "data-cmp-constraint-message": "Please enter a name using letters only."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your full name.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "123",
+              "message": {
+                "text": "Please enter a name using letters only.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-fullname-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "minLength",
+              "value": "A",
+              "message": {
+                "text": "Please enter a name using letters only.",
+                "phase": "invalid:minLength",
+                "screenshot": "discovery/classic/screenshots/invalid-fullname-minlength.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "Asha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha ",
+              "message": null,
+              "acceptedLength": 80,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "Asha Patel",
+          "source": "name",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Full name', exact: true })",
+            "role": "textbox",
+            "name": "Full name",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Full name', { exact: true })",
+            "name": "Full name",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./fullName\"]')",
+            "selector": "input[name=\"./fullName\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Full name', exact: true })",
+          "role": "textbox",
+          "name": "Full name",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "email",
+        "name": "./email",
+        "label": "Email address",
+        "kind": "email",
+        "inputType": "email",
+        "role": "textbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}",
+          "minLength": null,
+          "maxLength": 120,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": "email",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your email address.",
+          "data-cmp-constraint-message": "Please enter a valid email address."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your email address.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "qa.discovery@",
+              "message": {
+                "text": "Please enter a valid email address.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-email-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "qa.discovery@example.comqa.discovery@example.comqa.discovery@example.comqa.discovery@example.comqa.discovery@example.comqa.di",
+              "message": null,
+              "acceptedLength": 120,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "qa.discovery@example.com",
+          "source": "email",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Email address', exact: true })",
+            "role": "textbox",
+            "name": "Email address",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Email address', { exact: true })",
+            "name": "Email address",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./email\"]')",
+            "selector": "input[name=\"./email\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Email address', exact: true })",
+          "role": "textbox",
+          "name": "Email address",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "mobile",
+        "name": "./mobile",
+        "label": "Mobile number",
+        "kind": "tel",
+        "inputType": "tel",
+        "role": "textbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[6-9][0-9]{9}",
+          "minLength": null,
+          "maxLength": 10,
+          "min": null,
+          "max": null,
+          "inputMode": "numeric",
+          "autocomplete": "tel-national",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": "10-digit mobile number, without +91.",
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your mobile number.",
+          "data-cmp-constraint-message": "Please enter a valid 10-digit mobile number."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your mobile number.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "12345",
+              "message": {
+                "text": "Please enter a valid 10-digit mobile number.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-mobile-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "987654321098765",
+              "message": null,
+              "acceptedLength": 10,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "9876543210",
+          "source": "phone",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Mobile number', exact: true })",
+            "role": "textbox",
+            "name": "Mobile number",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Mobile number', { exact: true })",
+            "name": "Mobile number",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./mobile\"]')",
+            "selector": "input[name=\"./mobile\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Mobile number', exact: true })",
+          "role": "textbox",
+          "name": "Mobile number",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "state",
+        "name": "./state",
+        "label": "State",
+        "kind": "select",
+        "inputType": "select",
+        "role": "combobox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": [
+          {
+            "value": "",
+            "label": "Select a state"
+          },
+          {
+            "value": "GJ",
+            "label": "Gujarat"
+          },
+          {
+            "value": "MH",
+            "label": "Maharashtra"
+          },
+          {
+            "value": "KA",
+            "label": "Karnataka"
+          },
+          {
+            "value": "TN",
+            "label": "Tamil Nadu"
+          },
+          {
+            "value": "RJ",
+            "label": "Rajasthan"
+          }
+        ],
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please select your state."
+        },
+        "messages": {
+          "required": {
+            "text": "Please select your state.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "GJ",
+          "source": "options",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('combobox', { name: 'State', exact: true })",
+            "role": "combobox",
+            "name": "State",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('State', { exact: true })",
+            "name": "State",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('select[name=\"./state\"]')",
+            "selector": "select[name=\"./state\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('select.cmp-form-options__field')",
+            "selector": "select.cmp-form-options__field",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('combobox', { name: 'State', exact: true })",
+          "role": "combobox",
+          "name": "State",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "city",
+        "name": "./city",
+        "label": "City",
+        "kind": "select",
+        "inputType": "select",
+        "role": "combobox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": [
+          {
+            "value": "",
+            "label": "Select a city"
+          }
+        ],
+        "hint": "Choose a state first.",
+        "initial": {
+          "visible": true,
+          "enabled": false
+        },
+        "conditional": {
+          "controller": "state",
+          "effect": "enabled",
+          "when": "select GJ"
+        },
+        "messageAttributes": {
+          "data-cmp-required-message": "Please select your city."
+        },
+        "messages": {
+          "required": {
+            "text": "Please select your city.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required-revealed.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "ahmedabad",
+          "source": "options",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('combobox', { name: 'City', exact: true })",
+            "role": "combobox",
+            "name": "City",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('City', { exact: true })",
+            "name": "City",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('select[name=\"./city\"]')",
+            "selector": "select[name=\"./city\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('select.cmp-form-options__field')",
+            "selector": "select.cmp-form-options__field",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('combobox', { name: 'City', exact: true })",
+          "role": "combobox",
+          "name": "City",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "service",
+        "name": "./service",
+        "label": "Service needed",
+        "kind": "select",
+        "inputType": "select",
+        "role": "combobox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": [
+          {
+            "value": "",
+            "label": "Select a service"
+          },
+          {
+            "value": "solar-install",
+            "label": "Rooftop solar installation"
+          },
+          {
+            "value": "battery",
+            "label": "Home battery storage"
+          },
+          {
+            "value": "solar-cleaning",
+            "label": "Solar panel cleaning"
+          },
+          {
+            "value": "roof-repair",
+            "label": "Roof repair and waterproofing"
+          },
+          {
+            "value": "electrical",
+            "label": "Electrical repairs"
+          },
+          {
+            "value": "plumbing",
+            "label": "Plumbing"
+          }
+        ],
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please choose a service."
+        },
+        "messages": {
+          "required": {
+            "text": "Please choose a service.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "solar-install",
+          "source": "options",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('combobox', { name: 'Service needed', exact: true })",
+            "role": "combobox",
+            "name": "Service needed",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Service needed', { exact: true })",
+            "name": "Service needed",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('select[name=\"./service\"]')",
+            "selector": "select[name=\"./service\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('select.cmp-form-options__field')",
+            "selector": "select.cmp-form-options__field",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('combobox', { name: 'Service needed', exact: true })",
+          "role": "combobox",
+          "name": "Service needed",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "monthlyBill",
+        "name": "./monthlyBill",
+        "label": "Average monthly electricity bill (₹)",
+        "kind": "number",
+        "inputType": "number",
+        "role": "spinbutton",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": "500",
+          "max": "100000",
+          "inputMode": "numeric",
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": null,
+        "hint": "Between 500 and 100000.",
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your average monthly bill.",
+          "data-cmp-constraint-message": "Enter an amount between 500 and 100000."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your average monthly bill.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "min",
+              "value": "499",
+              "message": {
+                "text": "Enter an amount between 500 and 100000.",
+                "phase": "invalid:min",
+                "screenshot": "discovery/classic/screenshots/invalid-monthlybill-min.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "max",
+              "value": "100001",
+              "message": {
+                "text": "Enter an amount between 500 and 100000.",
+                "phase": "invalid:max",
+                "screenshot": "discovery/classic/screenshots/invalid-monthlybill-max.png"
+              },
+              "outcome": "error"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "2500",
+          "source": "range",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('spinbutton', { name: 'Average monthly electricity bill (₹)', exact: true })",
+            "role": "spinbutton",
+            "name": "Average monthly electricity bill (₹)",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Average monthly electricity bill (₹)', { exact: true })",
+            "name": "Average monthly electricity bill (₹)",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./monthlyBill\"]')",
+            "selector": "input[name=\"./monthlyBill\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('spinbutton', { name: 'Average monthly electricity bill (₹)', exact: true })",
+          "role": "spinbutton",
+          "name": "Average monthly electricity bill (₹)",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "hasReferral",
+        "name": "./hasReferral",
+        "label": "I have a referral code",
+        "kind": "checkbox",
+        "inputType": "checkbox",
+        "role": "checkbox",
+        "step": null,
+        "required": false,
+        "requiredSource": "none",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {},
+        "messages": {
+          "required": null,
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "checked",
+          "source": "checkbox",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('checkbox', { name: 'I have a referral code', exact: true })",
+            "role": "checkbox",
+            "name": "I have a referral code",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('I have a referral code', { exact: true })",
+            "name": "I have a referral code",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./hasReferral\"]')",
+            "selector": "input[name=\"./hasReferral\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"referral-toggle\"]')",
+            "selector": "[data-cmp-hook=\"referral-toggle\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('input[data-cmp-hook=\"referral-toggle\"]')",
+            "selector": "input[data-cmp-hook=\"referral-toggle\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-options__field')",
+            "selector": "input.cmp-form-options__field",
+            "count": 5,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('checkbox', { name: 'I have a referral code', exact: true })",
+          "role": "checkbox",
+          "name": "I have a referral code",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "referralCode",
+        "name": "./referralCode",
+        "label": "Referral code",
+        "kind": "text",
+        "inputType": "text",
+        "role": "textbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[A-Z]{3}-[0-9]{4}",
+          "minLength": null,
+          "maxLength": 8,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": null,
+        "hint": "For example SUN-1234.",
+        "initial": {
+          "visible": false,
+          "enabled": true
+        },
+        "conditional": {
+          "controller": "hasReferral",
+          "effect": "shown",
+          "when": "check checked"
+        },
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your referral code.",
+          "data-cmp-constraint-message": "Please enter a valid referral code, for example SUN-1234."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your referral code.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required-revealed.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "123",
+              "message": {
+                "text": "Please enter a valid referral code, for example SUN-1234.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-referralcode-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "AAA-0000AAA-0",
+              "message": null,
+              "acceptedLength": 8,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "AAA-0000",
+          "source": "pattern",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Referral code', exact: true })",
+            "role": "textbox",
+            "name": "Referral code",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Referral code', { exact: true })",
+            "name": "Referral code",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./referralCode\"]')",
+            "selector": "input[name=\"./referralCode\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Referral code', exact: true })",
+          "role": "textbox",
+          "name": "Referral code",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "captcha",
+        "name": "./captcha",
+        "label": "Enter the characters shown",
+        "kind": "text",
+        "inputType": "text",
+        "role": "textbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": 5,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": "off",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": "Code: 7K3QX",
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter the characters shown.",
+          "data-cmp-constraint-message": "The characters you entered do not match. Please try again."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter the characters shown.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "maxLength",
+              "value": "7K3QX7K3QX",
+              "message": null,
+              "acceptedLength": 5,
+              "outcome": "truncated"
+            }
+          ],
+          "server": [
+            {
+              "text": "The characters you entered do not match. Please try again.",
+              "phase": "server",
+              "screenshot": "discovery/classic/screenshots/server-captcha.png",
+              "value": "AAAAA"
+            }
+          ]
+        },
+        "validValue": {
+          "value": "7K3QX",
+          "source": "hint",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": "captcha",
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Enter the characters shown', exact: true })",
+            "role": "textbox",
+            "name": "Enter the characters shown",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Enter the characters shown', { exact: true })",
+            "name": "Enter the characters shown",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./captcha\"]')",
+            "selector": "input[name=\"./captcha\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Enter the characters shown', exact: true })",
+          "role": "textbox",
+          "name": "Enter the characters shown",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "consent",
+        "name": "./consent",
+        "label": "I agree to receive a call about my solar quote and accept the privacy policy.",
+        "kind": "checkbox",
+        "inputType": "checkbox",
+        "role": "checkbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please accept the terms to continue."
+        },
+        "messages": {
+          "required": {
+            "text": "Please accept the terms to continue.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "checked",
+          "source": "checkbox",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('checkbox', { name: 'I agree to receive a call about my solar quote and accept the privacy policy.', exact: true })",
+            "role": "checkbox",
+            "name": "I agree to receive a call about my solar quote and accept the privacy policy.",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('I agree to receive a call about my solar quote and accept the privacy policy.', { exact: true })",
+            "name": "I agree to receive a call about my solar quote and accept the privacy policy.",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./consent\"]')",
+            "selector": "input[name=\"./consent\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-options__field')",
+            "selector": "input.cmp-form-options__field",
+            "count": 5,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('checkbox', { name: 'I agree to receive a call about my solar quote and accept the privacy policy.', exact: true })",
+          "role": "checkbox",
+          "name": "I agree to receive a call about my solar quote and accept the privacy policy.",
+          "count": 1,
+          "unique": true
+        }
+      }
+    ],
+    "submit": {
+      "name": "Continue",
+      "type": "submit",
+      "disabled": false,
+      "visible": true,
+      "step": null,
+      "withinStep": null,
+      "locators": [
+        {
+          "strategy": "role",
+          "playwright": "getByRole('button', { name: 'Continue', exact: true })",
+          "role": "button",
+          "name": "Continue",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "css",
+          "playwright": "locator('button.cmp-button')",
+          "selector": "button.cmp-button",
+          "count": 3,
+          "unique": false
+        }
+      ],
+      "best": {
+        "strategy": "role",
+        "playwright": "getByRole('button', { name: 'Continue', exact: true })",
+        "role": "button",
+        "name": "Continue",
+        "count": 1,
+        "unique": true
+      }
+    },
+    "buttons": [
+      {
+        "name": "Continue",
+        "type": "submit",
+        "disabled": false,
+        "visible": true,
+        "step": null,
+        "withinStep": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Continue', exact: true })",
+            "role": "button",
+            "name": "Continue",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('button.cmp-button')",
+            "selector": "button.cmp-button",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('button', { name: 'Continue', exact: true })",
+          "role": "button",
+          "name": "Continue",
+          "count": 1,
+          "unique": true
+        }
+      }
+    ],
+    "errorDisplay": {
+      "ariaInvalid": true,
+      "describedBy": true,
+      "wrapperErrorClass": "cmp-form-field--error",
+      "messageClass": "cmp-form-field__error",
+      "alert": {
+        "locators": [
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"form-alert\"]')",
+            "selector": "[data-cmp-hook=\"form-alert\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-cmp-hook=\"form-alert\"]')",
+            "selector": "div[data-cmp-hook=\"form-alert\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('div.cmp-form__alert')",
+            "selector": "div.cmp-form__alert",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"form-alert\"]')",
+          "selector": "[data-cmp-hook=\"form-alert\"]",
+          "count": 1,
+          "unique": true
+        },
+        "messages": [
+          {
+            "text": "Please correct the 9 highlighted fields.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          {
+            "text": "Please correct the highlighted field.",
+            "phase": "server",
+            "screenshot": "discovery/classic/screenshots/server-captcha.png"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      {
+        "controller": "state",
+        "action": {
+          "kind": "select",
+          "value": "GJ"
+        },
+        "declaredBy": "data-cmp-controls",
+        "effects": [
+          {
+            "field": "city",
+            "change": "enabled",
+            "before": {
+              "visible": true,
+              "enabled": false,
+              "optionCount": 1
+            },
+            "after": {
+              "visible": true,
+              "enabled": true,
+              "optionCount": 5
+            },
+            "ms": 1487,
+            "options": [
+              {
+                "value": "",
+                "label": "Select a city"
+              },
+              {
+                "value": "ahmedabad",
+                "label": "Ahmedabad"
+              },
+              {
+                "value": "surat",
+                "label": "Surat"
+              },
+              {
+                "value": "vadodara",
+                "label": "Vadodara"
+              },
+              {
+                "value": "rajkot",
+                "label": "Rajkot"
+              }
+            ]
+          }
+        ],
+        "reverts": null
+      },
+      {
+        "controller": "hasReferral",
+        "action": {
+          "kind": "check",
+          "value": "checked"
+        },
+        "declaredBy": null,
+        "effects": [
+          {
+            "field": "referralCode",
+            "change": "shown",
+            "before": {
+              "visible": false,
+              "enabled": true,
+              "optionCount": null
+            },
+            "after": {
+              "visible": true,
+              "enabled": true,
+              "optionCount": null
+            },
+            "ms": 1051
+          }
+        ],
+        "reverts": true
+      }
+    ],
+    "success": {
+      "kind": "otp",
+      "ms": 968,
+      "url": "http://localhost:4000/service-enquiry?theme=classic",
+      "path": "/service-enquiry?theme=classic",
+      "title": "Get a free solar quote | Nimbus Home Services",
+      "h1": "Get a free solar quote",
+      "region": {
+        "locators": [
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"otp-panel\"]')",
+            "selector": "[data-cmp-hook=\"otp-panel\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-cmp-hook=\"otp-panel\"]')",
+            "selector": "div[data-cmp-hook=\"otp-panel\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('div.cmp-panel')",
+            "selector": "div.cmp-panel",
+            "count": 2,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"otp-panel\"]')",
+          "selector": "[data-cmp-hook=\"otp-panel\"]",
+          "count": 1,
+          "unique": true
+        },
+        "heading": {
+          "text": "Verify your mobile number",
+          "level": 2,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('heading', { name: 'Verify your mobile number', exact: true })",
+              "role": "heading",
+              "name": "Verify your mobile number",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('h2.cmp-panel__title')",
+              "selector": "h2.cmp-panel__title",
+              "count": 2,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('heading', { name: 'Verify your mobile number', exact: true })",
+            "role": "heading",
+            "name": "Verify your mobile number",
+            "count": 1,
+            "unique": true
+          }
+        },
+        "texts": [
+          {
+            "text": "We sent a 6-digit code to +91 ******3210.",
+            "locators": [
+              {
+                "strategy": "data",
+                "playwright": "locator('[data-cmp-hook=\"otp-message\"]')",
+                "selector": "[data-cmp-hook=\"otp-message\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('p[data-cmp-hook=\"otp-message\"]')",
+                "selector": "p[data-cmp-hook=\"otp-message\"]",
+                "count": 1,
+                "unique": true
+              }
+            ],
+            "best": {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"otp-message\"]')",
+              "selector": "[data-cmp-hook=\"otp-message\"]",
+              "count": 1,
+              "unique": true
+            }
+          }
+        ]
+      },
+      "errors": [],
+      "alerts": [],
+      "screenshot": "discovery/classic/screenshots/submit-otp.png"
+    },
+    "otp": {
+      "panel": {
+        "locators": [
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"otp-panel\"]')",
+            "selector": "[data-cmp-hook=\"otp-panel\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-cmp-hook=\"otp-panel\"]')",
+            "selector": "div[data-cmp-hook=\"otp-panel\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('div.cmp-panel')",
+            "selector": "div.cmp-panel",
+            "count": 2,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"otp-panel\"]')",
+          "selector": "[data-cmp-hook=\"otp-panel\"]",
+          "count": 1,
+          "unique": true
+        },
+        "heading": {
+          "text": "Verify your mobile number",
+          "level": 2,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('heading', { name: 'Verify your mobile number', exact: true })",
+              "role": "heading",
+              "name": "Verify your mobile number",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('h2.cmp-panel__title')",
+              "selector": "h2.cmp-panel__title",
+              "count": 2,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('heading', { name: 'Verify your mobile number', exact: true })",
+            "role": "heading",
+            "name": "Verify your mobile number",
+            "count": 1,
+            "unique": true
+          }
+        },
+        "texts": [
+          {
+            "text": "We sent a 6-digit code to +91 ******3210.",
+            "locators": [
+              {
+                "strategy": "data",
+                "playwright": "locator('[data-cmp-hook=\"otp-message\"]')",
+                "selector": "[data-cmp-hook=\"otp-message\"]",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "data",
+                "playwright": "locator('p[data-cmp-hook=\"otp-message\"]')",
+                "selector": "p[data-cmp-hook=\"otp-message\"]",
+                "count": 1,
+                "unique": true
+              }
+            ],
+            "best": {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"otp-message\"]')",
+              "selector": "[data-cmp-hook=\"otp-message\"]",
+              "count": 1,
+              "unique": true
+            }
+          }
+        ]
+      },
+      "form": {
+        "name": "Verify your mobile number",
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('form', { name: 'Verify your mobile number', exact: true })",
+            "role": "form",
+            "name": "Verify your mobile number",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"otp-form\"]')",
+            "selector": "[data-cmp-hook=\"otp-form\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('form[data-cmp-hook=\"otp-form\"]')",
+            "selector": "form[data-cmp-hook=\"otp-form\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('#otp')",
+            "selector": "#otp",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('form.cmp-form')",
+            "selector": "form.cmp-form",
+            "count": 2,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('form', { name: 'Verify your mobile number', exact: true })",
+          "role": "form",
+          "name": "Verify your mobile number",
+          "count": 1,
+          "unique": true
+        }
+      },
+      "field": {
+        "key": "otp",
+        "name": "./otp",
+        "label": "Enter the 6-digit code",
+        "kind": "text",
+        "inputType": "text",
+        "role": "textbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute",
+        "constraints": {
+          "pattern": "[0-9]{6}",
+          "minLength": null,
+          "maxLength": 6,
+          "min": null,
+          "max": null,
+          "inputMode": "numeric",
+          "autocomplete": "one-time-code",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter the 6-digit code.",
+          "data-cmp-constraint-message": "The code must be 6 digits."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter the 6-digit code.",
+            "phase": "otp:required",
+            "screenshot": "discovery/classic/screenshots/otp-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "123",
+              "message": {
+                "text": "The code must be 6 digits.",
+                "phase": "otp:invalid-format",
+                "screenshot": "discovery/classic/screenshots/otp-invalid-format.png"
+              },
+              "outcome": "error"
+            }
+          ],
+          "server": [
+            {
+              "text": "The code you entered is incorrect. Please try again.",
+              "phase": "otp:wrong",
+              "screenshot": "discovery/classic/screenshots/otp-wrong-code.png",
+              "value": "123456"
+            }
+          ]
+        },
+        "validValue": {
+          "value": "000000",
+          "source": "default 000000",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": "otp",
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Enter the 6-digit code', exact: true })",
+            "role": "textbox",
+            "name": "Enter the 6-digit code",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Enter the 6-digit code', { exact: true })",
+            "name": "Enter the 6-digit code",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./otp\"]')",
+            "selector": "input[name=\"./otp\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 7,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Enter the 6-digit code', exact: true })",
+          "role": "textbox",
+          "name": "Enter the 6-digit code",
+          "count": 1,
+          "unique": true
+        }
+      },
+      "verify": {
+        "name": "Verify",
+        "type": "submit",
+        "disabled": false,
+        "visible": true,
+        "step": null,
+        "withinStep": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Verify', exact: true })",
+            "role": "button",
+            "name": "Verify",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('button.cmp-button')",
+            "selector": "button.cmp-button",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('button', { name: 'Verify', exact: true })",
+          "role": "button",
+          "name": "Verify",
+          "count": 1,
+          "unique": true
+        }
+      },
+      "sentMessage": {
+        "text": "We sent a 6-digit code to +91 ******3210.",
+        "phase": "otp:sent",
+        "screenshot": "discovery/classic/screenshots/otp-sent.png"
+      },
+      "resend": {
+        "button": {
+          "name": "Resend code in 27s",
+          "type": "button",
+          "disabled": true,
+          "visible": true,
+          "step": null,
+          "withinStep": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Resend code in 27s', exact: true })",
+              "role": "button",
+              "name": "Resend code in 27s",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"otp-resend\"]')",
+              "selector": "[data-cmp-hook=\"otp-resend\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"otp-resend\"]')",
+              "selector": "button[data-cmp-hook=\"otp-resend\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-button')",
+              "selector": "button.cmp-button",
+              "count": 3,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Resend code in 27s', exact: true })",
+            "role": "button",
+            "name": "Resend code in 27s",
+            "count": 1,
+            "unique": true
+          }
+        },
+        "initiallyDisabled": true,
+        "initialLabel": "Resend code in 27s",
+        "cooldownSeconds": 29,
+        "probed": true,
+        "enabledAfterMs": 26815,
+        "message": {
+          "text": "A new code has been sent to +91 ******3210.",
+          "phase": "otp:resend",
+          "screenshot": "discovery/classic/screenshots/otp-resent.png"
+        },
+        "labelAfterResend": "Resend code in 28s"
+      },
+      "probes": {
+        "required": {
+          "text": "Please enter the 6-digit code.",
+          "phase": "otp:required",
+          "screenshot": "discovery/classic/screenshots/otp-required.png"
+        },
+        "invalidFormat": {
+          "value": "123",
+          "message": {
+            "text": "The code must be 6 digits.",
+            "phase": "otp:invalid-format",
+            "screenshot": "discovery/classic/screenshots/otp-invalid-format.png"
+          }
+        },
+        "wrongCode": {
+          "value": "123456",
+          "message": {
+            "text": "The code you entered is incorrect. Please try again.",
+            "phase": "otp:wrong",
+            "screenshot": "discovery/classic/screenshots/otp-wrong-code.png"
+          },
+          "alerts": []
+        },
+        "correctCode": {
+          "source": "default 000000",
+          "accepted": true
+        }
+      },
+      "success": {
+        "kind": "inline",
+        "ms": 529,
+        "url": "http://localhost:4000/service-enquiry?theme=classic",
+        "path": "/service-enquiry?theme=classic",
+        "title": "Get a free solar quote | Nimbus Home Services",
+        "h1": "Get a free solar quote",
+        "region": {
+          "locators": [
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"success-panel\"]')",
+              "selector": "[data-cmp-hook=\"success-panel\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('div[data-cmp-hook=\"success-panel\"]')",
+              "selector": "div[data-cmp-hook=\"success-panel\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('div.cmp-panel')",
+              "selector": "div.cmp-panel",
+              "count": 2,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"success-panel\"]')",
+            "selector": "[data-cmp-hook=\"success-panel\"]",
+            "count": 1,
+            "unique": true
+          },
+          "heading": {
+            "text": "Thank you! Your enquiry is confirmed.",
+            "level": 2,
+            "locators": [
+              {
+                "strategy": "role",
+                "playwright": "getByRole('heading', { name: 'Thank you! Your enquiry is confirmed.', exact: true })",
+                "role": "heading",
+                "name": "Thank you! Your enquiry is confirmed.",
+                "count": 1,
+                "unique": true
+              },
+              {
+                "strategy": "css",
+                "playwright": "locator('h2.cmp-panel__title')",
+                "selector": "h2.cmp-panel__title",
+                "count": 2,
+                "unique": false
+              }
+            ],
+            "best": {
+              "strategy": "role",
+              "playwright": "getByRole('heading', { name: 'Thank you! Your enquiry is confirmed.', exact: true })",
+              "role": "heading",
+              "name": "Thank you! Your enquiry is confirmed.",
+              "count": 1,
+              "unique": true
+            }
+          },
+          "texts": [
+            {
+              "text": "Thanks, Asha. Your reference is NHS-ENQ-1001. A solar advisor will call you within 2 working days.",
+              "locators": [
+                {
+                  "strategy": "data",
+                  "playwright": "locator('[data-cmp-hook=\"success-text\"]')",
+                  "selector": "[data-cmp-hook=\"success-text\"]",
+                  "count": 1,
+                  "unique": true
+                },
+                {
+                  "strategy": "data",
+                  "playwright": "locator('p[data-cmp-hook=\"success-text\"]')",
+                  "selector": "p[data-cmp-hook=\"success-text\"]",
+                  "count": 1,
+                  "unique": true
+                }
+              ],
+              "best": {
+                "strategy": "data",
+                "playwright": "locator('[data-cmp-hook=\"success-text\"]')",
+                "selector": "[data-cmp-hook=\"success-text\"]",
+                "count": 1,
+                "unique": true
+              }
+            },
+            {
+              "text": "Back to the home page",
+              "locators": [],
+              "best": null
+            }
+          ]
+        },
+        "errors": [],
+        "alerts": [],
+        "screenshot": "discovery/classic/screenshots/otp-inline.png"
+      }
+    },
+    "reset": [
+      {
+        "method": "reload",
+        "url": "http://localhost:4000/service-enquiry?theme=classic",
+        "formFound": true,
+        "filledAfter": []
+      }
+    ],
+    "locators": [
+      {
+        "strategy": "role",
+        "playwright": "getByRole('form', { name: 'Solar quote enquiry', exact: true })",
+        "role": "form",
+        "name": "Solar quote enquiry",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "data",
+        "playwright": "locator('[data-cmp-hook=\"enquiry-form\"]')",
+        "selector": "[data-cmp-hook=\"enquiry-form\"]",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "data",
+        "playwright": "locator('form[data-cmp-hook=\"enquiry-form\"]')",
+        "selector": "form[data-cmp-hook=\"enquiry-form\"]",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "css",
+        "playwright": "locator('#enquiry')",
+        "selector": "#enquiry",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "css",
+        "playwright": "locator('form.cmp-form')",
+        "selector": "form.cmp-form",
+        "count": 2,
+        "unique": false
+      }
+    ],
+    "best": {
+      "strategy": "role",
+      "playwright": "getByRole('form', { name: 'Solar quote enquiry', exact: true })",
+      "role": "form",
+      "name": "Solar quote enquiry",
+      "count": 1,
+      "unique": true
+    }
+  },
+  "components": [],
+  "screenshots": [
+    {
+      "file": "discovery/classic/screenshots/page.png",
+      "label": "Full page",
+      "phase": "page",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/viewport-390x844.png",
+      "label": "Viewport 390×844",
+      "phase": "responsive",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/form-initial.png",
+      "label": "Form as loaded",
+      "phase": "inventory",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/form-required.png",
+      "label": "Errors after an empty submit (form)",
+      "phase": "required",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/dependency-state.png",
+      "label": "After changing State",
+      "phase": "dependencies",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/dependency-hasreferral.png",
+      "label": "After changing I have a referral code",
+      "phase": "dependencies",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/form-required-revealed.png",
+      "label": "Errors for revealed fields (form)",
+      "phase": "required",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-fullname-pattern.png",
+      "label": "Full name: pattern (123)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-fullname-minlength.png",
+      "label": "Full name: minLength (A)",
+      "phase": "invalid:minLength",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-email-pattern.png",
+      "label": "Email address: pattern (qa.discovery@)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-mobile-pattern.png",
+      "label": "Mobile number: pattern (12345)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-monthlybill-min.png",
+      "label": "Average monthly electricity bill (₹): min (499)",
+      "phase": "invalid:min",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-monthlybill-max.png",
+      "label": "Average monthly electricity bill (₹): max (100001)",
+      "phase": "invalid:max",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-referralcode-pattern.png",
+      "label": "Referral code: pattern (123)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/server-captcha.png",
+      "label": "Server error for Enter the characters shown",
+      "phase": "server",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/submit-otp.png",
+      "label": "Verification step after submit",
+      "phase": "success",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/otp-sent.png",
+      "label": "Verification step: code sent",
+      "phase": "otp",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/otp-required.png",
+      "label": "Verification: empty code",
+      "phase": "otp",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/otp-invalid-format.png",
+      "label": "Verification: code \"123\"",
+      "phase": "otp",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/otp-wrong-code.png",
+      "label": "Verification: wrong code 123456",
+      "phase": "otp",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/otp-resent.png",
+      "label": "Verification: code sent again",
+      "phase": "otp",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/otp-inline.png",
+      "label": "Inline message after otp",
+      "phase": "success",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/after-reload.png",
+      "label": "Form after reload",
+      "phase": "reset",
+      "fullPage": true
+    }
+  ],
+  "session": {
+    "dir": "discovery/classic/",
+    "calls": 266,
+    "failedCalls": 0,
+    "callLog": "discovery/classic/calls.json",
+    "mcpLog": "discovery/classic/session-1797049352969/session.md",
+    "traces": [
+      "discovery/classic/traces/trace-1797049352974.trace",
+      "discovery/classic/traces/trace-1797049352974.network"
+    ],
+    "snapshots": [
+      "discovery/classic/snapshots/page.yml",
+      "discovery/classic/snapshots/form-initial.yml"
+    ]
+  },
+  "warnings": []
+}

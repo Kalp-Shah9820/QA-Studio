@@ -17,6 +17,10 @@
     "evidence:check": "tsx src/cli/check-evidence.ts",
     "agent": "tsx src/cli/agent.ts",
     "llm:health": "tsx src/cli/llm-health.ts",
+    "contract": "tsx src/cli/contract.ts",
+    "contract:samples": "tsx src/cli/contract.ts build --samples",
+    "contract:check": "tsx src/cli/contract.ts check --samples",
+    "fixtures:evidence": "node scripts/copy-evidence-fixtures.mjs",
     "test": "tsx --test \"test/**/*.test.ts\"",
     "test:agent-e2e": "tsx test/e2e/agent-e2e.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"

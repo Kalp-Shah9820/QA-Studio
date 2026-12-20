@@ -14,6 +14,7 @@ const MANUAL: [RegExp, string][] = [
   [/\bcms\b|\bauthor(ing|s)?\b|content editor/i, 'Needs the CMS / an author: outside the browser under test.'],
   [/mailbox|\binbox\b|confirmation e-?mail|e-?mail (arrives|is received)|receives? an? [\w ]*e-?mail/i, 'Needs a real mailbox.'],
   [/\bcrm\b|log ?in to the/i, 'Needs a back-office system outside the site.'],
+  [/brand (?:\w+ )?guidelines|storyboard|\bvoice-over\b|\blisten to\b|in sync with/i, "Needs a person's judgement (brand rules, storyboard or audio): the page alone cannot show it."],
   [/\bsms\b|real (device|phone)|screen reader|voiceover|nvda|jaws/i, 'Needs a real device or assistive technology.'],
 ];
 

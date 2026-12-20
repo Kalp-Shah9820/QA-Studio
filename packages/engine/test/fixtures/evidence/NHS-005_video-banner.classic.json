@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "itemId": "NHS-005_video-banner",
+  "kind": "page",
+  "theme": "classic",
+  "baseUrl": "http://localhost:4000",
+  "path": "/video-banner",
+  "url": "http://localhost:4000/video-banner?theme=classic",
+  "generatedAt": "2026-12-12T04:29:49.170Z",
+  "durationMs": 6479,
+  "mode": "deterministic",
+  "tool": {
+    "mcp": {
+      "package": "@playwright/mcp",
+      "version": "0.0.87"
+    },
+    "browser": "chromium",
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    }
+  },
+  "site": {
+    "bugsOn": []
+  },
+  "page": {
+    "url": "http://localhost:4000/video-banner?theme=classic",
+    "title": "Our story in 12 seconds | Nimbus Home Services",
+    "lang": "en-IN",
+    "meta": {
+      "description": "Watch a 12-second video about how Nimbus surveys, installs and supports rooftop solar.",
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "charset": "UTF-8",
+      "canonical": null,
+      "favicon": "http://localhost:4000/img/favicon.svg",
+      "social": {
+        "og:title": "Our story in 12 seconds | Nimbus Home Services",
+        "og:type": "website"
+      }
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Our story in 12 seconds",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Clean energy for every rooftop",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Company",
+        "visible": true,
+        "landmark": "contentinfo"
+      },
+      {
+        "level": 2,
+        "text": "Legal",
+        "visible": true,
+        "landmark": "contentinfo"
+      },
+      {
+        "level": 2,
+        "text": "Site theme",
+        "visible": true,
+        "landmark": "contentinfo"
+      }
+    ],
+    "landmarks": [
+      {
+        "role": "banner",
+        "name": null
+      },
+      {
+        "role": "navigation",
+        "name": "Main"
+      },
+      {
+        "role": "main",
+        "name": null
+      },
+      {
+        "role": "region",
+        "name": "Video banner"
+      },
+      {
+        "role": "contentinfo",
+        "name": null
+      }
+    ],
+    "skipLink": {
+      "text": "Skip to main content",
+      "href": "#main-content",
+      "targetFound": true,
+      "first": true
+    },
+    "links": [
+      {
+        "text": "Skip to main content",
+        "href": "#main-content",
+        "url": "http://localhost:4000/video-banner?theme=classic#main-content",
+        "internal": true,
+        "landmark": null,
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Nimbus Home Services",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "banner",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Home",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Get a solar quote",
+        "href": "/service-enquiry",
+        "url": "http://localhost:4000/service-enquiry",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Book a visit",
+        "href": "/booking",
+        "url": "http://localhost:4000/booking",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Events",
+        "href": "/events",
+        "url": "http://localhost:4000/events",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 2,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Contact us",
+        "href": "/contact",
+        "url": "http://localhost:4000/contact",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 2,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Get a free solar quote",
+        "href": "/service-enquiry",
+        "url": "http://localhost:4000/service-enquiry",
+        "internal": true,
+        "landmark": "main",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "About us",
+        "href": "/about",
+        "url": "http://localhost:4000/about",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Our story in 12 seconds",
+        "href": "/video-banner",
+        "url": "http://localhost:4000/video-banner",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Privacy policy",
+        "href": "/privacy",
+        "url": "http://localhost:4000/privacy",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Terms of use",
+        "href": "/terms",
+        "url": "http://localhost:4000/terms",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Classic theme",
+        "href": "?theme=classic",
+        "url": "http://localhost:4000/video-banner?theme=classic",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Modern theme",
+        "href": "?theme=modern",
+        "url": "http://localhost:4000/video-banner?theme=modern",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      }
+    ],
+    "images": [],
+    "media": [
+      {
+        "tag": "video",
+        "src": "http://localhost:4000/media/banner.webm",
+        "sources": [
+          {
+            "src": "http://localhost:4000/media/banner.webm",
+            "type": "video/webm"
+          }
+        ],
+        "poster": "http://localhost:4000/media/banner-poster.jpg",
+        "attributes": {
+          "muted": true,
+          "loop": true,
+          "autoplay": false,
+          "playsinline": true,
+          "controls": false,
+          "preload": "metadata"
+        },
+        "state": {
+          "paused": false,
+          "muted": true,
+          "readyState": 4,
+          "duration": 12.01,
+          "currentTime": 1.57
+        },
+        "tracks": [
+          {
+            "kind": "captions",
+            "src": "http://localhost:4000/media/banner.vtt",
+            "srclang": "en",
+            "label": "English",
+            "default": false,
+            "mode": "hidden"
+          }
+        ],
+        "locators": [
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"video\"]')",
+            "selector": "[data-cmp-hook=\"video\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('video[data-cmp-hook=\"video\"]')",
+            "selector": "video[data-cmp-hook=\"video\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('video.cmp-video-banner__video')",
+            "selector": "video.cmp-video-banner__video",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"video\"]')",
+          "selector": "[data-cmp-hook=\"video\"]",
+          "count": 1,
+          "unique": true
+        }
+      }
+    ],
+    "console": [],
+    "failedRequests": [],
+    "performance": {
+      "domContentLoadedMs": 680,
+      "loadMs": 910,
+      "transferKb": 5.3,
+      "resources": 5
+    },
+    "responsive": [
+      {
+        "width": 390,
+        "height": 844,
+        "screenshot": "discovery/classic/screenshots/viewport-390x844.png",
+        "horizontalScroll": false
+      }
+    ]
+  },
+  "form": null,
+  "components": [
+    {
+      "kind": "video-banner",
+      "name": "Video banner",
+      "heading": "Clean energy for every rooftop",
+      "sectionHeading": null,
+      "role": "region",
+      "roleDescription": null,
+      "describedBy": "Keyboard shortcuts: K or Space plays and pauses, M mutes and unmutes, C turns captions on and off.",
+      "focusable": true,
+      "controls": [
+        {
+          "tag": "a",
+          "role": "link",
+          "name": "Get a free solar quote",
+          "visible": true,
+          "disabled": false,
+          "href": "/service-enquiry",
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('link', { name: 'Get a free solar quote', exact: true })",
+              "role": "link",
+              "name": "Get a free solar quote",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('a.cmp-button')",
+              "selector": "a.cmp-button",
+              "count": 1,
+              "unique": true
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('link', { name: 'Get a free solar quote', exact: true })",
+            "role": "link",
+            "name": "Get a free solar quote",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Pause video",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Pause video', exact: true })",
+              "role": "button",
+              "name": "Pause video",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"video-play\"]')",
+              "selector": "[data-cmp-hook=\"video-play\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"video-play\"]')",
+              "selector": "button[data-cmp-hook=\"video-play\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-video-banner__control')",
+              "selector": "button.cmp-video-banner__control",
+              "count": 3,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Pause video', exact: true })",
+            "role": "button",
+            "name": "Pause video",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Unmute",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Unmute', exact: true })",
+              "role": "button",
+              "name": "Unmute",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"video-mute\"]')",
+              "selector": "[data-cmp-hook=\"video-mute\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"video-mute\"]')",
+              "selector": "button[data-cmp-hook=\"video-mute\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-video-banner__control')",
+              "selector": "button.cmp-video-banner__control",
+              "count": 3,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Unmute', exact: true })",
+            "role": "button",
+            "name": "Unmute",
+            "count": 1,
+            "unique": true
+          }
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "name": "Captions",
+          "visible": true,
+          "disabled": false,
+          "href": null,
+          "aria": {
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "controls": null,
+            "label": null
+          },
+          "options": null,
+          "locators": [
+            {
+              "strategy": "role",
+              "playwright": "getByRole('button', { name: 'Captions', exact: true })",
+              "role": "button",
+              "name": "Captions",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"video-captions\"]')",
+              "selector": "[data-cmp-hook=\"video-captions\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('button[data-cmp-hook=\"video-captions\"]')",
+              "selector": "button[data-cmp-hook=\"video-captions\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('button.cmp-video-banner__control')",
+              "selector": "button.cmp-video-banner__control",
+              "count": 3,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Captions', exact: true })",
+            "role": "button",
+            "name": "Captions",
+            "count": 1,
+            "unique": true
+          }
+        }
+      ],
+      "liveRegions": [
+        {
+          "role": "status",
+          "ariaLive": null,
+          "text": "",
+          "locators": [
+            {
+              "strategy": "data",
+              "playwright": "locator('[data-cmp-hook=\"video-status\"]')",
+              "selector": "[data-cmp-hook=\"video-status\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "data",
+              "playwright": "locator('p[data-cmp-hook=\"video-status\"]')",
+              "selector": "p[data-cmp-hook=\"video-status\"]",
+              "count": 1,
+              "unique": true
+            },
+            {
+              "strategy": "css",
+              "playwright": "locator('p.cmp-visually-hidden')",
+              "selector": "p.cmp-visually-hidden",
+              "count": 2,
+              "unique": false
+            }
+          ],
+          "best": {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"video-status\"]')",
+            "selector": "[data-cmp-hook=\"video-status\"]",
+            "count": 1,
+            "unique": true
+          }
+        }
+      ],
+      "counts": {
+        "slides": 0,
+        "visibleSlides": 0,
+        "listItems": 0,
+        "tables": 0,
+        "visibleTables": 0,
+        "images": 0,
+        "videos": 1,
+        "links": 1
+      },
+      "slides": [],
+      "tables": [],
+      "screenshot": "discovery/classic/screenshots/component-video-banner.png",
+      "locators": [
+        {
+          "strategy": "role",
+          "playwright": "getByRole('region', { name: 'Video banner', exact: true })",
+          "role": "region",
+          "name": "Video banner",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"video-banner\"]')",
+          "selector": "[data-cmp-hook=\"video-banner\"]",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "data",
+          "playwright": "locator('section[data-cmp-hook=\"video-banner\"]')",
+          "selector": "section[data-cmp-hook=\"video-banner\"]",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "css",
+          "playwright": "locator('section.cmp-video-banner')",
+          "selector": "section.cmp-video-banner",
+          "count": 1,
+          "unique": true
+        }
+      ],
+      "best": {
+        "strategy": "role",
+        "playwright": "getByRole('region', { name: 'Video banner', exact: true })",
+        "role": "region",
+        "name": "Video banner",
+        "count": 1,
+        "unique": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "discovery/classic/screenshots/page.png",
+      "label": "Full page",
+      "phase": "page",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/component-video-banner.png",
+      "label": "Component: Video banner",
+      "phase": "components",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/viewport-390x844.png",
+      "label": "Viewport 390×844",
+      "phase": "responsive",
+      "fullPage": true
+    }
+  ],
+  "session": {
+    "dir": "discovery/classic/",
+    "calls": 19,
+    "failedCalls": 0,
+    "callLog": "discovery/classic/calls.json",
+    "mcpLog": "discovery/classic/session-1797049784030/session.md",
+    "traces": [
+      "discovery/classic/traces/trace-1797049784033.trace",
+      "discovery/classic/traces/trace-1797049784033.network"
+    ],
+    "snapshots": [
+      "discovery/classic/snapshots/page.yml"
+    ]
+  },
+  "warnings": []
+}

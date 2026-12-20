@@ -1,0 +1,1195 @@
+{
+  "schemaVersion": 1,
+  "itemId": "NHS-001_contact-us",
+  "kind": "form",
+  "theme": "classic",
+  "baseUrl": "http://localhost:4000",
+  "path": "/contact",
+  "url": "http://localhost:4000/contact?theme=classic",
+  "generatedAt": "2026-12-12T04:21:30.885Z",
+  "durationMs": 59254,
+  "mode": "deterministic",
+  "tool": {
+    "mcp": {
+      "package": "@playwright/mcp",
+      "version": "0.0.87"
+    },
+    "browser": "chromium",
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    }
+  },
+  "site": {
+    "bugsOn": []
+  },
+  "page": {
+    "url": "http://localhost:4000/contact?theme=classic",
+    "title": "Contact us | Nimbus Home Services",
+    "lang": "en-IN",
+    "meta": {
+      "description": "Send Nimbus Home Services a message about solar, repairs or billing. We reply within one working day.",
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "charset": "UTF-8",
+      "canonical": null,
+      "favicon": "http://localhost:4000/img/favicon.svg",
+      "social": {
+        "og:title": "Contact us | Nimbus Home Services",
+        "og:type": "website"
+      }
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Contact us",
+        "visible": true,
+        "landmark": "main"
+      },
+      {
+        "level": 2,
+        "text": "Company",
+        "visible": true,
+        "landmark": "contentinfo"
+      },
+      {
+        "level": 2,
+        "text": "Legal",
+        "visible": true,
+        "landmark": "contentinfo"
+      },
+      {
+        "level": 2,
+        "text": "Site theme",
+        "visible": true,
+        "landmark": "contentinfo"
+      }
+    ],
+    "landmarks": [
+      {
+        "role": "banner",
+        "name": null
+      },
+      {
+        "role": "navigation",
+        "name": "Main"
+      },
+      {
+        "role": "main",
+        "name": null
+      },
+      {
+        "role": "form",
+        "name": "Contact us"
+      },
+      {
+        "role": "contentinfo",
+        "name": null
+      }
+    ],
+    "skipLink": {
+      "text": "Skip to main content",
+      "href": "#main-content",
+      "targetFound": true,
+      "first": true
+    },
+    "links": [
+      {
+        "text": "Skip to main content",
+        "href": "#main-content",
+        "url": "http://localhost:4000/contact?theme=classic#main-content",
+        "internal": true,
+        "landmark": null,
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": true
+      },
+      {
+        "text": "Nimbus Home Services",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "banner",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Home",
+        "href": "/",
+        "url": "http://localhost:4000/",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Get a solar quote",
+        "href": "/service-enquiry",
+        "url": "http://localhost:4000/service-enquiry",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Book a visit",
+        "href": "/booking",
+        "url": "http://localhost:4000/booking",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Events",
+        "href": "/events",
+        "url": "http://localhost:4000/events",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 2,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Contact us",
+        "href": "/contact",
+        "url": "http://localhost:4000/contact",
+        "internal": true,
+        "landmark": "navigation",
+        "count": 2,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "About us",
+        "href": "/about",
+        "url": "http://localhost:4000/about",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Our story in 12 seconds",
+        "href": "/video-banner",
+        "url": "http://localhost:4000/video-banner",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Privacy policy",
+        "href": "/privacy",
+        "url": "http://localhost:4000/privacy",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Terms of use",
+        "href": "/terms",
+        "url": "http://localhost:4000/terms",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Classic theme",
+        "href": "?theme=classic",
+        "url": "http://localhost:4000/contact?theme=classic",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      },
+      {
+        "text": "Modern theme",
+        "href": "?theme=modern",
+        "url": "http://localhost:4000/contact?theme=modern",
+        "internal": true,
+        "landmark": "contentinfo",
+        "count": 1,
+        "status": 200,
+        "ok": true,
+        "hashTargetFound": null
+      }
+    ],
+    "images": [],
+    "media": [],
+    "console": [],
+    "failedRequests": [],
+    "performance": {
+      "domContentLoadedMs": 24,
+      "loadMs": 45,
+      "transferKb": 8.4,
+      "resources": 3
+    },
+    "responsive": [
+      {
+        "width": 390,
+        "height": 844,
+        "screenshot": "discovery/classic/screenshots/viewport-390x844.png",
+        "horizontalScroll": false
+      }
+    ]
+  },
+  "form": {
+    "name": "Contact us",
+    "id": "contact",
+    "multiStep": false,
+    "steps": [
+      {
+        "index": 0,
+        "title": "",
+        "fields": [
+          "fullName",
+          "email",
+          "mobile",
+          "subject",
+          "message",
+          "consent"
+        ],
+        "next": null,
+        "back": null,
+        "advanced": null,
+        "locators": [],
+        "best": null
+      }
+    ],
+    "fields": [
+      {
+        "key": "fullName",
+        "name": "./fullName",
+        "label": "Full name",
+        "kind": "text",
+        "inputType": "text",
+        "role": "textbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[A-Za-z][A-Za-z .'\\-]*",
+          "minLength": 2,
+          "maxLength": 80,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": "name",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your full name.",
+          "data-cmp-constraint-message": "Please enter a name using letters only."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your full name.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "123",
+              "message": {
+                "text": "Please enter a name using letters only.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-fullname-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "minLength",
+              "value": "A",
+              "message": {
+                "text": "Please enter a name using letters only.",
+                "phase": "invalid:minLength",
+                "screenshot": "discovery/classic/screenshots/invalid-fullname-minlength.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "Asha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha PatelAsha ",
+              "message": null,
+              "acceptedLength": 80,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "Asha Patel",
+          "source": "name",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Full name', exact: true })",
+            "role": "textbox",
+            "name": "Full name",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Full name', { exact: true })",
+            "name": "Full name",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./fullName\"]')",
+            "selector": "input[name=\"./fullName\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Full name', exact: true })",
+          "role": "textbox",
+          "name": "Full name",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "email",
+        "name": "./email",
+        "label": "Email address",
+        "kind": "email",
+        "inputType": "email",
+        "role": "textbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}",
+          "minLength": null,
+          "maxLength": 120,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": "email",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your email address.",
+          "data-cmp-constraint-message": "Please enter a valid email address."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your email address.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "qa.discovery@",
+              "message": {
+                "text": "Please enter a valid email address.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-email-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "qa.discovery@example.comqa.discovery@example.comqa.discovery@example.comqa.discovery@example.comqa.discovery@example.comqa.di",
+              "message": null,
+              "acceptedLength": 120,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "qa.discovery@example.com",
+          "source": "email",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Email address', exact: true })",
+            "role": "textbox",
+            "name": "Email address",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Email address', { exact: true })",
+            "name": "Email address",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./email\"]')",
+            "selector": "input[name=\"./email\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Email address', exact: true })",
+          "role": "textbox",
+          "name": "Email address",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "mobile",
+        "name": "./mobile",
+        "label": "Mobile number",
+        "kind": "tel",
+        "inputType": "tel",
+        "role": "textbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": "[6-9][0-9]{9}",
+          "minLength": null,
+          "maxLength": 10,
+          "min": null,
+          "max": null,
+          "inputMode": "numeric",
+          "autocomplete": "tel-national",
+          "placeholder": null
+        },
+        "options": null,
+        "hint": "10-digit mobile number, without +91.",
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter your mobile number.",
+          "data-cmp-constraint-message": "Please enter a valid 10-digit mobile number."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter your mobile number.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "pattern",
+              "value": "12345",
+              "message": {
+                "text": "Please enter a valid 10-digit mobile number.",
+                "phase": "invalid:pattern",
+                "screenshot": "discovery/classic/screenshots/invalid-mobile-pattern.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "987654321098765",
+              "message": null,
+              "acceptedLength": 10,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "9876543210",
+          "source": "phone",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Mobile number', exact: true })",
+            "role": "textbox",
+            "name": "Mobile number",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Mobile number', { exact: true })",
+            "name": "Mobile number",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./mobile\"]')",
+            "selector": "input[name=\"./mobile\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-text__text')",
+            "selector": "input.cmp-form-text__text",
+            "count": 3,
+            "unique": false
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Mobile number', exact: true })",
+          "role": "textbox",
+          "name": "Mobile number",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "subject",
+        "name": "./subject",
+        "label": "Subject",
+        "kind": "select",
+        "inputType": "select",
+        "role": "combobox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": [
+          {
+            "value": "",
+            "label": "Select a subject"
+          },
+          {
+            "value": "general",
+            "label": "General question"
+          },
+          {
+            "value": "service",
+            "label": "Service request"
+          },
+          {
+            "value": "billing",
+            "label": "Billing"
+          },
+          {
+            "value": "feedback",
+            "label": "Feedback"
+          }
+        ],
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please choose a subject."
+        },
+        "messages": {
+          "required": {
+            "text": "Please choose a subject.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "general",
+          "source": "options",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('combobox', { name: 'Subject', exact: true })",
+            "role": "combobox",
+            "name": "Subject",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Subject', { exact: true })",
+            "name": "Subject",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('select[name=\"./subject\"]')",
+            "selector": "select[name=\"./subject\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('select.cmp-form-options__field')",
+            "selector": "select.cmp-form-options__field",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('combobox', { name: 'Subject', exact: true })",
+          "role": "combobox",
+          "name": "Subject",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "message",
+        "name": "./message",
+        "label": "Message",
+        "kind": "textarea",
+        "inputType": "textarea",
+        "role": "textbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": 20,
+          "maxLength": 500,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": null,
+        "hint": "At least 20 characters.",
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please enter a message.",
+          "data-cmp-constraint-message": "Your message must be between 20 and 500 characters."
+        },
+        "messages": {
+          "required": {
+            "text": "Please enter a message.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [
+            {
+              "rule": "minLength",
+              "value": "This is a QA Studio",
+              "message": {
+                "text": "Your message must be between 20 and 500 characters.",
+                "phase": "invalid:minLength",
+                "screenshot": "discovery/classic/screenshots/invalid-message-minlength.png"
+              },
+              "outcome": "error"
+            },
+            {
+              "rule": "maxLength",
+              "value": "This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore this message.This is a QA Studio discovery test. Please ignore this message.T",
+              "message": null,
+              "acceptedLength": 500,
+              "outcome": "truncated"
+            }
+          ],
+          "server": []
+        },
+        "validValue": {
+          "value": "This is a QA Studio discovery test. Please ignore this message.",
+          "source": "message",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('textbox', { name: 'Message', exact: true })",
+            "role": "textbox",
+            "name": "Message",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('Message', { exact: true })",
+            "name": "Message",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('textarea[name=\"./message\"]')",
+            "selector": "textarea[name=\"./message\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('textarea.cmp-form-text__textarea')",
+            "selector": "textarea.cmp-form-text__textarea",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('textbox', { name: 'Message', exact: true })",
+          "role": "textbox",
+          "name": "Message",
+          "count": 1,
+          "unique": true
+        }
+      },
+      {
+        "key": "consent",
+        "name": "./consent",
+        "label": "I agree that Nimbus Home Services may contact me about this request.",
+        "kind": "checkbox",
+        "inputType": "checkbox",
+        "role": "checkbox",
+        "step": null,
+        "required": true,
+        "requiredSource": "attribute+observed",
+        "constraints": {
+          "pattern": null,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "inputMode": null,
+          "autocomplete": null,
+          "placeholder": null
+        },
+        "options": null,
+        "hint": null,
+        "initial": {
+          "visible": true,
+          "enabled": true
+        },
+        "conditional": null,
+        "messageAttributes": {
+          "data-cmp-required-message": "Please confirm that we may contact you."
+        },
+        "messages": {
+          "required": {
+            "text": "Please confirm that we may contact you.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          },
+          "invalid": [],
+          "server": []
+        },
+        "validValue": {
+          "value": "checked",
+          "source": "checkbox",
+          "fits": true
+        },
+        "idHashed": true,
+        "special": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('checkbox', { name: 'I agree that Nimbus Home Services may contact me about this request.', exact: true })",
+            "role": "checkbox",
+            "name": "I agree that Nimbus Home Services may contact me about this request.",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "label",
+            "playwright": "getByLabel('I agree that Nimbus Home Services may contact me about this request.', { exact: true })",
+            "name": "I agree that Nimbus Home Services may contact me about this request.",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "name",
+            "playwright": "locator('input[name=\"./consent\"]')",
+            "selector": "input[name=\"./consent\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('input.cmp-form-options__field')",
+            "selector": "input.cmp-form-options__field",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('checkbox', { name: 'I agree that Nimbus Home Services may contact me about this request.', exact: true })",
+          "role": "checkbox",
+          "name": "I agree that Nimbus Home Services may contact me about this request.",
+          "count": 1,
+          "unique": true
+        }
+      }
+    ],
+    "submit": {
+      "name": "Send message",
+      "type": "submit",
+      "disabled": false,
+      "visible": true,
+      "step": null,
+      "withinStep": null,
+      "locators": [
+        {
+          "strategy": "role",
+          "playwright": "getByRole('button', { name: 'Send message', exact: true })",
+          "role": "button",
+          "name": "Send message",
+          "count": 1,
+          "unique": true
+        },
+        {
+          "strategy": "css",
+          "playwright": "locator('button.cmp-button')",
+          "selector": "button.cmp-button",
+          "count": 1,
+          "unique": true
+        }
+      ],
+      "best": {
+        "strategy": "role",
+        "playwright": "getByRole('button', { name: 'Send message', exact: true })",
+        "role": "button",
+        "name": "Send message",
+        "count": 1,
+        "unique": true
+      }
+    },
+    "buttons": [
+      {
+        "name": "Send message",
+        "type": "submit",
+        "disabled": false,
+        "visible": true,
+        "step": null,
+        "withinStep": null,
+        "locators": [
+          {
+            "strategy": "role",
+            "playwright": "getByRole('button', { name: 'Send message', exact: true })",
+            "role": "button",
+            "name": "Send message",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('button.cmp-button')",
+            "selector": "button.cmp-button",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "role",
+          "playwright": "getByRole('button', { name: 'Send message', exact: true })",
+          "role": "button",
+          "name": "Send message",
+          "count": 1,
+          "unique": true
+        }
+      }
+    ],
+    "errorDisplay": {
+      "ariaInvalid": true,
+      "describedBy": true,
+      "wrapperErrorClass": "cmp-form-field--error",
+      "messageClass": "cmp-form-field__error",
+      "alert": {
+        "locators": [
+          {
+            "strategy": "data",
+            "playwright": "locator('[data-cmp-hook=\"form-alert\"]')",
+            "selector": "[data-cmp-hook=\"form-alert\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "data",
+            "playwright": "locator('div[data-cmp-hook=\"form-alert\"]')",
+            "selector": "div[data-cmp-hook=\"form-alert\"]",
+            "count": 1,
+            "unique": true
+          },
+          {
+            "strategy": "css",
+            "playwright": "locator('div.cmp-form__alert')",
+            "selector": "div.cmp-form__alert",
+            "count": 1,
+            "unique": true
+          }
+        ],
+        "best": {
+          "strategy": "data",
+          "playwright": "locator('[data-cmp-hook=\"form-alert\"]')",
+          "selector": "[data-cmp-hook=\"form-alert\"]",
+          "count": 1,
+          "unique": true
+        },
+        "messages": [
+          {
+            "text": "Please correct the 6 highlighted fields.",
+            "phase": "required",
+            "screenshot": "discovery/classic/screenshots/form-required.png"
+          }
+        ]
+      }
+    },
+    "dependencies": [],
+    "success": {
+      "kind": "redirect",
+      "ms": 1545,
+      "url": "http://localhost:4000/thank-you",
+      "path": "/thank-you",
+      "title": "Thank you | Nimbus Home Services",
+      "h1": "Thank you for contacting us",
+      "region": null,
+      "errors": [],
+      "alerts": [],
+      "screenshot": "discovery/classic/screenshots/submit-redirect.png"
+    },
+    "otp": null,
+    "reset": [
+      {
+        "method": "back",
+        "url": "http://localhost:4000/contact?theme=classic",
+        "formFound": true,
+        "filledAfter": [
+          "fullName",
+          "email",
+          "mobile",
+          "subject",
+          "message",
+          "consent"
+        ]
+      },
+      {
+        "method": "reload",
+        "url": "http://localhost:4000/contact?theme=classic",
+        "formFound": true,
+        "filledAfter": []
+      }
+    ],
+    "locators": [
+      {
+        "strategy": "role",
+        "playwright": "getByRole('form', { name: 'Contact us', exact: true })",
+        "role": "form",
+        "name": "Contact us",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "data",
+        "playwright": "locator('[data-cmp-hook=\"contact-form\"]')",
+        "selector": "[data-cmp-hook=\"contact-form\"]",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "data",
+        "playwright": "locator('form[data-cmp-hook=\"contact-form\"]')",
+        "selector": "form[data-cmp-hook=\"contact-form\"]",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "css",
+        "playwright": "locator('#contact')",
+        "selector": "#contact",
+        "count": 1,
+        "unique": true
+      },
+      {
+        "strategy": "css",
+        "playwright": "locator('form.cmp-form')",
+        "selector": "form.cmp-form",
+        "count": 1,
+        "unique": true
+      }
+    ],
+    "best": {
+      "strategy": "role",
+      "playwright": "getByRole('form', { name: 'Contact us', exact: true })",
+      "role": "form",
+      "name": "Contact us",
+      "count": 1,
+      "unique": true
+    }
+  },
+  "components": [],
+  "screenshots": [
+    {
+      "file": "discovery/classic/screenshots/page.png",
+      "label": "Full page",
+      "phase": "page",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/viewport-390x844.png",
+      "label": "Viewport 390×844",
+      "phase": "responsive",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/form-initial.png",
+      "label": "Form as loaded",
+      "phase": "inventory",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/form-required.png",
+      "label": "Errors after an empty submit (form)",
+      "phase": "required",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-fullname-pattern.png",
+      "label": "Full name: pattern (123)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-fullname-minlength.png",
+      "label": "Full name: minLength (A)",
+      "phase": "invalid:minLength",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-email-pattern.png",
+      "label": "Email address: pattern (qa.discovery@)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-mobile-pattern.png",
+      "label": "Mobile number: pattern (12345)",
+      "phase": "invalid:pattern",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/invalid-message-minlength.png",
+      "label": "Message: minLength (This is a QA Studio)",
+      "phase": "invalid:minLength",
+      "fullPage": false
+    },
+    {
+      "file": "discovery/classic/screenshots/submit-redirect.png",
+      "label": "Page after submit (redirect)",
+      "phase": "success",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/after-back.png",
+      "label": "Form after back",
+      "phase": "reset",
+      "fullPage": true
+    },
+    {
+      "file": "discovery/classic/screenshots/after-reload.png",
+      "label": "Form after reload",
+      "phase": "reset",
+      "fullPage": true
+    }
+  ],
+  "session": {
+    "dir": "discovery/classic/",
+    "calls": 148,
+    "failedCalls": 0,
+    "callLog": "discovery/classic/calls.json",
+    "mcpLog": "discovery/classic/session-1797049234946/session.md",
+    "traces": [
+      "discovery/classic/traces/trace-1797049234954.trace",
+      "discovery/classic/traces/trace-1797049234954.network"
+    ],
+    "snapshots": [
+      "discovery/classic/snapshots/page.yml",
+      "discovery/classic/snapshots/form-initial.yml"
+    ]
+  },
+  "warnings": []
+}
