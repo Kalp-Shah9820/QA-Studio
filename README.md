@@ -31,8 +31,8 @@ Everything targets a **fictional demo website** that ships in this repo. There i
 | M4 | LM Studio client + agent loop with guardrails | ✅ Done |
 | M5 | Contract builder + schema + LLM/rule mapping | ✅ Done |
 | M6 | Codegen, generic suites, audits, reporter, coverage gate | ✅ Done |
-| M7 | API server + SQLite + job queue + live streams | ⏳ Next |
-| M8 | React UI (live agent view, contract review, run console, reports) | |
+| M7 | API server + SQLite + job queue + live streams | ✅ Done |
+| M8 | React UI (live agent view, contract review, run console, reports) | ⏳ Next |
 | M9 | Polish, seed data, CI | |
 
 ## Quick start
@@ -41,10 +41,31 @@ Requirements: **Node 20.12+** (developed on Node 22) and npm 10. Windows PowerSh
 
 ```powershell
 npm install
-npm run dev:site          # demo site on http://localhost:4000 (restarts on change)
+npx playwright install chromium
+npm run mcp:browser
+npm run start:api         # API on 127.0.0.1:4001, starts Nimbus on localhost:4000 if needed
 ```
 
 Optional: `copy .env.example .env` (PowerShell) to change the port or other settings.
+
+The current milestone exposes the workflow over HTTP. The dashboard comes in M8.
+Open [API health](http://127.0.0.1:4001/api/health) and [Nimbus](http://localhost:4000).
+See [the M7 walkthrough and endpoint reference](apps/api/README.md) to try the pipeline in PowerShell.
+For the demo site alone with auto-restart, use `npm run dev:site`.
+
+### Check the installation
+
+Run these from the repository root. The browser checks use their own Nimbus processes and do not need the API running.
+
+| Command | Checks |
+| --- | --- |
+| `npm run validate` | TypeScript, engine unit tests, queue and HTTP tests with a fresh SQLite database |
+| `npm run evaluate:m7` | Isolated real-browser API pipeline, including a deliberate failure and restart |
+| `npm run validate:full` | All of the above plus the demo-site smoke tests on port 4100 for both themes |
+
+The evaluation exits successfully only if the clean suite passes and the deliberately broken site fails as expected.
+It uses a scripted model for a guardrail test. LM Studio is optional. First installation needs network access for npm,
+Prisma engines and both Playwright browser builds. Generated reports stay under `workspace/evaluations/`.
 
 ## The demo site: Nimbus Home Services
 
@@ -513,7 +534,10 @@ apps/
     src/views/      kit.ts (theme interface), classic.ts, modern.ts, pages.ts (pages composed once)
     public/         css, js (validator + per-page behaviour), media, img
     smoke/          Playwright smoke tests for the site itself
-  api/            QA Studio API server            (M7)
+  api/            Express API, FIFO job queue, live event streams and history (M7)
+    prisma/         SQLite schema and migrations
+    src/            server, routes, discovery jobs, queue and storage
+    test/           isolated HTTP tests and real browser evaluation
   web/            QA Studio React UI              (M8)
 packages/
   engine/         parsers, MCP discovery, contract builder, codegen, suites, reporter (M2–M6)

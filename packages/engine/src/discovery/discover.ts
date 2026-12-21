@@ -46,6 +46,10 @@ export interface DiscoverOptions {
   /** Extra viewports for the responsive check. Default: 390×844 (phone). */
   responsive?: { width: number; height: number }[];
   onEvent?: (e: SessionEvent) => void;
+  signal?: AbortSignal;
+  allowedOrigins?: string[];
+  /** Optional agent phase. Discovery owns the MCP session and closes it after the callback. */
+  continueSession?: (discovery: { session: McpSession; evidence: Evidence }) => Promise<void>;
 }
 
 export interface DiscoverResult {
@@ -117,7 +121,11 @@ export async function discoverItem(opts: DiscoverOptions): Promise<DiscoverResul
   const otpSource = opts.otp || otpEnv ? 'env OTP' : 'default 000000';
   const bugs = await bugsOn(opts.baseUrl);
 
-  const session = await McpSession.open({ outputDir: dir, headless: opts.headless, viewport, onEvent: opts.onEvent });
+  opts.signal?.throwIfAborted();
+  const session = await McpSession.open({
+    outputDir: dir, headless: opts.headless, viewport, onEvent: opts.onEvent,
+    signal: opts.signal, allowedOrigins: opts.allowedOrigins,
+  });
   const d = new Driver(session, dir, rel);
   if (bugs && bugs.length) d.warn(`Bug switches are on (${bugs.join(', ')}): evidence may describe defects.`);
 
@@ -171,11 +179,14 @@ export async function discoverItem(opts: DiscoverOptions): Promise<DiscoverResul
     for (const t of unseenTexts({ form, components }, (x) => session.saw(x))) {
       d.warn(`Consistency: not found verbatim in any MCP result, check the evidence: "${t}"`);
     }
+    opts.signal?.throwIfAborted();
+    await opts.continueSession?.({ session, evidence });
   } finally {
     traces = (await session.close()).traces;
     await writeFile(path.join(dir, 'calls.json'), `${JSON.stringify(session.records, null, 2)}\n`);
   }
 
+  opts.signal?.throwIfAborted();
   if (!evidence) throw new Error('Discovery produced no evidence.');
   const sessionDirs = (await readdir(dir)).filter((n) => n.startsWith('session-'));
   evidence.session.calls = session.records.length;

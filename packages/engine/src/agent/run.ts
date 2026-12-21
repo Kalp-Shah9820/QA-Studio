@@ -59,6 +59,8 @@ export interface AgentRunOptions {
   trim?: Partial<TrimOptions>;
   stepScreenshots?: boolean;
   signal?: AbortSignal;
+  /** For a combined Discover job, keep the browser and trace opened by deterministic discovery. */
+  discovery?: { session: McpSession; evidence: Evidence };
   onEvent?: (e: AgentRunEvent) => void;
 }
 
@@ -116,9 +118,9 @@ export async function runAgent(opts: AgentRunOptions): Promise<AgentRunResult> {
 
   // Deterministic evidence (optional): context for the prompt and the snapshot region.
   const evidencePath = path.join(opts.itemDir, `evidence.${theme}.json`);
-  let evidence: Evidence | null = null;
-  if (existsSync(evidencePath)) evidence = JSON.parse(await readFile(evidencePath, 'utf8')) as Evidence;
-  else warn(`No evidence.${theme}.json: run \`npm run discover\` first; the agent gets less context.`);
+  let evidence: Evidence | null = opts.discovery?.evidence ?? null;
+  if (!evidence && existsSync(evidencePath)) evidence = JSON.parse(await readFile(evidencePath, 'utf8')) as Evidence;
+  if (!evidence) warn(`No evidence.${theme}.json: run \`npm run discover\` first; the agent gets less context.`);
 
   // Which TCs, and where each goes.
   const byId = new Map(ingest.testCases.map((t) => [t.id, t]));
@@ -192,13 +194,16 @@ export async function runAgent(opts: AgentRunOptions): Promise<AgentRunResult> {
   }
   if (opts.health.note) warn(opts.health.note);
 
-  const session = await McpSession.open({
+  const session = opts.discovery?.session ?? await McpSession.open({
     outputDir: dir,
     headless: opts.headless,
     allowedOrigins: [new URL(opts.baseUrl).origin],
     onEvent: (event) => emit({ type: 'session', event }),
     clientName: 'qa-studio-agent',
+    signal: opts.signal,
   });
+  const firstRecord = opts.discovery ? session.records.length : 0;
+  const shotDir = opts.discovery?.evidence.session.dir ?? rel;
   let traces: string[] = [];
   let toolNames: string[] = [];
   try {
@@ -211,7 +216,7 @@ export async function runAgent(opts: AgentRunOptions): Promise<AgentRunResult> {
       call: (tool, args) => session.call(tool, args),
       readSnapshot: async (p) => {
         try {
-          return await readFile(path.resolve(dir, p), 'utf8');
+          return await readFile(path.resolve(session.options.outputDir, p), 'utf8');
         } catch {
           return null;
         }
@@ -258,7 +263,7 @@ export async function runAgent(opts: AgentRunOptions): Promise<AgentRunResult> {
         guard: handsOff.length ? (tool, args, corpus) => handsOffConflict(tool, args, corpus, handsOff) : undefined,
         testCase: { expected: tc.expected, expectedQuotes: expectedQuotes(tc.expected), minActions: actionStepCount(tc.steps) },
         stepScreenshots: opts.stepScreenshots ?? true,
-        screenshotName: (label) => ({ arg: `screenshots/${prefix}-${label}.png`, evidence: `${rel}screenshots/${prefix}-${label}.png` }),
+        screenshotName: (label) => ({ arg: `screenshots/${prefix}-${label}.png`, evidence: `${shotDir}screenshots/${prefix}-${label}.png` }),
         signal: opts.signal,
         onEvent: emit,
       });
@@ -266,7 +271,7 @@ export async function runAgent(opts: AgentRunOptions): Promise<AgentRunResult> {
       let finalShot: string | null = null;
       try {
         await session.call('browser_take_screenshot', { scale: 'css', type: 'png', filename: `screenshots/${prefix}-final.png` });
-        finalShot = `${rel}screenshots/${prefix}-final.png`;
+        finalShot = `${shotDir}screenshots/${prefix}-final.png`;
       } catch {
         /* the page may be gone */
       }
@@ -297,8 +302,8 @@ export async function runAgent(opts: AgentRunOptions): Promise<AgentRunResult> {
     }
     toolNames = [...offered];
   } finally {
-    traces = (await session.close()).traces;
-    await writeFile(path.join(dir, 'calls.json'), `${JSON.stringify(session.records, null, 2)}\n`);
+    if (!opts.discovery) traces = (await session.close()).traces;
+    await writeFile(path.join(dir, 'calls.json'), `${JSON.stringify(session.records.slice(firstRecord), null, 2)}\n`);
   }
 
   results.sort((a, b) => order(a.tcId) - order(b.tcId));
@@ -306,7 +311,7 @@ export async function runAgent(opts: AgentRunOptions): Promise<AgentRunResult> {
     'agent',
     {
       dir: rel,
-      calls: session.records.length,
+      calls: session.records.length - firstRecord,
       callLog: `${rel}calls.json`,
       traces: traces.map((t) => `${rel}${t.replace(/\\/g, '/').replace(/^.*?(traces\/)/, '$1')}`),
     },

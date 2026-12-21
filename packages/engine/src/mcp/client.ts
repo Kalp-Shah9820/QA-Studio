@@ -55,6 +55,7 @@ export interface McpSessionOptions {
   allowedOrigins?: string[];
   onEvent?: (e: SessionEvent) => void;
   clientName?: string;
+  signal?: AbortSignal;
 }
 
 export class McpToolError extends Error {
@@ -172,11 +173,14 @@ export class McpSession {
     let text = '';
     let ok = false;
     try {
-      const res = await this.client.callTool({ name: tool, arguments: args });
+      const signal = ['browser_close', 'browser_stop_tracing'].includes(tool) ? undefined : this.options.signal;
+      signal?.throwIfAborted();
+      const res = await this.client.callTool({ name: tool, arguments: args }, undefined, { signal });
       const content = (res.content ?? []) as { type: string; text?: string }[];
       text = content.map((c) => (c.type === 'text' ? (c.text ?? '') : `[${c.type}]`)).join('\n');
       ok = !res.isError;
     } catch (err) {
+      this.options.signal?.throwIfAborted();
       text = `### Error\n${(err as Error).message}`;
     }
     this.corpus.push(text);

@@ -32,7 +32,9 @@ export default class StreamReporter implements Reporter {
   }
 
   private emit(event: Record<string, unknown>): void {
-    appendFileSync(this.events, `${JSON.stringify({ at: new Date().toISOString(), ...event })}\n`);
+    const entry = { at: new Date().toISOString(), ...event };
+    appendFileSync(this.events, `${JSON.stringify(entry)}\n`);
+    if (process.connected) process.send?.(entry);
   }
 
   printsToStdio(): boolean {

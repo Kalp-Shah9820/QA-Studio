@@ -14,7 +14,7 @@ import { defineConfig, devices } from '@playwright/test';
 import type { Project } from '@playwright/test';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const workspace = path.resolve(here, '..', '..', 'workspace');
+const workspace = path.resolve(here, '..', '..', process.env.QA_WORKSPACE_DIR || 'workspace');
 const runDir = process.env.QA_RUN_DIR ?? path.join(workspace, 'runs', 'adhoc');
 const headed = process.env.QA_HEADED === '1';
 

@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("QA_DATABASE_URL")
+}
+
+model Project {
+  id    String @id
+  name  String
+  items Item[]
+}
+
+model Item {
+  id        String         @id
+  projectId String
+  project   Project        @relation(fields: [projectId], references: [id])
+  title     String?
+  kind      String
+  status    String
+  updatedAt DateTime       @updatedAt
+  artifacts Artifact[]
+  sessions  AgentSession[]
+}
+
+model Artifact {
+  itemId     String
+  item       Item      @relation(fields: [itemId], references: [id])
+  type       String
+  theme      String
+  path       String
+  approvedAt DateTime?
+
+  @@id([itemId, type, theme])
+}
+
+model AgentSession {
+  id         String    @id
+  itemId     String
+  item       Item      @relation(fields: [itemId], references: [id])
+  theme      String
+  env        String
+  status     String
+  model      String?
+  tokens     Int       @default(0)
+  steps      Json      @default("[]")
+  createdAt  DateTime  @default(now())
+  startedAt  DateTime?
+  finishedAt DateTime?
+  error      String?
+
+  @@index([itemId, createdAt])
+}
+
+model Run {
+  id         String       @id
+  env        String
+  theme      String
+  browsers   Json
+  itemIds    Json
+  headed     Boolean
+  status     String
+  summary    Json?
+  error      String?
+  createdAt  DateTime     @default(now())
+  startedAt  DateTime?
+  finishedAt DateTime?
+  tests      TestResult[]
+  cases      TcResult[]
+
+  @@index([createdAt])
+}
+
+model TestResult {
+  runId   String
+  run     Run    @relation(fields: [runId], references: [id])
+  itemId  String
+  browser String
+  theme   String
+  checkId String
+  status  String
+  details Json
+
+  @@id([runId, itemId, browser, theme, checkId])
+}
+
+model TcResult {
+  runId   String
+  run     Run     @relation(fields: [runId], references: [id])
+  itemId  String
+  browser String
+  theme   String
+  tcId    String
+  status  String
+  reason  String?
+  details Json
+
+  @@id([runId, itemId, browser, theme, tcId])
+  @@index([itemId, theme])
+}

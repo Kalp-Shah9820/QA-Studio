@@ -24,3 +24,11 @@ export { approveContract, buildContract, ContractApprovedError, loadSources } fr
 export type { BuildOptions, ContractEvent } from './contract/build.js';
 export { checkContract, contractHash, ContractSchemaError, schemaErrors, validateContractSchema } from './contract/validate.js';
 export type * from './contract/types.js';
+export { GENERATED_DIR, RUNS_DIR } from './paths.js';
+export { discoverItem, validateEvidence } from './discovery/discover.js';
+export type { Evidence, Theme } from './discovery/types.js';
+export type { SessionEvent } from './mcp/client.js';
+export { generate, CodegenBlockedError, dataFileName, specFileName } from './codegen/generate.js';
+export { gate, runSuite, RunBlockedError } from './runner/run.js';
+export type { RunResults } from './reporter/results.js';
+export { ensureSite, startDemoSite, stopDemoSite } from './cli/site.js';

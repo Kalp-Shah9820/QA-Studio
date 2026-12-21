@@ -8,6 +8,12 @@
     "packages/*"
   ],
   "scripts": {
+    "postinstall": "npm run db:generate -w @qa-studio/api",
+    "start:api": "npm run start -w @qa-studio/api",
+    "test:api": "npm test -w @qa-studio/api",
+    "evaluate:m7": "npm run evaluate -w @qa-studio/api",
+    "validate": "npm run typecheck && npm test",
+    "validate:full": "npm run validate && npm run smoke:site && npm run evaluate:m7",
     "dev:site": "npm run dev -w @qa-studio/demo-site",
     "start:site": "npm run start -w @qa-studio/demo-site",
     "start:site:live": "npm run start:live -w @qa-studio/demo-site",

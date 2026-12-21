@@ -63,6 +63,9 @@ export interface RunOptions {
   /** Only tests whose title matches (Playwright --grep). */
   grep?: string;
   onLine?: (line: string) => void;
+  /** API jobs allocate their ID before entering the queue. */
+  id?: string;
+  onEvent?: (event: object) => void;
 }
 
 async function bugsOn(baseUrl: string): Promise<string[]> {
@@ -82,7 +85,8 @@ const runId = () => new Date().toISOString().replace(/[:.]/g, '-').replace(/-\d{
 export async function runSuite(opts: RunOptions): Promise<{ runDir: string; results: RunResults | null; exitCode: number }> {
   const gated = [];
   for (const t of opts.targets) gated.push({ t, ...(await gate(t)) });
-  const id = runId();
+  const id = opts.id ?? runId();
+  if (!/^[\w-]+$/.test(id)) throw new Error('Invalid run ID.');
   const runDir = path.join(RUNS_DIR, id);
   await mkdir(runDir, { recursive: true });
   const manifest: RunManifest = {
@@ -110,12 +114,15 @@ export async function runSuite(opts: RunOptions): Promise<{ runDir: string; resu
     FORCE_COLOR: '0',
   };
   const exitCode = await new Promise<number>((resolve, reject) => {
-    const child = spawn(process.execPath, args, { cwd: ENGINE_DIR, env, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(process.execPath, args, {
+      cwd: ENGINE_DIR, env, stdio: opts.onEvent ? ['ignore', 'pipe', 'pipe', 'ipc'] : ['ignore', 'pipe', 'pipe'],
+    });
+    if (opts.onEvent) child.on('message', opts.onEvent);
     const out = (chunk: Buffer) => {
       for (const line of chunk.toString().split(/\r?\n/)) if (line.trim()) (opts.onLine ?? console.log)(line);
     };
-    child.stdout.on('data', out);
-    child.stderr.on('data', out);
+    child.stdout?.on('data', out);
+    child.stderr?.on('data', out);
     child.on('error', reject);
     child.on('close', (code) => resolve(code ?? 1));
   });
