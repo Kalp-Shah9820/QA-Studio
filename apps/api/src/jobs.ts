@@ -19,10 +19,11 @@ const runOptions = z.strictObject({
   browsers: z.array(z.enum(['chromium','firefox','webkit','chrome','msedge'])).min(1).refine(unique).default(['chromium']),
 });
 
-function checkSite(env: string | undefined, site: string) {
-  if (env && env !== 'local' && env !== site && env !== site + '/') {
-    throw new HttpError(400, 'Select local or the configured Nimbus origin ' + site);
-  }
+function checkSite(env: string | undefined, sites: string[]) {
+  if (!env || env === 'local') return sites[0]!;
+  const target = sites.find(s => env === s || env === s + '/');
+  if (!target) throw new HttpError(400, 'Select a configured local Nimbus environment.');
+  return target;
 }
 
 async function run(db: PrismaClient, queue: Queue, site: string, opts: z.infer<typeof runOptions>) {
@@ -72,15 +73,15 @@ async function savedEvents(id: string) {
   return (await readFile(legacy, 'utf8')).split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line) as Event);
 }
 
-export function jobs(api: Router, db: PrismaClient, queue: Queue, site: string) {
+export function jobs(api: Router, db: PrismaClient, queue: Queue, sites: string[]) {
   api.post('/items/:itemId/discover', async (req, res) => {
     const opts = discovery.parse(req.body ?? {});
-    checkSite(opts.env, site);
+    const site = checkSite(opts.env, sites);
     res.status(202).json(await discover(db, queue, site, req.params.itemId, opts));
   });
   api.post('/runs', async (req, res) => {
     const opts = runOptions.parse(req.body);
-    checkSite(opts.env, site);
+    const site = checkSite(opts.env, sites);
     res.status(202).json(await run(db, queue, site, opts));
   });
   api.get('/agent-sessions', async (req, res) => {

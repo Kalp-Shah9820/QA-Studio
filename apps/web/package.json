@@ -1,7 +1,39 @@
 {
   "name": "@qa-studio/web",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "QA Studio React UI (Vite + Tailwind). Built in Milestone 8."
+  "description": "QA Studio browser workspace",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test \"test/*.test.ts\"",
+    "evaluate": "tsx test/evaluate.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.2.5",
+    "@qa-studio/engine": "0.1.0",
+    "@radix-ui/react-slot": "1.2.3",
+    "@tanstack/react-query": "5.85.0",
+    "class-variance-authority": "0.7.1",
+    "lucide-react": "0.542.0",
+    "monaco-editor": "0.52.2",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "react-router-dom": "7.8.2",
+    "recharts": "3.1.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.1.12",
+    "@types/node": "26.6.12",
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1.9",
+    "@vitejs/plugin-react": "5.0.2",
+    "tailwindcss": "4.1.12",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "7.1.3"
+  }
 }

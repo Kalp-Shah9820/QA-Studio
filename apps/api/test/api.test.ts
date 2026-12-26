@@ -10,6 +10,8 @@ test('fresh migration, upload, offline contract edits, approval, codegen, stale 
   try {
     const { request, upload, api } = h;
     assert.equal((await request('/health')).ok, true);
+    const settings = await request('/settings');
+    assert.equal(settings.sites[0], settings.site);
     assert.equal((await request('/llm/health')).reachable, false);
     assert.equal((await fetch(api + '/health', { headers: { Origin: 'https://example.invalid' } })).status, 403);
     assert.equal((await upload()).ingest.testCases.length, 20);
@@ -18,6 +20,7 @@ test('fresh migration, upload, offline contract edits, approval, codegen, stale 
     await upload('NHS-004_events-page', contact, 409);
     await request('/items', new FormData(), 400);
     const base = '/items/' + contact;
+    await request(base + '/discovery/classic/screenshots/ingest.json', undefined, 400);
     await request(base + '/discover', { env: 'https://example.invalid' }, 400);
     await request(base + '/discover', { theme: 'bad' }, 400);
     await request(base + '/contract', {}, 409);

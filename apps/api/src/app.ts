@@ -19,6 +19,8 @@ export function createApp(db: PrismaClient, site: string, queue = new Queue()) {
     next();
   });
   const api = express.Router();
+  const ports = (process.env.QA_DEMO_PORTS || '').split(',').map(s=>s.trim()).filter(Boolean);
+  const sites = [...new Set([site, ...ports.map(p=>'http://localhost:' + z.coerce.number().int().min(1024).max(65535).parse(p))])];
   app.use('/api', api);
   api.use(express.json({ limit: '5mb' }));
   api.get('/health', async (_req, res) => {
@@ -28,7 +30,7 @@ export function createApp(db: PrismaClient, site: string, queue = new Queue()) {
   api.get('/llm/health', async (_req, res) => { res.json(await llm({}).health()); });
   api.get('/settings', (_req, res) => {
     const { model, baseUrl, temperature } = llm({}).config;
-    res.json({ model, baseUrl, temperature, site, browsers: ['chromium','firefox','webkit','chrome','msedge'] });
+    res.json({ model, baseUrl, temperature, site, sites, browsers: ['chromium','firefox','webkit','chrome','msedge'] });
   });
   api.post('/items', express.raw({ type: 'multipart/form-data', limit: '16mb' }), async (req, res) => {
     if (!Buffer.isBuffer(req.body)) throw new HttpError(415, 'Expected multipart/form-data.');
@@ -39,7 +41,7 @@ export function createApp(db: PrismaClient, site: string, queue = new Queue()) {
     res.status(201).json(await ingest(db, queue, data));
   });
   pipeline(api, db, queue);
-  jobs(api, db, queue, site);
+  jobs(api, db, queue, sites);
   app.use((_req, res) => { res.status(404).json({ error: 'Unknown endpoint.' }); });
   const errors: ErrorRequestHandler = (err, _req, res, next) => {
     if (res.headersSent) return next(err);

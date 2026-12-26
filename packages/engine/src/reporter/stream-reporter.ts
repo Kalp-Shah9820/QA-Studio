@@ -60,6 +60,7 @@ export default class StreamReporter implements Reporter {
       browser,
       checkId: ann(test, 'check')[0] ?? test.title.split(' ')[0] ?? '',
       title: test.title,
+      kind: ann(test, 'kind')[0],
       tcs: ann(test, 'tc'),
       status: result.status,
       durationMs: result.duration,

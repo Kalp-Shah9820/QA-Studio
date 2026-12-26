@@ -1,7 +1,7 @@
 # QA Studio API (M7)
 
 The local API connects document uploads, browser exploration, human review, generated tests and reports.
-The React interface is planned for M8. The CLI still works. Run one API process per workspace and avoid
+The [React interface](../web/README.md) uses these endpoints. The CLI still works. Run one API process per workspace and avoid
 changing a job's inputs with the CLI while it runs.
 
 ## Start on Windows
@@ -87,7 +87,7 @@ Start-Process "$url/report"
 
 All paths below start with `/api`. JSON requests use `Content-Type: application/json`.
 Theme defaults to `classic`. Other supported values are `modern` for theme, `local` or the configured
-Nimbus origin for `env`, and `chromium`, `firefox`, `webkit`, `chrome` or `msedge` for browsers.
+Nimbus origins listed in `GET /settings` under `sites` for `env`, and `chromium`, `firefox`, `webkit`, `chrome` or `msedge` for browsers.
 Install additional browsers before requesting them. Use the complete item ID returned from upload.
 
 | Method and path | Input or output |

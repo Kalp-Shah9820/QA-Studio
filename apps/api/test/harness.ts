@@ -8,10 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 export const contact = 'NHS-001_contact-us';
-export async function isolate() {
+export async function isolate(prefix = 'm7-') {
   const base = path.join(root, 'workspace', 'evaluations');
   await mkdir(base, { recursive: true });
-  process.env.QA_WORKSPACE_DIR = await mkdtemp(path.join(base, 'm7-'));
+  process.env.QA_WORKSPACE_DIR = await mkdtemp(path.join(base, prefix));
   process.env.LLM_BASE_URL = 'http://127.0.0.1:1/v1';
   process.env.LLM_API_KEY = 'test';
   process.env.LLM_CACHE = '0';

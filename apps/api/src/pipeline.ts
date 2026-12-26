@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
+import path from 'node:path';
 import { z } from 'zod';
 import {
   approveContract, buildContract, checkContract, gate, generate, ingestBuffers, itemIdFromFile,
@@ -127,6 +128,12 @@ export function pipeline(router: Router, db: PrismaClient, queue: Queue) {
     const file = files(req.params.itemId, themeSchema.parse(req.params.theme)).contract;
     need(file, 'Build a contract first.');
     res.json(await readJson(file));
+  });
+  // CLI discoveries predate API session IDs. Serve only their per-theme PNGs.
+  router.get('/items/:itemId/discovery/:theme/screenshots/:name', (req, res) => {
+    const theme = themeSchema.parse(req.params.theme);
+    const name = z.string().regex(/^[\w.-]+\.png$/i).parse(req.params.name);
+    res.sendFile(name, { root: path.join(itemDir(req.params.itemId), 'discovery', theme, 'screenshots') });
   });
 
   async function change<T>(id: string, fn: () => Promise<T>) {

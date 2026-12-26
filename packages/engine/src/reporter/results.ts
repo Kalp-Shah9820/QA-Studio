@@ -23,6 +23,7 @@ export interface TestRow {
   theme: string;
   browser: string;
   checkId: string;
+  kind?: string;
   title: string;
   tcs: string[];
   status: TestOutcome;

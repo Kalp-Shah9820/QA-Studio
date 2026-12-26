@@ -32,24 +32,27 @@ Everything targets a **fictional demo website** that ships in this repo. There i
 | M5 | Contract builder + schema + LLM/rule mapping | ✅ Done |
 | M6 | Codegen, generic suites, audits, reporter, coverage gate | ✅ Done |
 | M7 | API server + SQLite + job queue + live streams | ✅ Done |
-| M8 | React UI (live agent view, contract review, run console, reports) | ⏳ Next |
-| M9 | Polish, seed data, CI | |
+| M8 | React UI (live agent view, contract review, run console, reports) | ✅ Implemented |
+| M9 | Polish, seed data, CI | ⏳ Next |
 
 ## Quick start
 
-Requirements: **Node 20.12+** (developed on Node 22) and npm 10. Windows PowerShell, macOS and Linux all work.
+Use **Node 22.12+** and npm 10. The web build also supports Node 20.19+ on the Node 20 line.
 
 ```powershell
 npm install
 npx playwright install chromium
 npm run mcp:browser
-npm run start:api         # API on 127.0.0.1:4001, starts Nimbus on localhost:4000 if needed
+npm run dev
 ```
 
 Optional: `copy .env.example .env` (PowerShell) to change the port or other settings.
 
-The current milestone exposes the workflow over HTTP. The dashboard comes in M8.
-Open [API health](http://127.0.0.1:4001/api/health) and [Nimbus](http://localhost:4000).
+Open [QA Studio](http://127.0.0.1:5173) once the terminal prints the API address.
+This single command starts Vite, the [local API](http://127.0.0.1:4001/api/health) and
+[Nimbus](http://localhost:4000). Stop them with Ctrl+C. To run just the API and Nimbus use
+`npm run start:api`. Use `npm run dev:web` if you already started the API separately.
+See [the M8 guide](apps/web/README.md) for the browser walkthrough and settings.
 See [the M7 walkthrough and endpoint reference](apps/api/README.md) to try the pipeline in PowerShell.
 For the demo site alone with auto-restart, use `npm run dev:site`.
 
@@ -59,8 +62,10 @@ Run these from the repository root. The browser checks use their own Nimbus proc
 
 | Command | Checks |
 | --- | --- |
-| `npm run validate` | TypeScript, engine unit tests, queue and HTTP tests with a fresh SQLite database |
+| `npm run validate` | TypeScript, engine and web unit tests, queue and HTTP tests with a fresh SQLite database |
 | `npm run evaluate:m7` | Isolated real-browser API pipeline, including a deliberate failure and restart |
+| `npm run build` | Build the web UI, Monaco workers, fonts and samples into apps/web/dist |
+| `npm run evaluate:m8` | Build, then drive the UI through discovery, review, a clean run, a broken run, exports and history in Chromium |
 | `npm run validate:full` | All of the above plus the demo-site smoke tests on port 4100 for both themes |
 
 The evaluation exits successfully only if the clean suite passes and the deliberately broken site fails as expected.
@@ -538,7 +543,9 @@ apps/
     prisma/         SQLite schema and migrations
     src/            server, routes, discovery jobs, queue and storage
     test/           isolated HTTP tests and real browser evaluation
-  web/            QA Studio React UI              (M8)
+  web/            React, Vite, Tailwind, TanStack Query, Monaco and Recharts (M8)
+    src/            screens, API and live stream hooks, shared UI and styles
+    test/           UI unit tests and browser evaluation
 packages/
   engine/         parsers, MCP discovery, contract builder, codegen, suites, reporter (M2–M6)
     src/ingest/     BRD (.docx) and test-case (.xlsx) parsers, ingest.json schema

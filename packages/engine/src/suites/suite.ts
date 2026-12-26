@@ -384,6 +384,7 @@ function defineSuite(data: SuiteData): void {
         { type: 'item', description: data.itemId },
         { type: 'theme', description: data.theme },
         { type: 'check', description: t.id },
+        { type: 'kind', description: t.kind },
         ...t.tcs.map((x) => ({ type: 'tc', description: x })),
       ];
       test(`${t.id} ${t.title}`, { tag: tags, annotation }, async ({ page, request }) => {
